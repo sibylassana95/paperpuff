@@ -111,7 +111,7 @@ export function GeneralCvView({
             title="Set up your Profile to export a General CV"
             description="Your General CV is generated directly from your saved Profile with zero AI or job URL required. Prefill from an existing resume or enter your details manually to preview and export a clean PDF."
             action={
-              <div className="row-inline" style={{ justifyContent: "center" }}>
+              <div className="row-inline" style={{ justifyContent: "center", flexWrap: "wrap" }}>
                 <button
                   type="button"
                   className="btn btn-primary"

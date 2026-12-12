@@ -91,6 +91,7 @@
   display: flex;
   flex-direction: column;
   gap: 5px;
+  min-width: 0;
 }
 
 .field label {
@@ -320,6 +321,7 @@
   font-size: 13px;
   color: var(--text-primary);
   cursor: pointer;
+  min-width: 0;
 }
 
 .checkbox-row input[type="checkbox"] {
@@ -327,6 +329,7 @@
   height: 15px;
   accent-color: var(--accent-primary);
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 /* Cards & Sections */
@@ -336,6 +339,7 @@
   border-radius: var(--radius-lg);
   padding: var(--space-5);
   box-shadow: var(--shadow-xs);
+  min-width: 0;
 }
 
 .surface-card-subtle {
@@ -343,18 +347,21 @@
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: var(--space-5);
+  min-width: 0;
 }
 
 .section-stack {
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
+  min-width: 0;
 }
 
 .item-list {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+  min-width: 0;
 }
 
 .entry-card {
@@ -365,13 +372,20 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+  min-width: 0;
 }
 
 .entry-card-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
-  gap: var(--space-3);
+  gap: var(--space-2) var(--space-3);
+  min-width: 0;
+}
+
+.entry-card-header > :first-child {
+  min-width: 0;
 }
 
 .entry-meta {
@@ -395,6 +409,10 @@
   padding: 0 var(--space-6);
   background: var(--bg-canvas);
   flex-shrink: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  scrollbar-width: thin;
 }
 
 .tabs-bar.flush {
@@ -410,6 +428,8 @@
   font-size: 13px;
   font-weight: 500;
   color: var(--text-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: color var(--transition-fast);
 }
 
@@ -508,10 +528,24 @@
   color: var(--text-inverse);
 }
 
+.applications-search-wrap {
+  flex: 1 1 200px;
+  max-width: 260px;
+  min-width: 0;
+  width: 100%;
+}
+
+.app-status-select {
+  width: 142px;
+  min-width: 120px;
+}
+
 .app-table-wrap {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
   background: var(--bg-canvas);
 }
 
@@ -530,6 +564,7 @@
   background: var(--bg-subtle);
   padding: 11px 16px;
   border-bottom: 1px solid var(--border-subtle);
+  white-space: nowrap;
 }
 
 .app-table td {
@@ -597,6 +632,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: var(--space-3);
   padding: var(--space-4) var(--space-5);
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -611,6 +647,7 @@
 
 .modal-footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
   gap: var(--space-2);
@@ -717,6 +754,17 @@
   display: flex;
   align-items: flex-start;
   gap: 8px;
+  min-width: 0;
+}
+
+.bullet-row .textarea,
+.bullet-row .input {
+  flex: 1;
+  min-width: 0;
+}
+
+.bullet-row .btn-icon {
+  flex-shrink: 0;
 }
 
 /* Toast Notifications */
@@ -728,7 +776,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  max-width: 380px;
+  max-width: min(380px, calc(100vw - 32px));
 }
 
 .toast {
@@ -786,15 +834,31 @@
 
 .row-between {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-3);
+  gap: var(--space-2) var(--space-3);
+  min-width: 0;
 }
 
 .row-inline {
   display: flex;
   align-items: center;
   gap: var(--space-2);
+  min-width: 0;
+}
+
+.api-key-input-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.api-key-input-row .input {
+  flex: 1 1 220px;
+  min-width: 0;
 }
 
 .text-muted {
@@ -2429,7 +2493,55 @@
   flex-shrink: 0;
 }
 
+@media (max-width: 1180px) {
+  .tabs-bar {
+    padding: 0 var(--space-4);
+  }
+
+  .tab-btn {
+    padding: 10px 10px;
+  }
+}
+
+@media (max-width: 760px) {
+  .form-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .app-table th,
+  .app-table td {
+    padding: 11px 12px;
+  }
+
+  .applications-search-wrap {
+    max-width: 100%;
+  }
+}
+
 @media (max-width: 640px) {
+  .tabs-bar {
+    padding: 0 var(--space-4);
+  }
+
+  .form-grid-2,
+  .form-grid-3,
+  .template-color-grid,
+  .template-range-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-backdrop {
+    padding: var(--space-3);
+  }
+
+  .btn-oauth-brand {
+    white-space: normal;
+    text-align: center;
+    height: auto;
+    min-height: 40px;
+    padding: 8px 14px;
+  }
+
   .skill-spotlight-actions {
     flex-direction: column;
     align-items: stretch;

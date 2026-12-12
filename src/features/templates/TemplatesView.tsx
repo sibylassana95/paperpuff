@@ -28,6 +28,11 @@ import type {
   ProviderMetadata,
   UserProfile,
 } from "../../types/domain";
+import {
+  CvPreviewStage,
+  PREVIEW_ZOOM_OPTIONS,
+  type PreviewZoomValue,
+} from "../cv/CvPreviewStage";
 import { usePdfExport } from "../cv/usePdfExport";
 import { AiTemplateGeneratorPanel } from "./AiTemplateGeneratorPanel";
 import {
@@ -72,13 +77,6 @@ const PAGE_SIZE_OPTIONS = [
   { value: "letter", label: "Letter" },
 ];
 
-const ZOOM_OPTIONS = [
-  { value: "0.6", label: "60%" },
-  { value: "0.75", label: "75%" },
-  { value: "0.9", label: "90%" },
-  { value: "1", label: "100%" },
-];
-
 export function TemplatesView({
   profile,
   customTemplates,
@@ -107,7 +105,7 @@ export function TemplatesView({
   const [saving, setSaving] = useState(false);
   const { exporting, exportPdf } = usePdfExport(onNotify);
   const [pageSize, setPageSize] = useState<PageSize>(defaultPageSize);
-  const [zoom, setZoom] = useState<number>(0.75);
+  const [zoom, setZoom] = useState<PreviewZoomValue>("fit");
   const [deleteTarget, setDeleteTarget] = useState<CustomCvTemplate | null>(null);
 
   const previewDocument = useMemo(() => buildPreviewCvDocument(profile), [profile]);
@@ -420,17 +418,9 @@ export function TemplatesView({
 
         <div className="workspace-right">
           <div className="preview-toolbar no-print">
-            <div className="row-inline" style={{ gap: 10, minWidth: 0, flexWrap: "wrap" }}>
+            <div className="preview-toolbar-group">
               <span
-                style={{
-                  fontSize: 13,
-                  fontWeight: 600,
-                  color: "var(--text-primary)",
-                  maxWidth: 210,
-                  overflow: "hidden",
-                  textOverflow: "ellipsis",
-                  whiteSpace: "nowrap",
-                }}
+                className="preview-template-title"
                 title={activePreviewLabel}
               >
                 {activePreviewLabel}
@@ -438,7 +428,7 @@ export function TemplatesView({
               <Select
                 size="sm"
                 ariaLabel="Preview page size"
-                style={{ width: 88 }}
+                className="preview-compact-select"
                 value={pageSize}
                 onValueChange={(v) => setPageSize(v as PageSize)}
                 options={PAGE_SIZE_OPTIONS}
@@ -446,10 +436,10 @@ export function TemplatesView({
               <Select
                 size="sm"
                 ariaLabel="Preview zoom"
-                style={{ width: 80 }}
-                value={String(zoom)}
-                onValueChange={(v) => setZoom(Number(v))}
-                options={ZOOM_OPTIONS}
+                className="preview-zoom-select"
+                value={zoom}
+                onValueChange={(v) => setZoom(v as PreviewZoomValue)}
+                options={PREVIEW_ZOOM_OPTIONS}
               />
               <span className="template-toolbar-divider" aria-hidden="true" />
               <ParagraphAlignmentPicker
@@ -460,7 +450,7 @@ export function TemplatesView({
               />
             </div>
 
-            <div className="row-inline" style={{ flexShrink: 0 }}>
+            <div className="preview-toolbar-actions">
               <button
                 type="button"
                 className="btn btn-sm"
@@ -478,29 +468,22 @@ export function TemplatesView({
             </div>
           </div>
 
-          <div className="preview-canvas">
-            <div
-              style={{
-                transform: `scale(${zoom})`,
-                transformOrigin: "top center",
-              }}
-            >
-              {draft ? (
-                <ConfigurableTemplateLayout
+          <CvPreviewStage pageSize={pageSize} zoom={zoom}>
+            {draft ? (
+              <ConfigurableTemplateLayout
+                document={previewDocument}
+                pageSize={pageSize}
+                styleSpec={draft.style}
+              />
+            ) : (
+              BuiltInComponent && (
+                <BuiltInComponent
                   document={previewDocument}
                   pageSize={pageSize}
-                  styleSpec={draft.style}
                 />
-              ) : (
-                BuiltInComponent && (
-                  <BuiltInComponent
-                    document={previewDocument}
-                    pageSize={pageSize}
-                  />
-                )
-              )}
-            </div>
-          </div>
+              )
+            )}
+          </CvPreviewStage>
         </div>
       </div>
 

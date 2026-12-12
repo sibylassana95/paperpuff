@@ -103,7 +103,7 @@ export function ApplicationsView({
             <span>
               Prefill in seconds from an existing CV file or pasted text, or fill in your experience, education, skills, and languages manually.
             </span>
-            <div className="row-inline" style={{ marginTop: 8 }}>
+            <div className="row-inline" style={{ marginTop: 8, flexWrap: "wrap" }}>
               <button
                 type="button"
                 className="btn btn-primary btn-sm"
@@ -127,7 +127,7 @@ export function ApplicationsView({
             title="No applications yet"
             description="Paste a job vacancy URL to create your first tailored CV, or export a general-purpose CV directly from your Profile."
             action={
-              <div className="row-inline" style={{ justifyContent: "center" }}>
+              <div className="row-inline" style={{ justifyContent: "center", flexWrap: "wrap" }}>
                 <button
                   type="button"
                   className="btn btn-primary"
@@ -178,7 +178,7 @@ export function ApplicationsView({
                 })}
               </div>
 
-              <div style={{ width: 260 }}>
+              <div className="applications-search-wrap">
                 <label htmlFor="applications-search" className="sr-only">
                   Search applications
                 </label>
@@ -227,11 +227,13 @@ export function ApplicationsView({
                               "No company specified"}
                           </div>
                         </td>
-                        <td className="entry-meta">{app.appliedDate}</td>
+                        <td className="entry-meta" style={{ whiteSpace: "nowrap" }}>
+                          {app.appliedDate}
+                        </td>
                         <td>
                           <Select
                             size="sm"
-                            style={{ width: 154 }}
+                            className="app-status-select"
                             ariaLabel={`Application status for ${app.jobTitle}`}
                             value={app.status}
                             onValueChange={(value) =>

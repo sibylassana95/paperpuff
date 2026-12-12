@@ -697,7 +697,7 @@ export function SettingsView({
                         </span>
                       </div>
 
-                      <div className="row-inline">
+                      <div className="api-key-input-row">
                         <input
                           id="settings-api-key"
                           className="input"

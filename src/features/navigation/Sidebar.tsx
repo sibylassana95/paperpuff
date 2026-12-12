@@ -34,12 +34,12 @@ export function Sidebar({
 }: SidebarProps) {
   return (
     <aside className="sidebar" aria-label="Primary navigation">
-      <div>
+      <div className="sidebar-top">
         <div className="sidebar-brand">
           <div className="brand-mark">
             <img src={paperpuffLogo} alt="Paperpuff logo" />
           </div>
-          <div>
+          <div className="sidebar-brand-text">
             <span className="brand-name">Paperpuff</span>
             <span className="brand-tagline">Factual CV Tailoring</span>
           </div>
@@ -50,12 +50,13 @@ export function Sidebar({
             type="button"
             id="nav-applications"
             className="nav-item"
+            title={`Applications (${applicationCount})`}
             aria-current={activeRoute === "applications" ? "page" : undefined}
             onClick={() => onNavigate("applications")}
           >
             <span className="nav-item-left">
               <IconBriefcase size={16} />
-              <span>Applications</span>
+              <span className="nav-label">Applications</span>
             </span>
             <span className="nav-count" aria-label={`${applicationCount} applications`}>
               {applicationCount}
@@ -66,12 +67,13 @@ export function Sidebar({
             type="button"
             id="nav-general-cv"
             className="nav-item"
+            title="General CV"
             aria-current={activeRoute === "general-cv" ? "page" : undefined}
             onClick={() => onNavigate("general-cv")}
           >
             <span className="nav-item-left">
               <IconFileText size={16} />
-              <span>General CV</span>
+              <span className="nav-label">General CV</span>
             </span>
           </button>
 
@@ -79,12 +81,13 @@ export function Sidebar({
             type="button"
             id="nav-profile"
             className="nav-item"
+            title={profileReady ? "Profile" : "Profile (Setup)"}
             aria-current={activeRoute === "profile" ? "page" : undefined}
             onClick={() => onNavigate("profile")}
           >
             <span className="nav-item-left">
               <IconUser size={16} />
-              <span>Profile</span>
+              <span className="nav-label">Profile</span>
             </span>
             {!profileReady && (
               <span className="nav-count" title="Complete your profile to tailor CVs">
@@ -97,12 +100,13 @@ export function Sidebar({
             type="button"
             id="nav-templates"
             className="nav-item"
+            title={`Templates (${templateCount})`}
             aria-current={activeRoute === "templates" ? "page" : undefined}
             onClick={() => onNavigate("templates")}
           >
             <span className="nav-item-left">
               <IconPalette size={16} />
-              <span>Templates</span>
+              <span className="nav-label">Templates</span>
             </span>
             <span className="nav-count" aria-label={`${templateCount} templates`}>
               {templateCount}
@@ -113,26 +117,34 @@ export function Sidebar({
             type="button"
             id="nav-settings"
             className="nav-item"
+            title="Settings"
             aria-current={activeRoute === "settings" ? "page" : undefined}
             onClick={() => onNavigate("settings")}
           >
             <span className="nav-item-left">
               <IconSettings size={16} />
-              <span>Settings</span>
+              <span className="nav-label">Settings</span>
             </span>
           </button>
         </nav>
       </div>
 
       <div className="sidebar-footer">
-        <div className="security-pill">
+        <div
+          className="security-pill"
+          title={
+            securityStatus?.dataEncryptedAtRest
+              ? "Encrypted on device"
+              : "Stored locally on device"
+          }
+        >
           <span
             className={`security-dot ${
               securityStatus?.credentialStoreAvailable === false ? "warn" : ""
             }`}
             aria-hidden="true"
           />
-          <span>
+          <span className="security-label">
             {securityStatus?.dataEncryptedAtRest
               ? "Encrypted on device"
               : "Stored locally on device"}
