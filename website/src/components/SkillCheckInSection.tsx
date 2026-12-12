@@ -289,7 +289,7 @@ export function SkillCheckInSection() {
                       </span>
                       <div className="checkin-prompt-line">
                         <h3>{currentSkill.name}</h3>
-                        <span>— do you have this skill?</span>
+                        <span>- do you have this skill?</span>
                       </div>
                     </div>
 
@@ -346,7 +346,7 @@ export function SkillCheckInSection() {
               <h3>Grows your real Profile</h3>
               <p>
                 Confirmed skills are saved straight to your local Profile with
-                the right category — ready for this CV and every role after it.
+                the right category - ready for this CV and every role after it.
               </p>
             </article>
 

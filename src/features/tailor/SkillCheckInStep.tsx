@@ -213,10 +213,10 @@ export function SkillCheckInStep({
               </div>
               <h3 className="skill-checkin-summary-title">
                 {confirmedItems.length > 0
-                  ? `Great catch — ${confirmedItems.length} ${confirmedItems.length === 1 ? "skill" : "skills"} ready to save to your Profile`
+                  ? `Great catch - ${confirmedItems.length} ${confirmedItems.length === 1 ? "skill" : "skills"} ready to save to your Profile`
                   : matchedSkills.length > 0
-                    ? `All set — we'll highlight your ${matchedSkills.length} matched Profile ${matchedSkills.length === 1 ? "strength" : "strengths"}`
-                    : "All set — continuing with your existing Profile"}
+                    ? `All set - we'll highlight your ${matchedSkills.length} matched Profile ${matchedSkills.length === 1 ? "strength" : "strengths"}`
+                    : "All set - continuing with your existing Profile"}
               </h3>
               <p className="skill-checkin-summary-sub">
                 {confirmedItems.length > 0
@@ -309,7 +309,7 @@ export function SkillCheckInStep({
                     {currentItem.candidate.skill.name}
                   </h3>
                   <span className="skill-spotlight-question">
-                    — do you have this skill?
+                    - do you have this skill?
                   </span>
                 </div>
               </div>
