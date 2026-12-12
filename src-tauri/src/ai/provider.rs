@@ -492,7 +492,7 @@ pub struct RawTailoredCvOutput {
 }
 
 /// Input to AI-assisted declarative CV template generation.
-/// Contains ONLY visual style preferences (and optional base tokens) — never user PII or CV facts.
+/// Contains ONLY visual style preferences (and optional base tokens) - never user PII or CV facts.
 #[derive(Debug, Clone)]
 pub struct TemplateGenerationInput {
     pub prompt: String,
