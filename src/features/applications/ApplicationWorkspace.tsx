@@ -131,7 +131,7 @@ export function ApplicationWorkspace({
   return (
     <>
       <header className="page-header no-print">
-        <div className="row-inline" style={{ gap: 14 }}>
+        <div className="workspace-header-lead">
           <button
             type="button"
             className="btn btn-sm"
@@ -142,7 +142,7 @@ export function ApplicationWorkspace({
             Back
           </button>
           <div className="page-header-text">
-            <div className="row-inline" style={{ gap: 10 }}>
+            <div className="workspace-header-title-row">
               <h1>{jobDraft.title || "Untitled Role"}</h1>
               <StatusBadge status={statusDraft} />
             </div>
