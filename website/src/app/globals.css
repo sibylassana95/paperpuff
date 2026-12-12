@@ -989,16 +989,21 @@ h1 .highlight::before {
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
-  gap: 24px;
+  gap: 10px 20px;
   min-height: 54px;
-  padding: 10px 0;
+  padding: 12px 0;
   font-weight: 800;
   font-size: 13px;
 }
 
+.ticker-inner span {
+  white-space: nowrap;
+}
+
 .ticker b {
   color: var(--lime);
-  font-size: 17px;
+  font-size: 16px;
+  line-height: 1;
 }
 
 /* Shared Section Headings */
@@ -5904,6 +5909,34 @@ footer {
 }
 
 @media (max-width: 740px) {
+  .ticker {
+    border-block-width: 2px;
+  }
+  .ticker-inner {
+    gap: 8px;
+    padding: 14px 0;
+    min-height: 0;
+    font-size: 11.5px;
+  }
+  .ticker b {
+    display: none;
+  }
+  .ticker-inner span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    line-height: 1.2;
+  }
+  .ticker-inner span::before {
+    content: "✳";
+    color: var(--lime);
+    font-size: 11px;
+    line-height: 1;
+  }
   .hero-builder-chip {
     padding: 3px 6px;
     font-size: 9px;
