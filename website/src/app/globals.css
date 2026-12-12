@@ -2412,17 +2412,17 @@ footer {
     max-width: 320px;
     margin: 0 auto;
   }
-  .hero-footer-copy {
+  .hero-art {
     order: 2;
+    margin: 4px auto 0;
+    min-height: 378px;
+  }
+  .hero-footer-copy {
+    order: 3;
     position: relative;
     z-index: 2;
     text-align: center;
-    margin-top: 6px;
-  }
-  .hero-art {
-    order: 3;
-    margin: 14px auto 0;
-    min-height: 378px;
+    margin-top: 10px;
   }
   .hero-footer-copy .hero-actions {
     flex-direction: column;
