@@ -7,13 +7,13 @@ export const siteConfig = {
   ).replace(/\/+$/, ""),
   tagline: "Free, open-source CV builder & job tailor",
   description:
-    "PaperPuff is a free, open-source, local-first desktop CV builder for macOS and Windows — design and export a clean general CV anytime, or tailor and craft it honestly for every job you apply to.",
+    "PaperPuff is a free, open-source, local-first desktop CV builder for macOS and Windows - design and export a clean general CV anytime, or tailor and craft it honestly for every job you apply to.",
   ogImage: {
     url: "/og-image.png",
     width: 1200,
     height: 630,
     type: "image/png",
-    alt: "PaperPuff — Build your CV once. Craft it for every job. Free, open-source desktop CV builder and honest job tailor for macOS and Windows.",
+    alt: "PaperPuff - Build your CV once. Craft it for every job. Free, open-source desktop CV builder and honest job tailor for macOS and Windows.",
   },
   githubRepo: process.env.NEXT_PUBLIC_GITHUB_REPO || "vmiguellima/paperpuff",
   githubUrl:

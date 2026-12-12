@@ -49,11 +49,11 @@ export default function HomePage() {
                 <p className="hero-lead">
                   <span className="hero-copy-desktop">
                     Meet PaperPuff: the free, local-first CV builder that lets
-                    you design and export a sharp general CV anytime — and
+                    you design and export a sharp general CV anytime - and
                     tailor it honestly to each role you apply for.
                   </span>
                   <span className="hero-copy-mobile">
-                    Build a crisp general CV offline — and tailor it honestly to
+                    Build a crisp general CV offline - and tailor it honestly to
                     every job you apply for.
                   </span>
                 </p>
@@ -64,7 +64,7 @@ export default function HomePage() {
 
                 <p className="proof-line">
                   <strong>100% free &amp; 100% still you.</strong> Build offline
-                  with zero AI — or tailor per role without ever inventing a
+                  with zero AI - or tailor per role without ever inventing a
                   secret career as an astronaut.
                 </p>
               </div>
@@ -140,7 +140,7 @@ export default function HomePage() {
                       ✓
                     </span>
                     <span>
-                      <strong>Add Custom Sections</strong> — Open Source,
+                      <strong>Add Custom Sections</strong> - Open Source,
                       Projects, Publications, Certifications, Volunteering,
                       Speaking, or Awards.
                     </span>
@@ -150,7 +150,7 @@ export default function HomePage() {
                       ✓
                     </span>
                     <span>
-                      <strong>Curate without overwriting</strong> — toggle
+                      <strong>Curate without overwriting</strong> - toggle
                       entries, reorder bullets, tweak wording locally, and sync
                       from Profile anytime.
                     </span>
@@ -182,7 +182,7 @@ export default function HomePage() {
                     Strict anti-hallucination
                   </span>
                 </div>
-                <h3>Adapt your CV to every role — honestly.</h3>
+                <h3>Adapt your CV to every role - honestly.</h3>
                 <p className="workflow-lead">
                   Found a role you care about? Paste the job link or description
                   and craft a targeted version that highlights your most
@@ -205,7 +205,7 @@ export default function HomePage() {
                     </span>
                     <span>
                       <strong>Deterministic Rust Grounding</strong> anchors
-                      every role, date, skill, and custom item to your Profile —
+                      every role, date, skill, and custom item to your Profile -
                       blocking invented claims.
                     </span>
                   </li>
@@ -270,7 +270,7 @@ export default function HomePage() {
                 <h3>Build a General CV offline</h3>
                 <p>
                   Preview, toggle entries, reorder highlights, and export a
-                  clean general-purpose PDF directly from your master Profile —
+                  clean general-purpose PDF directly from your master Profile -
                   zero AI or target job required.
                 </p>
               </article>
@@ -283,7 +283,7 @@ export default function HomePage() {
                 <p>
                   Go beyond work history with Open Source, Projects,
                   Publications, Certifications, Volunteering, Speaking, Awards,
-                  or your own custom sections — supported in General CV, AI
+                  or your own custom sections - supported in General CV, AI
                   tailoring, and PDF export.
                 </p>
               </article>
@@ -296,7 +296,7 @@ export default function HomePage() {
                 <p>
                   Paste a job listing URL or description to emphasize your most
                   relevant experience while flagging genuine vacancy gaps
-                  separately — never inventing qualifications.
+                  separately - never inventing qualifications.
                 </p>
               </article>
 
@@ -337,8 +337,8 @@ export default function HomePage() {
                 </span>
                 <h3>Skip retyping your career</h3>
                 <p>
-                  Drop an existing PDF, Word (.docx), or text CV — or paste your
-                  resume — to prefill your master Profile (including custom
+                  Drop an existing PDF, Word (.docx), or text CV - or paste your
+                  resume - to prefill your master Profile (including custom
                   sections) in seconds.
                 </p>
               </article>
@@ -373,7 +373,7 @@ export default function HomePage() {
 
               <article className="step">
                 <span className="step-num">2</span>
-                <h3>Export general — or tailor per job</h3>
+                <h3>Export general - or tailor per job</h3>
                 <p>
                   Curate and export a clean General CV immediately offline, or
                   paste a job posting, run a quick skill check-in, and craft a
@@ -428,7 +428,7 @@ export default function HomePage() {
                   <h3>Secrets stored securely</h3>
                   <p>
                     Optional ChatGPT OAuth tokens and AI API keys are kept
-                    strictly in macOS Keychain or Windows Credential Manager —
+                    strictly in macOS Keychain or Windows Credential Manager -
                     never written to plain files.
                   </p>
                 </div>
@@ -574,7 +574,7 @@ export default function HomePage() {
             />
             <h2>Ready to build your best CV?</h2>
             <p>
-              Download PaperPuff free for macOS or Windows — design and export
+              Download PaperPuff free for macOS or Windows - design and export
               your general CV offline today, and tailor it honestly for every
               role you apply to.
             </p>
@@ -598,7 +598,7 @@ export default function HomePage() {
             </span>
           </a>
           <p>
-            Free, open-source CV builder &amp; honest job tailor — made for real
+            Free, open-source CV builder &amp; honest job tailor - made for real
             people and real experience.
           </p>
           <nav className="footer-links" aria-label="Footer navigation">

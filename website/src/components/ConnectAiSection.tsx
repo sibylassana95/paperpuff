@@ -25,12 +25,12 @@ export function ConnectAiSection() {
     <section className="connect-section" id="connect-ai">
       <div className="wrap">
         <div className="section-heading">
-          <span className="section-pill">✦ AI when you want it — never forced</span>
+          <span className="section-pill">✦ AI when you want it - never forced</span>
           <h2>Build completely offline. Plug in AI to tailor faster.</h2>
           <p>
             Build and export your General CV with zero AI or accounts. When
             you&apos;re ready to tailor for a specific role, sign in with
-            ChatGPT in one click — or bring your own API key, local Ollama
+            ChatGPT in one click - or bring your own API key, local Ollama
             model, or built-in offline matcher.
           </p>
         </div>
@@ -193,7 +193,7 @@ export function ConnectAiSection() {
               <h3>Build &amp; tailor 100% offline</h3>
               <p>
                 Don&apos;t want to connect anything at all? Build and export
-                your General CV offline — or use PaperPuff&apos;s built-in
+                your General CV offline - or use PaperPuff&apos;s built-in
                 offline matcher to score and tailor CVs right on your computer.
               </p>
             </article>

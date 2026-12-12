@@ -21,7 +21,7 @@ export function TemplatesTeaserSection() {
           <h2>Pick a layout. Style every detail. Or describe your own.</h2>
           <p>
             Use the same templates across your General CV and tailored
-            applications — start with <strong>Classic Editorial</strong> or
+            applications - start with <strong>Classic Editorial</strong> or
             two-column <strong>Modern Executive</strong>, adjust colors, fonts,
             paragraph alignment, and section order visually, or prompt AI for a
             print-safe template with exact PDF parity.

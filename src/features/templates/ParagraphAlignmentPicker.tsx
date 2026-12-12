@@ -20,14 +20,14 @@ export const PARAGRAPH_ALIGNMENT_OPTIONS: ParagraphAlignmentOption[] = [
     value: "left",
     label: "Left",
     ariaLabel: "Align paragraphs left",
-    hint: "Crisp ragged-right edge — optimal readability and ATS scannability.",
+    hint: "Crisp ragged-right edge - optimal readability and ATS scannability.",
     Icon: IconAlignLeft,
   },
   {
     value: "center",
     label: "Center",
     ariaLabel: "Align paragraphs center",
-    hint: "Balanced symmetrical flow — pairs best with centered editorial headers.",
+    hint: "Balanced symmetrical flow - pairs best with centered editorial headers.",
     Icon: IconAlignCenter,
   },
   {
@@ -41,7 +41,7 @@ export const PARAGRAPH_ALIGNMENT_OPTIONS: ParagraphAlignmentOption[] = [
     value: "justify",
     label: "Justify",
     ariaLabel: "Justify paragraphs",
-    hint: "Even left and right margins — classic executive and editorial print look.",
+    hint: "Even left and right margins - classic executive and editorial print look.",
     Icon: IconAlignJustify,
   },
 ];
@@ -110,7 +110,7 @@ export function ParagraphAlignmentPicker({
               role="radio"
               aria-checked={isSelected}
               aria-label={option.ariaLabel}
-              title={`${option.label} — ${option.hint}`}
+              title={`${option.label} - ${option.hint}`}
               tabIndex={isSelected ? 0 : -1}
               className={`template-align-toolbar-btn ${isSelected ? "active" : ""}`}
               onClick={() => onChange(option.value)}

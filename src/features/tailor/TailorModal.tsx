@@ -658,7 +658,7 @@ export function TailorModal({
                   </strong>
                 </div>
                 <span>
-                  {savedSkillsInSession.join(", ")} — now verified in your Profile and ready to be grounded in this tailored CV.
+                  {savedSkillsInSession.join(", ")} - now verified in your Profile and ready to be grounded in this tailored CV.
                 </span>
               </div>
             )}

@@ -22,7 +22,7 @@ const PRODUCT_SCREENS: ProductScreen[] = [
     badge: "General & tailored CVs",
     title: "Build and edit every line beside a live A4 or Letter sheet.",
     description:
-      "Curate a General CV directly from your Profile or refine a tailored version — toggle entries and custom sections, reorder highlights, and export a crisp, text-selectable vector PDF.",
+      "Curate a General CV directly from your Profile or refine a tailored version - toggle entries and custom sections, reorder highlights, and export a crisp, text-selectable vector PDF.",
     imageSrc: "/images/showcase-workspace.png",
     imageAlt:
       "PaperPuff desktop app showing the split-pane CV editor on the left and the Classic Editorial live A4 CV preview on the right",
@@ -44,7 +44,7 @@ const PRODUCT_SCREENS: ProductScreen[] = [
     id: "import",
     tabLabel: "Prefill from CV",
     badge: "10-second setup",
-    title: "Drop your existing PDF or Word CV — skip retyping.",
+    title: "Drop your existing PDF or Word CV - skip retyping.",
     description:
       "Upload a PDF, DOCX, TXT, or Markdown file, or paste your resume text to prefill work history, skills, and custom sections. Review every field before saving.",
     imageSrc: "/images/showcase-import.png",
@@ -57,7 +57,7 @@ const PRODUCT_SCREENS: ProductScreen[] = [
     badge: "Zero CV fiction",
     title: "Verified facts on your CV. Honest gaps on the side.",
     description:
-      "When tailoring for a job, every item stays anchored to your real Profile. Missing job requirements are flagged separately for interview prep — never invented.",
+      "When tailoring for a job, every item stays anchored to your real Profile. Missing job requirements are flagged separately for interview prep - never invented.",
     imageSrc: "/images/showcase-factcheck.png",
     imageAlt:
       "PaperPuff Fact Check panel showing verified profile sources, matched strengths, and flagged vacancy gaps beside the live CV preview",
@@ -89,7 +89,7 @@ export function ProductShowcase() {
           <span className="section-pill">Inside the desktop app</span>
           <h2>One calm workspace for building &amp; tailoring your CV.</h2>
           <p>
-            Real screenshots of PaperPuff in action — no noisy dashboards, no
+            Real screenshots of PaperPuff in action - no noisy dashboards, no
             paywalled PDF exports, just clean tools that get you to a better CV
             faster.
           </p>
