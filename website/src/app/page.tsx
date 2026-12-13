@@ -4,6 +4,7 @@ import { BuyMeACoffeeButton } from "@/components/BuyMeACoffeeButton";
 import { ConnectAiSection } from "@/components/ConnectAiSection";
 import { DownloadProvider } from "@/components/DownloadProvider";
 import { DownloadSection } from "@/components/DownloadSection";
+import { FaqSection } from "@/components/FaqSection";
 import { HeroAppShowcase } from "@/components/HeroAppShowcase";
 import { HeroDownloadCta } from "@/components/HeroDownloadCta";
 import { Navbar } from "@/components/Navbar";
@@ -11,6 +12,7 @@ import { ProductShowcase } from "@/components/ProductShowcase";
 import { SkillCheckInSection } from "@/components/SkillCheckInSection";
 import { TemplatesTeaserSection } from "@/components/TemplatesTeaserSection";
 import { siteConfig } from "@/config/site";
+import { buildHomeJsonLd, serializeJsonLd } from "@/lib/structuredData";
 
 const AI_PROVIDERS = [
   "Zero AI (Offline)",
@@ -22,9 +24,15 @@ const AI_PROVIDERS = [
   "Offline Matcher",
 ];
 
+const HOME_JSON_LD = serializeJsonLd(buildHomeJsonLd());
+
 export default function HomePage() {
   return (
     <DownloadProvider>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: HOME_JSON_LD }}
+      />
       <Navbar />
 
       <main id="main">
@@ -36,25 +44,29 @@ export default function HomePage() {
                 <span className="eyebrow">
                   <i aria-hidden="true" />{" "}
                   <span className="hero-copy-desktop">
-                    Free &amp; open-source CV builder · macOS &amp; Windows
+                    Free open-source resume builder &amp; CV maker · macOS &amp;
+                    Windows
                   </span>
                   <span className="hero-copy-mobile">
-                    Free open-source CV builder · macOS &amp; Win
+                    Free resume &amp; CV builder · macOS &amp; Win
                   </span>
                 </span>
                 <h1>
-                  Build your CV once.{" "}
-                  <span className="highlight">Craft it</span> for every job.
+                  Build your resume once.{" "}
+                  <span className="highlight">Tailor your CV</span> for every
+                  job.
                 </h1>
                 <p className="hero-lead">
                   <span className="hero-copy-desktop">
-                    Meet PaperPuff: the free, local-first CV builder that lets
-                    you design and export a sharp general CV anytime - and
-                    tailor it honestly to each role you apply for.
+                    Meet PaperPuff: the free, local-first desktop resume
+                    builder, CV creator, and honest CV &amp; resume tailor.
+                    Export an ATS-friendly general PDF offline anytime - or
+                    tailor your curriculum vitae to each role without inventing
+                    experience.
                   </span>
                   <span className="hero-copy-mobile">
-                    Build a crisp general CV offline - and tailor it honestly to
-                    every job you apply for.
+                    Free offline resume builder &amp; CV maker - and an honest
+                    CV tailor for every job you apply to.
                   </span>
                 </p>
               </div>
@@ -64,8 +76,8 @@ export default function HomePage() {
 
                 <p className="proof-line">
                   <strong>100% free &amp; 100% still you.</strong> Build offline
-                  with zero AI - or tailor per role without ever inventing a
-                  secret career as an astronaut.
+                  with zero AI - or tailor your resume per role without ever
+                  inventing a secret career as an astronaut.
                 </p>
               </div>
             </div>
@@ -77,17 +89,17 @@ export default function HomePage() {
         {/* Ticker */}
         <div className="ticker" aria-label="Highlights">
           <div className="wrap ticker-inner">
-            <span>General CV Builder</span>
+            <span>Free Resume &amp; CV Builder</span>
             <b aria-hidden="true">✳</b>
-            <span>Per-Job CV Tailoring</span>
+            <span>Honest CV &amp; Resume Tailor</span>
             <b aria-hidden="true">✳</b>
             <span>Custom CV Sections</span>
             <b aria-hidden="true">✳</b>
             <span>Guided Skill Check-In</span>
             <b aria-hidden="true">✳</b>
-            <span>Visual &amp; AI Template Studio</span>
+            <span>ATS-Friendly Templates</span>
             <b aria-hidden="true">✳</b>
-            <span>Crisp vector PDF export</span>
+            <span>Crisp Vector PDF Export</span>
           </div>
         </div>
 
@@ -99,13 +111,14 @@ export default function HomePage() {
                 One Master Profile · Two Calm Workflows
               </span>
               <h2>
-                A complete CV builder first. A sharp job tailor whenever you
-                need one.
+                A complete resume &amp; CV builder first. An honest CV tailor
+                whenever you need one.
               </h2>
               <p>
                 Keep your full career history in one private local Profile.
-                Export a clean general-purpose CV in seconds, or spin off
-                role-specific versions without duplicating files across folders.
+                Create a clean general resume or curriculum vitae in seconds, or
+                tailor role-specific versions without duplicating files across
+                folders.
               </p>
             </div>
 
@@ -113,17 +126,17 @@ export default function HomePage() {
               <article className="workflow-card">
                 <div className="workflow-card-top">
                   <span className="workflow-badge is-builder">
-                    01 · General CV Builder
+                    01 · Resume &amp; CV Creator
                   </span>
                   <span className="workflow-meta">
                     No AI or job link required
                   </span>
                 </div>
-                <h3>Build &amp; export a polished CV anytime.</h3>
+                <h3>Build &amp; export a polished resume or CV anytime.</h3>
                 <p className="workflow-lead">
-                  Just need an up-to-date resume for your portfolio, networking,
-                  or a recruiter intro? Build directly from your saved Profile
-                  with zero prompts or subscriptions.
+                  Need a sharp, up-to-date resume or curriculum vitae for your
+                  portfolio, networking, or a recruiter intro? Build directly
+                  from your saved Profile with zero prompts or subscriptions.
                 </p>
                 <ul className="workflow-list">
                   <li>
@@ -132,7 +145,7 @@ export default function HomePage() {
                     </span>
                     <span>
                       <strong>Prefill in 10 seconds</strong> from an existing
-                      PDF, DOCX, TXT, or pasted text.
+                      PDF, DOCX, TXT, or pasted resume.
                     </span>
                   </li>
                   <li>
@@ -160,8 +173,8 @@ export default function HomePage() {
                       ✓
                     </span>
                     <span>
-                      <strong>Export crisp vector PDFs</strong> in A4 or US
-                      Letter with exact live-preview parity.
+                      <strong>Export ATS-friendly vector PDFs</strong> in A4 or
+                      US Letter with exact live-preview parity.
                     </span>
                   </li>
                 </ul>
@@ -176,17 +189,17 @@ export default function HomePage() {
               <article className="workflow-card is-tailor">
                 <div className="workflow-card-top">
                   <span className="workflow-badge is-tailor">
-                    02 · Tailor &amp; Craft per Job
+                    02 · CV &amp; Resume Tailor
                   </span>
                   <span className="workflow-meta is-pink">
                     Strict anti-hallucination
                   </span>
                 </div>
-                <h3>Adapt your CV to every role - honestly.</h3>
+                <h3>Tailor your CV &amp; resume to every role - honestly.</h3>
                 <p className="workflow-lead">
                   Found a role you care about? Paste the job link or description
-                  and craft a targeted version that highlights your most
-                  relevant verified work.
+                  to craft a tailored resume that highlights your most relevant
+                  verified experience.
                 </p>
                 <ul className="workflow-list">
                   <li>
@@ -224,7 +237,8 @@ export default function HomePage() {
                     </span>
                     <span>
                       <strong>Frozen Application Snapshots</strong> save the
-                      exact CV version, status, date, and notes per role.
+                      exact tailored CV version, status, date, and notes per
+                      role.
                     </span>
                   </li>
                 </ul>
@@ -258,7 +272,8 @@ export default function HomePage() {
               <h2>Everything you need to build, tailor, and track.</h2>
               <p>
                 One calm desktop workspace for your reusable master Profile,
-                General CV exports, role-specific CVs, and tracked applications.
+                offline resume and CV exports, honest per-job tailoring, and
+                tracked applications.
               </p>
             </div>
 
@@ -267,11 +282,11 @@ export default function HomePage() {
                 <span className="feature-icon" aria-hidden="true">
                   ▤
                 </span>
-                <h3>Build a General CV offline</h3>
+                <h3>Offline resume &amp; CV maker</h3>
                 <p>
                   Preview, toggle entries, reorder highlights, and export a
-                  clean general-purpose PDF directly from your master Profile -
-                  zero AI or target job required.
+                  clean general-purpose resume or curriculum vitae PDF directly
+                  from your master Profile - zero AI or target job required.
                 </p>
               </article>
 
@@ -292,11 +307,11 @@ export default function HomePage() {
                 <span className="feature-icon" aria-hidden="true">
                   ✎
                 </span>
-                <h3>Tailor honestly to each role</h3>
+                <h3>Honest CV &amp; resume tailor</h3>
                 <p>
-                  Paste a job listing URL or description to emphasize your most
-                  relevant experience while flagging genuine vacancy gaps
-                  separately - never inventing qualifications.
+                  Paste a job listing URL or description to tailor your resume
+                  around your most relevant experience while flagging genuine
+                  vacancy gaps separately - never inventing qualifications.
                 </p>
               </article>
 
@@ -304,10 +319,10 @@ export default function HomePage() {
                 <span className="feature-icon" aria-hidden="true">
                   ☻
                 </span>
-                <h3>Style &amp; align before it leaves</h3>
+                <h3>ATS-friendly templates &amp; styling</h3>
                 <p>
                   Switch between Classic Editorial, two-column Modern Executive,
-                  or custom &amp; AI-styled templates, adjust paragraph
+                  or custom &amp; AI-styled resume templates, adjust paragraph
                   alignment, edit bullets side by side, and export crisp vector
                   PDFs.
                 </p>
@@ -322,9 +337,9 @@ export default function HomePage() {
                 </span>
                 <h3>Keep your applications straight</h3>
                 <p>
-                  Save each tailored CV snapshot alongside the job details,
-                  date, notes, and status so you always know which version you
-                  sent where.
+                  Save each tailored resume and CV snapshot alongside the job
+                  details, date, notes, and status so you always know which
+                  version you sent where.
                 </p>
                 <Link className="feature-link" href="/applications">
                   Explore application tracking →
@@ -355,8 +370,8 @@ export default function HomePage() {
             <div className="section-heading">
               <h2>From blank page (or old PDF) to ready-to-send.</h2>
               <p>
-                PaperPuff keeps both general CV building and per-job tailoring
-                short, reviewable, and grounded in your real career.
+                PaperPuff keeps both general resume creation and per-job CV
+                tailoring short, reviewable, and grounded in your real career.
               </p>
             </div>
 
@@ -365,9 +380,9 @@ export default function HomePage() {
                 <span className="step-num">1</span>
                 <h3>Prefill or build once</h3>
                 <p>
-                  Upload an existing PDF/DOCX CV or enter your work history,
-                  education, skills, languages, and custom sections locally into
-                  your encrypted Profile.
+                  Upload an existing PDF/DOCX resume or CV, or enter your work
+                  history, education, skills, languages, and custom sections
+                  locally into your encrypted Profile.
                 </p>
               </article>
 
@@ -375,9 +390,9 @@ export default function HomePage() {
                 <span className="step-num">2</span>
                 <h3>Export general - or tailor per job</h3>
                 <p>
-                  Curate and export a clean General CV immediately offline, or
-                  paste a job posting, run a quick skill check-in, and craft a
-                  grounded role-specific version.
+                  Curate and export an ATS-friendly general resume or CV
+                  immediately offline, or paste a job posting, run a quick skill
+                  check-in, and craft a grounded role-specific version.
                 </p>
               </article>
 
@@ -400,8 +415,9 @@ export default function HomePage() {
             <div className="privacy-heading">
               <h2>Your story stays yours.</h2>
               <p>
-                A CV builder should help with your career information, not lock
-                it behind a subscription or quietly collect it.
+                A resume builder and CV maker should help with your career
+                information - not lock your PDF behind an online subscription or
+                quietly harvest your data.
               </p>
             </div>
 
@@ -439,11 +455,11 @@ export default function HomePage() {
                   ✓
                 </span>
                 <div>
-                  <h3>No CV fiction</h3>
+                  <h3>No resume fiction</h3>
                   <p>
-                    When you tailor for a role, PaperPuff prioritizes your saved
-                    experience and automatically strips any unverified skills or
-                    qualifications.
+                    When you tailor a resume or CV for a role, PaperPuff
+                    prioritizes your saved experience and automatically strips
+                    any unverified skills or qualifications.
                   </p>
                 </div>
               </article>
@@ -459,10 +475,10 @@ export default function HomePage() {
                 Open source. <span>Your call.</span>
               </h2>
               <p>
-                PaperPuff is free, MIT-licensed software built in the open with
-                Tauri and Rust. Build general CVs completely offline, or plug in
-                ChatGPT, Claude, Gemini, Ollama, or the built-in offline matcher
-                to tailor per role.
+                PaperPuff is free, MIT-licensed desktop software built in the
+                open with Tauri and Rust. Use it as an offline resume creator
+                and CV maker forever, or plug in ChatGPT, Claude, Gemini,
+                Ollama, or the built-in offline matcher to tailor per role.
               </p>
 
               <div className="provider-pills" aria-label="Supported modes and providers">
@@ -500,7 +516,7 @@ export default function HomePage() {
               <div className="code-line">
                 <span className="pink">workflows</span> ={" "}
                 <span className="lime">
-                  [&quot;General CV Builder&quot;, &quot;Per-Job Tailoring&quot;]
+                  [&quot;Resume &amp; CV Builder&quot;, &quot;Per-Job CV Tailor&quot;]
                 </span>
               </div>
               <div className="code-line">
@@ -530,6 +546,9 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        {/* Frequently Asked Questions (SEO & AEO) */}
+        <FaqSection />
 
         {/* Buy Me a Coffee & GitHub Sponsors Support Section */}
         <section className="support-section" id="support">
@@ -572,11 +591,11 @@ export default function HomePage() {
               width={112}
               height={111}
             />
-            <h2>Ready to build your best CV?</h2>
+            <h2>Ready to build your best resume &amp; CV?</h2>
             <p>
-              Download PaperPuff free for macOS or Windows - design and export
-              your general CV offline today, and tailor it honestly for every
-              role you apply to.
+              Download PaperPuff free for macOS or Windows - build and export an
+              ATS-friendly resume or curriculum vitae offline today, and tailor
+              it honestly for every role you apply to.
             </p>
             <div className="final-actions">
               <a className="button" href="#download">
@@ -598,12 +617,13 @@ export default function HomePage() {
             </span>
           </a>
           <p>
-            Free, open-source CV builder &amp; honest job tailor - made for real
-            people and real experience.
+            Free, open-source desktop resume builder, CV maker &amp; honest CV
+            tailor - made for real people and real experience.
           </p>
           <nav className="footer-links" aria-label="Footer navigation">
             <a href="#workflows">Builder &amp; Tailor</a>
             <a href="#download">Download</a>
+            <a href="#faq">FAQ</a>
             <Link href="/templates">Templates</Link>
             <Link href="/applications">Applications</Link>
             <Link href="/privacy">Privacy</Link>

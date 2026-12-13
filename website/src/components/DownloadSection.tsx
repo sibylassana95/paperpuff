@@ -187,7 +187,8 @@ export function DownloadSection() {
           <h2>Download PaperPuff in one click.</h2>
           <p>
             No account, no subscription, and no watermarks. Pick your computer
-            and start building or tailoring your CV in under a minute.
+            and start building or tailoring your resume and CV in under a
+            minute.
           </p>
         </div>
 

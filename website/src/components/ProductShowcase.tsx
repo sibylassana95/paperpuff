@@ -87,11 +87,11 @@ export function ProductShowcase() {
       <div className="wrap">
         <div className="section-heading">
           <span className="section-pill">Inside the desktop app</span>
-          <h2>One calm workspace for building &amp; tailoring your CV.</h2>
+          <h2>One calm workspace for building &amp; tailoring your resume or CV.</h2>
           <p>
             Real screenshots of PaperPuff in action - no noisy dashboards, no
-            paywalled PDF exports, just clean tools that get you to a better CV
-            faster.
+            paywalled PDF exports, just a fast resume creator and CV tailor that
+            gets you to a better PDF faster.
           </p>
         </div>
 
