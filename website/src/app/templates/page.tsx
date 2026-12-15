@@ -305,9 +305,10 @@ export default function TemplatesPage() {
             applications.
           </p>
           <nav className="footer-links" aria-label="Footer navigation">
-            <Link href="/#download">Download</Link>
+            <Link href="/features">Features</Link>
             <Link href="/templates">Templates</Link>
             <Link href="/applications">Applications</Link>
+            <Link href="/#download">Download</Link>
             <Link href="/privacy">Privacy</Link>
             <Link href="/terms">Terms</Link>
             <a

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
 type DemoMode = "chatgpt" | "apikey";
@@ -93,10 +94,10 @@ export function ConnectAiSection() {
                   </div>
 
                   <div className="connect-demo-btn-row">
-                    <a className="connect-chatgpt-btn" href="#download">
+                    <Link className="connect-chatgpt-btn" href="/#download">
                       <ChatGptMark />
                       <span>Continue with ChatGPT</span>
-                    </a>
+                    </Link>
                     <span className="connect-demo-status">
                       <i aria-hidden="true" /> No API key needed
                     </span>
