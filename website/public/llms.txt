@@ -47,6 +47,7 @@
 ## Key Pages & Documentation
 
 - [Home - Resume Builder, CV Maker & CV Tailor](https://paperpuff.me/)
+- [Features, Workflows, AI Options, Privacy & FAQ](https://paperpuff.me/features)
 - [Resume & CV Templates Studio](https://paperpuff.me/templates)
 - [Job Application Tracker & Tailored CV Snapshots](https://paperpuff.me/applications)
 - [Privacy Policy](https://paperpuff.me/privacy)

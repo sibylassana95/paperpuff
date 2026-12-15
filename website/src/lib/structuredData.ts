@@ -81,10 +81,55 @@ export function buildHomeJsonLd(): Record<string, unknown> {
           "@id": `${siteUrl}/#organization`,
         },
       },
+    ],
+  };
+}
+
+export function buildFeaturesJsonLd(options: {
+  name: string;
+  description: string;
+}): Record<string, unknown> {
+  const siteUrl = siteConfig.siteUrl;
+  const pageUrl = `${siteUrl}/features`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: options.name,
+        description: options.description,
+        inLanguage: "en",
+        isPartOf: {
+          "@id": `${siteUrl}/#website`,
+        },
+        about: {
+          "@id": `${siteUrl}/#software`,
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: siteConfig.name,
+            item: `${siteUrl}/`,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Features & How It Works",
+            item: pageUrl,
+          },
+        ],
+      },
       {
         "@type": "FAQPage",
-        "@id": `${siteUrl}/#faq`,
-        url: `${siteUrl}/#faq`,
+        "@id": `${pageUrl}#faq`,
+        url: `${pageUrl}#faq`,
         mainEntity: FAQ_ITEMS.map((item) => ({
           "@type": "Question",
           name: item.question,
