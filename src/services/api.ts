@@ -1,4 +1,4 @@
-import { invoke } from "@tauri-apps/api/core";
+import { Channel, invoke } from "@tauri-apps/api/core";
 import { open, save } from "@tauri-apps/plugin-dialog";
 import type {
   ApiKeyStatus,
@@ -6,6 +6,7 @@ import type {
   ApplicationStatus,
   ApplicationSummary,
   AppSettings,
+  AppVersionInfo,
   CustomCvTemplate,
   CustomCvTemplateInput,
   CvDocument,
@@ -23,6 +24,9 @@ import type {
   ProviderMetadata,
   ScrapedJobPage,
   SecurityStatus,
+  UpdateCheckResult,
+  UpdateDownloadEvent,
+  UpdateOpenTarget,
   UserProfile,
 } from "../types/domain";
 
@@ -236,6 +240,22 @@ export const api = {
       outputPath: selectedPath,
     });
   },
+
+  // App Updates
+  getAppVersionInfo: () => callCommand<AppVersionInfo>("get_app_version_info"),
+  checkForUpdates: () => callCommand<UpdateCheckResult>("check_for_updates"),
+  installAvailableUpdate: async (
+    onEvent?: (event: UpdateDownloadEvent) => void
+  ): Promise<void> => {
+    const channel = new Channel<UpdateDownloadEvent>();
+    if (onEvent) {
+      channel.onmessage = onEvent;
+    }
+    return callCommand<void>("install_available_update", { onEvent: channel });
+  },
+  restartToApplyUpdate: () => callCommand<void>("restart_to_apply_update"),
+  openUpdateLink: (target: UpdateOpenTarget) =>
+    callCommand<void>("open_update_link", { target }),
 };
 
 export function slugifyFilenameSegment(value: string, maxLength = 32): string {
