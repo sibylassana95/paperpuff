@@ -57,7 +57,7 @@ impl Default for AppSettings {
         provider_configs.insert(
             "openai-compatible".to_string(),
             ProviderConfig {
-                model: "qwen2.5:7b".to_string(),
+                model: "qwen3:8b".to_string(),
                 base_url: Some("http://localhost:11434/v1".to_string()),
                 auth_method: ProviderAuthMethod::ApiKey,
             },

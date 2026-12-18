@@ -280,7 +280,7 @@ export function SettingsView({
       const models = await api.listLocalModels(activeConfig.baseUrl ?? null);
       setLocalModels(models);
       if (models.length === 0) {
-        setLocalModelsMessage("Aucun modèle installé. Lance : ollama pull qwen2.5:7b");
+        setLocalModelsMessage("Aucun modèle installé. Lance : ollama pull qwen3:8b");
       } else {
         setLocalModelsMessage(`${models.length} modèle(s) trouvé(s) : ${models.join(", ")}`);
         if (!models.includes(activeConfig.model)) {

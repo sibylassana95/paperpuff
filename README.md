@@ -11,7 +11,7 @@ Paperpuff est une appli de bureau (Tauri v2 + Rust + React) pour construire un p
 | | Original | Ce fork |
 | :--- | :--- | :--- |
 | Moteur d'IA | OpenAI, ChatGPT (OAuth), Claude, Gemini, compatible OpenAI, hors ligne | **Ollama (local)** + moteur hors ligne uniquement |
-| Moteur par défaut | OpenAI (connexion ChatGPT) | **Ollama** sur `http://localhost:11434/v1`, modèle `qwen2.5:7b` |
+| Moteur par défaut | OpenAI (connexion ChatGPT) | **Ollama** sur `http://localhost:11434/v1`, modèle `qwen3:8b` |
 | Choix du modèle | Saisie manuelle | Bouton **« Détecter mes modèles Ollama »** (liste `ollama list`) |
 | Mises à jour auto | Vérification GitHub au démarrage | **Supprimées** (aucun appel réseau au lancement) |
 | Langue de l'interface | Anglais | **Français** (interface + messages d'erreur principaux) |
@@ -40,7 +40,7 @@ Les anciens réglages éventuels pointant vers OpenAI/Claude/Gemini basculent au
 
 1. **Ollama** : <https://ollama.com>, puis un modèle :
    ```powershell
-   ollama pull qwen2.5:7b
+   ollama pull qwen3:8b
    ```
    Autres bons choix : `llama3.1:8b`, `mistral`, `gemma3:12b` (ta RTX 4070 8 Go encaisse confortablement les modèles 7-8B).
 2. Pour compiler : **Node.js 22 LTS**, **Rust** (rustup) et **Visual Studio Build Tools (C++)**. Le script ci-dessous propose de les installer via `winget`.

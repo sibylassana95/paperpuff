@@ -46,9 +46,9 @@ impl AiProvider for OpenAiCompatibleProvider {
             id: self.id().to_string(),
             name: "Ollama (local)".to_string(),
             description: "Utilise les modèles installés sur ton PC via Ollama (ou LM Studio). Rien ne quitte ta machine.".to_string(),
-            default_model: "qwen2.5:7b".to_string(),
+            default_model: "qwen3:8b".to_string(),
             suggested_models: vec![
-                "qwen2.5:7b".to_string(),
+                "qwen3:8b".to_string(),
                 "llama3.1:8b".to_string(),
                 "mistral".to_string(),
                 "gemma3:12b".to_string(),
