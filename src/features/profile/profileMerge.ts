@@ -233,33 +233,33 @@ export function applyImportedProfile(
 
 export function formatImportToast(stats: ImportApplyStats): string {
   const parts: string[] = [];
-  if (stats.contactUpdated) parts.push("contact info");
-  if (stats.summaryUpdated) parts.push("summary");
+  if (stats.contactUpdated) parts.push("coordonnées");
+  if (stats.summaryUpdated) parts.push("résumé");
   if (stats.experiencesAdded > 0) {
     parts.push(
-      `${stats.experiencesAdded} ${stats.experiencesAdded === 1 ? "experience" : "experiences"}`
+      `${stats.experiencesAdded} ${stats.experiencesAdded === 1 ? "expérience" : "expériences"}`
     );
   }
   if (stats.customSectionsAdded > 0) {
     parts.push(
-      `${stats.customSectionsAdded} custom ${stats.customSectionsAdded === 1 ? "entry" : "entries"}`
+      `${stats.customSectionsAdded} ${stats.customSectionsAdded === 1 ? "entrée personnalisée" : "entrées personnalisées"}`
     );
   }
   if (stats.educationAdded > 0) {
-    parts.push(`${stats.educationAdded} education`);
+    parts.push(`${stats.educationAdded} formation(s)`);
   }
   if (stats.skillsAdded > 0) {
-    parts.push(`${stats.skillsAdded} ${stats.skillsAdded === 1 ? "skill" : "skills"}`);
+    parts.push(`${stats.skillsAdded} ${stats.skillsAdded === 1 ? "compétence" : "compétences"}`);
   }
   if (stats.languagesAdded > 0) {
     parts.push(
-      `${stats.languagesAdded} ${stats.languagesAdded === 1 ? "language" : "languages"}`
+      `${stats.languagesAdded} ${stats.languagesAdded === 1 ? "langue" : "langues"}`
     );
   }
   if (parts.length === 0) {
-    return "Your profile already contained all selected items.";
+    return "Ton profil contenait déjà tous les éléments sélectionnés.";
   }
-  return `Prefilled ${parts.join(", ")} into your Profile.`;
+  return `Ajouté à ton profil : ${parts.join(", ")}.`;
 }
 
 function experienceFingerprint(exp: ExperienceItem): string {

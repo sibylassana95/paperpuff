@@ -1,8 +1,5 @@
 import { useEffect, useState } from "react";
 import {
-  IconArrowUpCircle,
-  IconCheckCircle,
-  IconDownload,
   IconExternalLink,
   IconKey,
   IconLogOut,
@@ -27,10 +24,6 @@ import {
   type ProviderMetadata,
   type SecurityStatus,
 } from "../../types/domain";
-import {
-  formatCheckedTime,
-  type AppUpdaterController,
-} from "../updates/useAppUpdater";
 
 interface SettingsViewProps {
   settings: AppSettings;
@@ -40,7 +33,6 @@ interface SettingsViewProps {
   oauthStatuses: OAuthAccountStatus[];
   securityStatus: SecurityStatus | null;
   saving: boolean;
-  updater?: AppUpdaterController;
   onSaveSettings: (settings: AppSettings) => Promise<void>;
   onSaveApiKey: (providerId: string, apiKey: string) => Promise<void>;
   onDeleteApiKey: (providerId: string) => Promise<void>;
@@ -55,7 +47,7 @@ interface SettingsViewProps {
 
 const DEFAULT_PAGE_SIZE_OPTIONS = [
   { value: "a4", label: "A4 (210 × 297 mm)" },
-  { value: "letter", label: "US Letter (8.5 × 11 in)" },
+  { value: "letter", label: "US Letter (8,5 × 11 po)" },
 ];
 
 function getWelcomeStorageKey(providerId: string): string {
@@ -70,7 +62,6 @@ export function SettingsView({
   oauthStatuses,
   securityStatus,
   saving,
-  updater,
   onSaveSettings,
   onSaveApiKey,
   onDeleteApiKey,
@@ -164,11 +155,11 @@ export function SettingsView({
       pConfig?.authMethod === "oauth" &&
       Boolean(pOAuth?.connected && pOAuth.planUsageEnabled);
 
-    let description = p.isOffline ? "Zero network · runs locally" : p.defaultModel;
+    let description = p.isOffline ? "Aucun réseau · en local" : p.defaultModel;
     if (usingOAuth && p.oauth) {
       description = `${p.oauth.connectedBadgeLabel}${pOAuth?.accountLabel ? ` · ${pOAuth.accountLabel}` : ""}`;
     } else if (!p.isOffline && pKey?.configured) {
-      description = `API key saved · ${pConfig?.model || p.defaultModel}`;
+      description = `Clé API enregistrée · ${pConfig?.model || p.defaultModel}`;
     }
 
     return {
@@ -278,6 +269,31 @@ export function SettingsView({
     }
   };
 
+  const [localModels, setLocalModels] = useState<string[]>([]);
+  const [detectingLocalModels, setDetectingLocalModels] = useState(false);
+  const [localModelsMessage, setLocalModelsMessage] = useState<string | null>(null);
+
+  const handleDetectLocalModels = async () => {
+    setDetectingLocalModels(true);
+    setLocalModelsMessage(null);
+    try {
+      const models = await api.listLocalModels(activeConfig.baseUrl ?? null);
+      setLocalModels(models);
+      if (models.length === 0) {
+        setLocalModelsMessage("Aucun modèle installé. Lance : ollama pull qwen2.5:7b");
+      } else {
+        setLocalModelsMessage(`${models.length} modèle(s) trouvé(s) : ${models.join(", ")}`);
+        if (!models.includes(activeConfig.model)) {
+          updateProviderConfig({ model: models[0] });
+        }
+      }
+    } catch (err) {
+      setLocalModelsMessage(formatApiError(err));
+    } finally {
+      setDetectingLocalModels(false);
+    }
+  };
+
   const handleRefreshModels = async () => {
     if (!activeMeta?.oauth) return;
     setLoadingModels(true);
@@ -308,7 +324,7 @@ export function SettingsView({
     oauthModelSelectOptions.unshift({
       value: activeConfig.model,
       label: activeConfig.model,
-      description: "Saved model",
+      description: "Modèle enregistré",
     });
   }
 
@@ -316,13 +332,13 @@ export function SettingsView({
     <>
       <header className="page-header">
         <div className="page-header-text">
-          <h1>Settings</h1>
+          <h1>Réglages</h1>
           <p>
-            Configure AI providers, browser sign-in or OS-protected API keys, default CV layout, and local security.
+            Configure l'IA locale (Ollama), la mise en page par défaut des CV et la sécurité locale.
           </p>
         </div>
         <div className="page-header-actions">
-          {dirty && <span className="text-muted">Unsaved changes</span>}
+          {dirty && <span className="text-muted">Modifications non enregistrées</span>}
           <button
             type="button"
             id="save-settings-btn"
@@ -330,7 +346,7 @@ export function SettingsView({
             onClick={handleSaveSettings}
             disabled={saving || !dirty}
           >
-            {saving ? "Saving…" : "Save settings"}
+            {saving ? "Enregistrement…" : "Enregistrer les réglages"}
           </button>
         </div>
       </header>
@@ -340,14 +356,14 @@ export function SettingsView({
           {/* AI Provider Configuration */}
           <section className="surface-card section-stack" aria-labelledby="ai-provider-heading">
             <div>
-              <h2 id="ai-provider-heading">AI Provider</h2>
+              <h2 id="ai-provider-heading">Moteur d'IA</h2>
               <p className="text-muted">
-                Switch providers at any time. Every provider runs through Paperpuff&apos;s strict factual grounding layer.
+                Change de moteur quand tu veux. Chaque moteur passe par la couche stricte d'ancrage factuel de Paperpuff.
               </p>
             </div>
 
             <div className="field">
-              <label htmlFor="settings-provider-select">Active provider</label>
+              <label htmlFor="settings-provider-select">Moteur actif</label>
               <Select
                 id="settings-provider-select"
                 value={draft.activeProviderId}
@@ -369,7 +385,7 @@ export function SettingsView({
                 {/* Provider-agnostic Connection Method Switcher (shown whenever an OAuthProvider is registered) */}
                 {activeMeta.oauth && (
                   <div className="field">
-                    <label>Connection method</label>
+                    <label>Méthode de connexion</label>
                     <div
                       className="auth-method-grid"
                       role="radiogroup"
@@ -392,15 +408,15 @@ export function SettingsView({
                           {activeOAuthStatus?.connected && activeOAuthStatus.planUsageEnabled ? (
                             <span className="auth-method-pill connected">
                               <span className="auth-status-dot" />
-                              Connected
+                              Connecté
                             </span>
                           ) : activeOAuthStatus?.connected || activeOAuthStatus?.needsReauth ? (
                             <span className="auth-method-pill warning">
                               <span className="auth-status-dot warning" />
-                              Action needed
+                              Action requise
                             </span>
                           ) : (
-                            <span className="auth-method-pill">No API key</span>
+                            <span className="auth-method-pill">Pas de clé API</span>
                           )}
                         </div>
                         <span className="auth-method-card-sub">
@@ -420,17 +436,17 @@ export function SettingsView({
                         <div className="auth-method-card-top">
                           <span className="auth-method-card-title">
                             <IconKey size={15} />
-                            API Key
+                            Clé API
                           </span>
                           {activeKeyStatus?.configured && (
                             <span className="auth-method-pill connected">
                               <span className="auth-status-dot" />
-                              Saved
+                              Enregistré
                             </span>
                           )}
                         </div>
                         <span className="auth-method-card-sub">
-                          Bring your own token or custom API base URL.
+                          Utilise ton propre jeton ou une URL d'API personnalisée.
                         </span>
                       </button>
                     </div>
@@ -512,7 +528,7 @@ export function SettingsView({
                               <span>
                                 You signed in, but plan usage permission wasn&apos;t granted.
                                 Enable plan usage to run AI requests with your subscription, or
-                                switch to <strong>API Key</strong> mode.
+                                switch to <strong>Clé API</strong> mode.
                               </span>
                               <div className="oauth-actions-row" style={{ marginTop: 6 }}>
                                 <button
@@ -570,7 +586,7 @@ export function SettingsView({
                                 className="btn btn-sm"
                                 onClick={handleCancelOAuth}
                               >
-                                Cancel
+                                Annuler
                               </button>
                             </div>
                           ) : (
@@ -605,7 +621,7 @@ export function SettingsView({
                     {activeOAuthStatus?.connected && activeOAuthStatus.planUsageEnabled && (
                       <div className="field">
                         <div className="row-between">
-                          <label htmlFor="settings-oauth-model">Model</label>
+                          <label htmlFor="settings-oauth-model">Modèle</label>
                           <button
                             type="button"
                             className="btn btn-ghost btn-sm"
@@ -613,7 +629,7 @@ export function SettingsView({
                             onClick={handleRefreshModels}
                           >
                             <IconRefresh size={13} />
-                            {loadingModels ? "Refreshing…" : "Refresh models"}
+                            {loadingModels ? "Actualisation…" : "Actualiser les modèles"}
                           </button>
                         </div>
 
@@ -657,7 +673,20 @@ export function SettingsView({
                   <>
                     <div className="form-grid-2">
                       <div className="field">
-                        <label htmlFor="settings-model-input">Model</label>
+                        <div className="row-between">
+                          <label htmlFor="settings-model-input">Modèle</label>
+                          {activeMeta.supportsCustomBaseUrl && (
+                            <button
+                              type="button"
+                              className="btn btn-ghost btn-sm"
+                              disabled={detectingLocalModels}
+                              onClick={handleDetectLocalModels}
+                            >
+                              <IconRefresh size={13} />
+                              {detectingLocalModels ? "Détection…" : "Détecter mes modèles Ollama"}
+                            </button>
+                          )}
+                        </div>
                         <input
                           id="settings-model-input"
                           className="input"
@@ -667,15 +696,18 @@ export function SettingsView({
                           placeholder={activeMeta.defaultModel}
                         />
                         <datalist id="provider-model-suggestions">
-                          {activeMeta.suggestedModels.map((m) => (
+                          {(localModels.length > 0 ? localModels : activeMeta.suggestedModels).map((m) => (
                             <option key={m} value={m} />
                           ))}
                         </datalist>
+                        {localModelsMessage && (
+                          <span className="field-hint">{localModelsMessage}</span>
+                        )}
                       </div>
 
                       {activeMeta.supportsCustomBaseUrl && (
                         <div className="field">
-                          <label htmlFor="settings-base-url">API Base URL</label>
+                          <label htmlFor="settings-base-url">URL de base de l'API</label>
                           <input
                             id="settings-base-url"
                             className="input"
@@ -695,14 +727,14 @@ export function SettingsView({
                     <div className="field">
                       <div className="row-between">
                         <label htmlFor="settings-api-key">
-                          API Key ({activeMeta.name})
+                          Clé API ({activeMeta.name})
                         </label>
                         <span className="text-muted">
                           {activeKeyStatus?.configured
-                            ? `Saved in ${activeKeyStatus.storageBackend}`
+                            ? `Enregistrée dans ${activeKeyStatus.storageBackend}`
                             : activeMeta.requiresApiKey
-                              ? "Not configured"
-                              : "Optional for local endpoints"}
+                              ? "Non configurée"
+                              : "Facultative pour Ollama / serveurs locaux"}
                         </span>
                       </div>
 
@@ -716,8 +748,8 @@ export function SettingsView({
                           onChange={(e) => setApiKeyInput(e.target.value)}
                           placeholder={
                             activeKeyStatus?.configured
-                              ? "Enter a new key to replace the stored key…"
-                              : "Paste API key to store securely in OS keyring…"
+                              ? "Saisis une nouvelle clé pour remplacer celle enregistrée…"
+                              : "Colle la clé API pour la stocker dans le coffre du système…"
                           }
                         />
                         <button
@@ -726,7 +758,7 @@ export function SettingsView({
                           disabled={keyBusy || !apiKeyInput.trim()}
                           onClick={handleSaveKey}
                         >
-                          {keyBusy ? "Saving…" : "Store key"}
+                          {keyBusy ? "Enregistrement…" : "Enregistrer la clé"}
                         </button>
                         {activeKeyStatus?.configured && (
                           <button
@@ -735,15 +767,15 @@ export function SettingsView({
                             disabled={keyBusy}
                             onClick={handleDeleteKey}
                           >
-                            Remove
+                            Retirer
                           </button>
                         )}
                       </div>
                       <span className="field-hint">
-                        API keys are stored exclusively in{" "}
+                        Les clés API sont stockées uniquement dans{" "}
                         {securityStatus?.credentialStoreName ??
                           "your OS secure credential store"}{" "}
-                        and are never written to app databases or exposed back to the interface.
+                        et ne sont jamais écrites dans la base de l'appli ni renvoyées à l'interface.
                       </span>
                     </div>
                   </>
@@ -755,15 +787,15 @@ export function SettingsView({
           {/* CV Layout & Export Preferences */}
           <section className="surface-card section-stack" aria-labelledby="cv-defaults-heading">
             <div>
-              <h2 id="cv-defaults-heading">CV Layout & Export Defaults</h2>
+              <h2 id="cv-defaults-heading">Mise en page & export par défaut</h2>
               <p className="text-muted">
-                Choose the default layout and page format used for new tailored CVs and PDF exports.
+                Choisis la mise en page et le format de page utilisés pour les nouveaux CV adaptés et les exports PDF.
               </p>
             </div>
 
             <div className="form-grid-2">
               <div className="field">
-                <label htmlFor="settings-default-layout">Default CV layout</label>
+                <label htmlFor="settings-default-layout">Mise en page par défaut</label>
                 <Select
                   id="settings-default-layout"
                   value={draft.defaultLayoutId}
@@ -776,7 +808,7 @@ export function SettingsView({
               </div>
 
               <div className="field">
-                <label htmlFor="settings-page-size">Default PDF page size</label>
+                <label htmlFor="settings-page-size">Format de page PDF par défaut</label>
                 <Select
                   id="settings-page-size"
                   value={draft.pageSize}
@@ -793,229 +825,11 @@ export function SettingsView({
             </div>
           </section>
 
-          {/* App Updates */}
-          <section className="surface-card section-stack" aria-labelledby="app-updates-heading">
-            <div className="row-between" style={{ alignItems: "flex-start", gap: 12, flexWrap: "wrap" }}>
-              <div>
-                <div className="row-inline" style={{ flexWrap: "wrap" }}>
-                  <IconArrowUpCircle size={16} />
-                  <h2 id="app-updates-heading">App Updates</h2>
-                  {updater?.versionInfo?.currentVersion && (
-                    <span className="auth-method-pill">
-                      v{updater.versionInfo.currentVersion}
-                    </span>
-                  )}
-                  {updater?.versionInfo && (
-                    <span
-                      className={`auth-method-pill ${
-                        updater.versionInfo.nativeUpdaterConfigured ? "connected" : ""
-                      }`}
-                    >
-                      {updater.versionInfo.nativeUpdaterConfigured && (
-                        <span className="auth-status-dot" />
-                      )}
-                      {updater.versionInfo.nativeUpdaterConfigured
-                        ? "Signed auto-updates"
-                        : "GitHub Releases"}
-                    </span>
-                  )}
-                </div>
-                <p className="text-muted" style={{ marginTop: 4 }}>
-                  Stay current with the latest Paperpuff improvements and bug fixes.
-                </p>
-              </div>
-
-              {updater && (
-                <button
-                  type="button"
-                  id="settings-check-updates-btn"
-                  className="btn btn-sm"
-                  disabled={updater.checking || updater.installing}
-                  onClick={() => {
-                    void updater.checkForUpdates({ manual: true });
-                  }}
-                >
-                  <IconRefresh size={13} />
-                  {updater.checking ? "Checking…" : "Check for updates"}
-                </button>
-              )}
-            </div>
-
-            {updater?.restartReady && (
-              <div className="notice notice-success" role="status">
-                <div className="row-between" style={{ gap: 10, flexWrap: "wrap" }}>
-                  <div className="row-inline">
-                    <IconCheckCircle size={15} />
-                    <strong>
-                      Paperpuff{" "}
-                      {updater.checkResult?.latestVersion
-                        ? `v${updater.checkResult.latestVersion}`
-                        : "update"}{" "}
-                      installed and ready.
-                    </strong>
-                  </div>
-                  <button
-                    type="button"
-                    className="btn btn-primary btn-sm"
-                    onClick={() => {
-                      void updater.restartNow();
-                    }}
-                  >
-                    <IconRefresh size={13} />
-                    Restart now
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {updater && !updater.restartReady && updater.updateAvailable && updater.checkResult && (
-              <div className="notice update-settings-notice" role="status">
-                <div className="row-between" style={{ gap: 10, flexWrap: "wrap" }}>
-                  <div>
-                    <strong>
-                      Paperpuff v{updater.checkResult.latestVersion} is available
-                    </strong>
-                    <div className="field-hint">
-                      {updater.checkResult.canAutoInstall
-                        ? "Signed in-app update ready to download and install."
-                        : updater.checkResult.matchedAsset
-                          ? `Official installer ready (${updater.checkResult.matchedAsset.fileName}).`
-                          : "Available on GitHub Releases."}
-                    </div>
-                  </div>
-                  <div className="row-inline">
-                    <button
-                      type="button"
-                      className="btn btn-sm"
-                      onClick={updater.openModal}
-                    >
-                      What&apos;s new
-                    </button>
-                    {updater.checkResult.canAutoInstall ? (
-                      <button
-                        type="button"
-                        className="btn btn-primary btn-sm"
-                        disabled={updater.installing}
-                        onClick={() => {
-                          void updater.installUpdate();
-                        }}
-                      >
-                        <IconDownload size={13} />
-                        {updater.installing ? "Updating…" : "Install & update"}
-                      </button>
-                    ) : (
-                      <button
-                        type="button"
-                        className="btn btn-primary btn-sm"
-                        onClick={() => {
-                          void updater.openUpdateLink("installer");
-                        }}
-                      >
-                        <IconExternalLink size={13} />
-                        Download update
-                      </button>
-                    )}
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {updater &&
-              !updater.restartReady &&
-              updater.checkResult?.status === "upToDate" && (
-                <div className="notice notice-success" role="status">
-                  <div className="row-between" style={{ gap: 10, flexWrap: "wrap" }}>
-                    <div className="row-inline">
-                      <IconCheckCircle size={15} />
-                      <span>
-                        You are running the latest version (v{updater.checkResult.currentVersion}).
-                        {formatCheckedTime(updater.checkResult.checkedAt) && (
-                          <> Last checked at {formatCheckedTime(updater.checkResult.checkedAt)}.</>
-                        )}
-                      </span>
-                    </div>
-                    <button
-                      type="button"
-                      className="btn btn-ghost btn-sm"
-                      onClick={() => {
-                        void updater.openUpdateLink("releasePage");
-                      }}
-                    >
-                      <IconExternalLink size={13} />
-                      Release notes
-                    </button>
-                  </div>
-                </div>
-              )}
-
-            {updater && updater.checkResult?.status === "error" && (
-              <div className="notice notice-warning" role="status">
-                <span>
-                  {updater.checkResult.message ??
-                    "Could not check for updates right now."}
-                </span>
-                <div>
-                  <button
-                    type="button"
-                    className="btn btn-ghost btn-sm"
-                    onClick={() => {
-                      void updater.openUpdateLink("releasePage");
-                    }}
-                  >
-                    <IconExternalLink size={13} />
-                    Open GitHub Releases
-                  </button>
-                </div>
-              </div>
-            )}
-
-            <div className="field">
-              <label className="checkbox-row" htmlFor="settings-auto-check-updates">
-                <input
-                  id="settings-auto-check-updates"
-                  type="checkbox"
-                  checked={draft.autoCheckUpdates !== false}
-                  onChange={(e) => {
-                    setDraft((prev) => ({
-                      ...prev,
-                      autoCheckUpdates: e.target.checked,
-                    }));
-                    setDirty(true);
-                  }}
-                />
-                <span>Automatically check for updates on startup</span>
-              </label>
-              <span className="field-hint">
-                {updater?.versionInfo?.nativeUpdaterConfigured
-                  ? "Checks GitHub Releases for signed in-app updates when Paperpuff launches. Turn off for strictly zero-network startup."
-                  : "Checks the public GitHub Releases API once when Paperpuff launches. Turn off for strictly zero-network startup."}
-              </span>
-            </div>
-
-            {settings.skippedUpdateVersion && updater && (
-              <div className="row-between" style={{ gap: 10, flexWrap: "wrap" }}>
-                <span className="field-hint">
-                  Startup notifications are paused for skipped version{" "}
-                  <strong>v{settings.skippedUpdateVersion}</strong>.
-                </span>
-                <button
-                  type="button"
-                  className="btn btn-ghost btn-sm"
-                  onClick={() => {
-                    void updater.clearSkippedVersion();
-                  }}
-                >
-                  Clear skipped version
-                </button>
-              </div>
-            )}
-          </section>
-
           {/* Local Storage & Security Status */}
           <section className="surface-card-subtle section-stack" aria-labelledby="security-heading">
             <div className="row-inline">
               <IconShield size={16} />
-              <h2 id="security-heading">Device Privacy & Security</h2>
+              <h2 id="security-heading">Confidentialité & sécurité de l'appareil</h2>
             </div>
 
             {securityStatus ? (
@@ -1023,30 +837,30 @@ export function SettingsView({
                 <p style={{ color: "var(--text-secondary)" }}>{securityStatus.note}</p>
                 <div className="form-grid-2">
                   <div>
-                    <div className="text-muted">Credential Store</div>
+                    <div className="text-muted">Coffre d'identifiants</div>
                     <div style={{ fontWeight: 550 }}>
                       {securityStatus.credentialStoreName}{" "}
-                      ({securityStatus.credentialStoreAvailable ? "Available" : "Unavailable"})
+                      ({securityStatus.credentialStoreAvailable ? "Disponible" : "Indisponible"})
                     </div>
                   </div>
                   <div>
-                    <div className="text-muted">At-Rest Encryption</div>
+                    <div className="text-muted">Chiffrement au repos</div>
                     <div style={{ fontWeight: 550 }}>
                       {securityStatus.dataEncryptedAtRest
-                        ? "AES-256-GCM Active"
-                        : "Owner-only file permissions (0600)"}
+                        ? "AES-256-GCM actif"
+                        : "Fichiers accessibles au seul propriétaire (0600)"}
                     </div>
                   </div>
                 </div>
                 <div>
-                  <div className="text-muted">Local Database Path</div>
+                  <div className="text-muted">Chemin de la base locale</div>
                   <div className="mono" style={{ wordBreak: "break-all" }}>
                     {securityStatus.storagePath}
                   </div>
                 </div>
               </>
             ) : (
-              <p className="text-muted">Checking local security status…</p>
+              <p className="text-muted">Vérification de la sécurité locale…</p>
             )}
           </section>
         </div>
@@ -1080,7 +894,7 @@ export function SettingsView({
               className="btn btn-primary"
               onClick={() => setWelcomeProvider(null)}
             >
-              Got it
+              Compris
             </button>
           </>
         }

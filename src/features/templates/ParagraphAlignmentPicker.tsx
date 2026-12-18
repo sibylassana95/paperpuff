@@ -18,30 +18,30 @@ export interface ParagraphAlignmentOption {
 export const PARAGRAPH_ALIGNMENT_OPTIONS: ParagraphAlignmentOption[] = [
   {
     value: "left",
-    label: "Left",
-    ariaLabel: "Align paragraphs left",
-    hint: "Crisp ragged-right edge - optimal readability and ATS scannability.",
+    label: "Gauche",
+    ariaLabel: "Aligner les paragraphes à gauche",
+    hint: "Bord droit irrégulier : lisibilité optimale et meilleure lecture par les ATS.",
     Icon: IconAlignLeft,
   },
   {
     value: "center",
-    label: "Center",
-    ariaLabel: "Align paragraphs center",
-    hint: "Balanced symmetrical flow - pairs best with centered editorial headers.",
+    label: "Centré",
+    ariaLabel: "Centrer les paragraphes",
+    hint: "Rendu symétrique équilibré : idéal avec un en-tête centré.",
     Icon: IconAlignCenter,
   },
   {
     value: "right",
-    label: "Right",
-    ariaLabel: "Align paragraphs right",
-    hint: "Flush-right paragraphs with cleanly right-anchored bullet markers.",
+    label: "Droite",
+    ariaLabel: "Aligner les paragraphes à droite",
+    hint: "Paragraphes alignés à droite avec puces ancrées à droite.",
     Icon: IconAlignRight,
   },
   {
     value: "justify",
-    label: "Justify",
-    ariaLabel: "Justify paragraphs",
-    hint: "Even left and right margins - classic executive and editorial print look.",
+    label: "Justifié",
+    ariaLabel: "Justifier les paragraphes",
+    hint: "Marges gauche et droite régulières : rendu imprimé classique et élégant.",
     Icon: IconAlignJustify,
   },
 ];
@@ -95,7 +95,7 @@ export function ParagraphAlignmentPicker({
         id={id}
         className="template-align-toolbar"
         role="radiogroup"
-        aria-label="Paragraph alignment"
+        aria-label="Alignement des paragraphes"
       >
         {PARAGRAPH_ALIGNMENT_OPTIONS.map((option, idx) => {
           const isSelected = option.value === value;
@@ -130,7 +130,7 @@ export function ParagraphAlignmentPicker({
     <div className="field">
       <div className="row-between">
         <span id={labelId} className="template-field-label">
-          Paragraph alignment
+          Alignement des paragraphes
         </span>
         <span className="template-badge template-badge-align">
           {activeOption.label}

@@ -17,9 +17,9 @@ export const SKILL_CATEGORIES = [
 export const SKILL_PROFICIENCY_NONE = "__none__";
 
 export const SKILL_PROFICIENCY_OPTIONS = [
-  { value: SKILL_PROFICIENCY_NONE, label: "Not specified" },
-  { value: "Familiar", label: "Familiar" },
-  { value: "Proficient", label: "Proficient" },
+  { value: SKILL_PROFICIENCY_NONE, label: "Non précisé" },
+  { value: "Familiar", label: "Notions" },
+  { value: "Proficient", label: "Maîtrise" },
   { value: "Expert", label: "Expert" },
 ];
 

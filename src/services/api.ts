@@ -1,4 +1,4 @@
-import { Channel, invoke } from "@tauri-apps/api/core";
+import { invoke } from "@tauri-apps/api/core";
 import { open, save } from "@tauri-apps/plugin-dialog";
 import type {
   ApiKeyStatus,
@@ -6,7 +6,6 @@ import type {
   ApplicationStatus,
   ApplicationSummary,
   AppSettings,
-  AppVersionInfo,
   CustomCvTemplate,
   CustomCvTemplateInput,
   CvDocument,
@@ -24,9 +23,6 @@ import type {
   ProviderMetadata,
   ScrapedJobPage,
   SecurityStatus,
-  UpdateCheckResult,
-  UpdateDownloadEvent,
-  UpdateOpenTarget,
   UserProfile,
 } from "../types/domain";
 
@@ -48,7 +44,7 @@ export function formatApiError(err: unknown): string {
       return (err as Error).message;
     }
   }
-  return "An unexpected error occurred. Please try again.";
+  return "Une erreur inattendue s'est produite. Réessaie.";
 }
 
 export function isTauriRuntime(): boolean {
@@ -73,12 +69,12 @@ export const api = {
     callCommand<UserProfile>("save_profile", { profile }),
   pickAndParseCvFile: async (): Promise<ParsedCvFile | null> => {
     const selected = await open({
-      title: "Select an existing CV to prefill your profile",
+      title: "Choisis un CV existant pour pré-remplir ton profil",
       multiple: false,
       directory: false,
       filters: [
         {
-          name: "CV Documents",
+          name: "Documents CV",
           extensions: ["pdf", "docx", "txt", "md"],
         },
       ],
@@ -200,6 +196,8 @@ export const api = {
   openOAuthManageUsage: (providerId: string) =>
     callCommand<void>("open_oauth_manage_usage", { providerId }),
   getSecurityStatus: () => callCommand<SecurityStatus>("get_security_status"),
+  listLocalModels: (baseUrl?: string | null) =>
+    callCommand<string[]>("list_local_models", { baseUrl: baseUrl ?? null }),
 
   // PDF & Layouts
   listCvLayouts: () => callCommand<CvLayoutMeta[]>("list_cv_layouts"),
@@ -223,12 +221,12 @@ export const api = {
     layoutId: string,
     pageSize: PageSize,
     suggestedFileName: string,
-    dialogTitle = "Export Tailored CV as PDF"
+    dialogTitle = "Exporter le CV adapté en PDF"
   ): Promise<string | null> => {
     const selectedPath = await save({
       title: dialogTitle,
       defaultPath: suggestedFileName,
-      filters: [{ name: "PDF Document", extensions: ["pdf"] }],
+      filters: [{ name: "Document PDF", extensions: ["pdf"] }],
     });
     if (!selectedPath) {
       return null;
@@ -241,21 +239,6 @@ export const api = {
     });
   },
 
-  // App Updates
-  getAppVersionInfo: () => callCommand<AppVersionInfo>("get_app_version_info"),
-  checkForUpdates: () => callCommand<UpdateCheckResult>("check_for_updates"),
-  installAvailableUpdate: async (
-    onEvent?: (event: UpdateDownloadEvent) => void
-  ): Promise<void> => {
-    const channel = new Channel<UpdateDownloadEvent>();
-    if (onEvent) {
-      channel.onmessage = onEvent;
-    }
-    return callCommand<void>("install_available_update", { onEvent: channel });
-  },
-  restartToApplyUpdate: () => callCommand<void>("restart_to_apply_update"),
-  openUpdateLink: (target: UpdateOpenTarget) =>
-    callCommand<void>("open_update_link", { target }),
 };
 
 export function slugifyFilenameSegment(value: string, maxLength = 32): string {

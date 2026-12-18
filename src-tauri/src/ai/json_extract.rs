@@ -29,7 +29,7 @@ pub fn parse_json_response<T: DeserializeOwned>(raw: &str) -> AppResult<T> {
     }
 
     Err(AppError::AiProvider(
-        "The AI provider returned a response that was not valid structured JSON. Try again or switch models."
+        "L'IA a renvoyé une réponse qui n'est pas un JSON valide. Réessaie ou choisis un modèle plus capable (ex. qwen2.5:7b ou plus grand)."
             .into(),
     ))
 }

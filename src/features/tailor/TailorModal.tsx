@@ -121,7 +121,7 @@ export function TailorModal({
       value: p.id,
       label: p.name,
       description: p.isOffline
-        ? "Zero network · runs locally"
+        ? "Aucun réseau · en local"
         : isOAuthActive && p.oauth
           ? `${p.oauth.connectedBadgeLabel} · ${pCfg?.model || p.defaultModel}`
           : pCfg?.model || p.defaultModel,
@@ -161,13 +161,13 @@ export function TailorModal({
     let effectiveUrl = trimmedUrl;
 
     if (!trimmedUrl && effectiveText.length < 20) {
-      setError("Enter a job vacancy URL or paste the job description.");
+      setError("Saisis le lien d'une offre d'emploi ou colle sa description.");
       return;
     }
 
     try {
       if (trimmedUrl && effectiveText.length < 20) {
-        setBusyLabel("Fetching job posting…");
+        setBusyLabel("Récupération de l'offre…");
         const scraped = await api.scrapeJobUrl(trimmedUrl);
         effectiveUrl = scraped.finalUrl || scraped.url;
         effectiveTitle = scraped.pageTitle;
@@ -176,7 +176,7 @@ export function TailorModal({
         setRawText(effectiveText);
       }
 
-      setBusyLabel("Analyzing vacancy details…");
+      setBusyLabel("Analyse de l'offre…");
       const extracted = await api.extractJobDetails(
         effectiveUrl,
         effectiveTitle,
@@ -264,13 +264,13 @@ export function TailorModal({
 
     if (addedSkills.length > 0) {
       setBusyLabel(
-        `Saving ${addedSkills.length} ${addedSkills.length === 1 ? "skill" : "skills"} to Profile…`
+        `Enregistrement de ${addedSkills.length} ${addedSkills.length === 1 ? "compétence" : "compétences"} dans le profil…`
       );
       try {
         const toastMsg =
           addedSkills.length === 1
-            ? `Added "${addedSkills[0].name}" to your Profile.`
-            : `Added ${addedSkills.length} skills to your Profile.`;
+            ? `« ${addedSkills[0].name} » ajoutée à ton profil.`
+            : `${addedSkills.length} compétences ajoutées à ton profil.`;
         await onSaveProfile(nextProfile, toastMsg);
         setSavedSkillsInSession((prev) => [
           ...prev,
@@ -293,7 +293,7 @@ export function TailorModal({
   const handleTailor = async () => {
     if (!jobDraft) return;
     setError(null);
-    setBusyLabel("Tailoring CV from your saved profile…");
+    setBusyLabel("Adaptation du CV à partir de ton profil…");
     try {
       const created = await api.createTailoredApplication(
         jobDraft,
@@ -311,10 +311,10 @@ export function TailorModal({
 
   const modalTitle =
     step === "input"
-      ? "New Tailored Application"
+      ? "Nouvelle candidature adaptée"
       : step === "checkin"
-        ? "Quick Skill Check-In"
-        : "Review Vacancy & Tailor CV";
+        ? "Vérification rapide des compétences"
+        : "Vérifier l'offre & adapter le CV";
 
   const renderFooter = () => {
     if (step === "input") {
@@ -326,7 +326,7 @@ export function TailorModal({
             onClick={resetAndClose}
             disabled={Boolean(busyLabel)}
           >
-            Cancel
+            Annuler
           </button>
           <button
             type="submit"
@@ -340,7 +340,7 @@ export function TailorModal({
                 {busyLabel}
               </>
             ) : (
-              "Continue"
+              "Continuer"
             )}
           </button>
         </>
@@ -352,7 +352,7 @@ export function TailorModal({
         <div className="skill-checkin-footer-bar">
           <span className="skill-checkin-footer-note">
             <IconShield size={14} />
-            <span>Only skills you explicitly confirm are saved to your Profile.</span>
+            <span>Seules les compétences que tu confirmes sont enregistrées dans ton profil.</span>
           </span>
           <div className="row-inline" style={{ gap: 8 }}>
             {checkInViewMode === "deck" ? (
@@ -369,7 +369,7 @@ export function TailorModal({
                   }}
                   disabled={Boolean(busyLabel)}
                 >
-                  {checkInIndex > 0 ? "← Previous" : "Back"}
+                  {checkInIndex > 0 ? "← Précédent" : "Retour"}
                 </button>
                 {confirmedCount > 0 ? (
                   <button
@@ -378,7 +378,7 @@ export function TailorModal({
                     onClick={() => setCheckInViewMode("summary")}
                     disabled={Boolean(busyLabel)}
                   >
-                    Review {confirmedCount} confirmed →
+                    Vérifier {confirmedCount} confirmée(s) →
                   </button>
                 ) : (
                   <button
@@ -387,7 +387,7 @@ export function TailorModal({
                     onClick={() => setStep("review")}
                     disabled={Boolean(busyLabel)}
                   >
-                    Skip check-in →
+                    Passer la vérification →
                   </button>
                 )}
               </>
@@ -402,7 +402,7 @@ export function TailorModal({
                   }}
                   disabled={Boolean(busyLabel)}
                 >
-                  Review skills
+                  Vérifier les compétences
                 </button>
                 <button
                   type="button"
@@ -416,9 +416,9 @@ export function TailorModal({
                       {busyLabel}
                     </>
                   ) : confirmedCount > 0 ? (
-                    `Save ${confirmedCount} ${confirmedCount === 1 ? "skill" : "skills"} & Continue →`
+                    `Enregistrer ${confirmedCount} ${confirmedCount === 1 ? "compétence" : "compétences"} & continuer →`
                   ) : (
-                    "Continue to Review →"
+                    "Continuer vers la vérification →"
                   )}
                 </button>
               </>
@@ -443,7 +443,7 @@ export function TailorModal({
           }}
           disabled={Boolean(busyLabel)}
         >
-          Back
+          Retour
         </button>
         <button
           type="button"
@@ -457,7 +457,7 @@ export function TailorModal({
               {busyLabel}
             </>
           ) : (
-            "Generate tailored CV"
+            "Générer le CV adapté"
           )}
         </button>
       </>
@@ -473,31 +473,31 @@ export function TailorModal({
       footer={renderFooter()}
     >
       {hasCheckInStep && step !== "input" && (
-        <div className="import-stepper" aria-label="Application tailoring steps">
+        <div className="import-stepper" aria-label="Étapes de l'adaptation">
           <div className="import-step done">
             <span className="import-step-num" aria-hidden="true">✓</span>
-            <span>Scan Vacancy</span>
+            <span>Analyser l'offre</span>
           </div>
           <div className="import-step-line" aria-hidden="true" />
           <div className={`import-step ${step === "checkin" ? "active" : "done"}`}>
             <span className="import-step-num" aria-hidden="true">
               {step === "review" ? "✓" : "2"}
             </span>
-            <span>Skill Check-In</span>
+            <span>Vérification des compétences</span>
           </div>
           <div className="import-step-line" aria-hidden="true" />
           <div className={`import-step ${step === "review" ? "active" : ""}`}>
             <span className="import-step-num" aria-hidden="true">3</span>
-            <span>Review &amp; Tailor</span>
+            <span>Vérifier &amp; adapter</span>
           </div>
         </div>
       )}
 
       {!profileReady && (
         <div className="notice notice-warning" role="alert">
-          <strong>Your profile is still empty.</strong>
+          <strong>Ton profil est encore vide.</strong>
           <span>
-            Add your experience, education, skills, or languages first so Paperpuff has verified facts to build your CV.
+            Ajoute d'abord tes expériences, formations, compétences ou langues pour que Paperpuff ait des faits vérifiés pour construire ton CV.
           </span>
           <div>
             <button
@@ -509,7 +509,7 @@ export function TailorModal({
                 onGoToProfile();
               }}
             >
-              Open Profile
+              Ouvrir le profil
             </button>
           </div>
         </div>
@@ -528,7 +528,7 @@ export function TailorModal({
           onSubmit={handleFetchAndExtract}
         >
           <div className="field">
-            <label htmlFor="job-url-input">Job vacancy URL</label>
+            <label htmlFor="job-url-input">Lien de l'offre d'emploi</label>
             <input
               id="job-url-input"
               className="input"
@@ -539,12 +539,12 @@ export function TailorModal({
               autoFocus
             />
             <span className="field-hint">
-              Paperpuff fetches the public job page directly from this device.
+              Paperpuff récupère la page publique de l'offre directement depuis cet appareil.
             </span>
           </div>
 
           <div className="field">
-            <label htmlFor="tailor-provider-select">AI provider</label>
+            <label htmlFor="tailor-provider-select">Moteur d'IA</label>
             <Select
               id="tailor-provider-select"
               value={providerId}
@@ -575,14 +575,12 @@ export function TailorModal({
                   {selectedProvider?.oauth ? (
                     <>
                       <strong>{selectedProvider.name}</strong> isn&apos;t connected yet. Sign in
-                      with your {selectedProvider.oauth.authMethodLabel} or add an API key in
-                      Settings, or switch to the Built-in Offline Matcher.
+                      with your {selectedProvider.oauth.authMethodLabel} ou ajoute une clé API dans les Réglages, ou passe au moteur hors ligne intégré.
                     </>
                   ) : (
                     <>
-                      No API key is saved in your OS credential store for{" "}
-                      <strong>{selectedProvider?.name}</strong>. Add one in Settings, or switch to
-                      the Built-in Offline Matcher.
+                      Aucune clé API enregistrée dans le coffre du système pour{" "}
+                      <strong>{selectedProvider?.name}</strong>. Ajoutes-en une dans les Réglages, ou passe au moteur hors ligne intégré.
                     </>
                   )}
                 </span>
@@ -596,7 +594,7 @@ export function TailorModal({
                       onGoToSettings();
                     }}
                   >
-                    Configure in Settings
+                    Configurer dans les Réglages
                   </button>
                 </div>
               </div>
@@ -611,26 +609,26 @@ export function TailorModal({
               style={{ paddingLeft: 0 }}
             >
               {showManualText
-                ? "Hide pasted description"
-                : "Site requires login or blocks fetching? Paste job description"}
+                ? "Masquer la description collée"
+                : "Le site demande une connexion ou bloque la récupération ? Colle la description de l'offre"}
             </button>
             {showManualText && (
               <div className="field" style={{ marginTop: 8 }}>
-                <label htmlFor="manual-job-text">Job description text</label>
+                <label htmlFor="manual-job-text">Texte de l'offre</label>
                 <textarea
                   id="manual-job-text"
                   className="textarea"
                   rows={6}
                   value={rawText}
                   onChange={(e) => setRawText(e.target.value)}
-                  placeholder="Paste the job title, responsibilities, and requirements here..."
+                  placeholder="Colle ici l'intitulé du poste, les missions et les exigences..."
                 />
               </div>
             )}
           </div>
 
           <div className="notice">
-            <strong>Strict factual grounding:</strong> Paperpuff never invents qualifications, employers, skills, or dates. Unmatched job requirements are flagged separately for your review.
+            <strong>Ancrage factuel strict :</strong> Paperpuff n'invente jamais de diplômes, d'employeurs, de compétences ni de dates. Les exigences non couvertes sont signalées à part pour que tu les vérifies.
           </div>
         </form>
       ) : step === "checkin" && jobDraft ? (
@@ -653,19 +651,19 @@ export function TailorModal({
                 <div className="row-inline" style={{ gap: 7 }}>
                   <IconCheckCircle size={15} />
                   <strong>
-                    Saved {savedSkillsInSession.length}{" "}
-                    {savedSkillsInSession.length === 1 ? "skill" : "skills"} to your Profile
+                    {savedSkillsInSession.length}{" "}
+                    {savedSkillsInSession.length === 1 ? "compétence ajoutée" : "compétences ajoutées"} à ton profil
                   </strong>
                 </div>
                 <span>
-                  {savedSkillsInSession.join(", ")} - now verified in your Profile and ready to be grounded in this tailored CV.
+                  {savedSkillsInSession.join(", ")} - désormais vérifiée(s) dans ton profil et prête(s) à être ancrée(s) dans ce CV adapté.
                 </span>
               </div>
             )}
 
             <div className="form-grid-2">
               <div className="field">
-                <label htmlFor="review-job-title">Job title</label>
+                <label htmlFor="review-job-title">Intitulé du poste</label>
                 <input
                   id="review-job-title"
                   className="input"
@@ -676,7 +674,7 @@ export function TailorModal({
                 />
               </div>
               <div className="field">
-                <label htmlFor="review-job-company">Company</label>
+                <label htmlFor="review-job-company">Entreprise</label>
                 <input
                   id="review-job-company"
                   className="input"
@@ -690,7 +688,7 @@ export function TailorModal({
 
             <div className="form-grid-2">
               <div className="field">
-                <label htmlFor="review-job-location">Location</label>
+                <label htmlFor="review-job-location">Lieu</label>
                 <input
                   id="review-job-location"
                   className="input"
@@ -701,7 +699,7 @@ export function TailorModal({
                 />
               </div>
               <div className="field">
-                <label htmlFor="review-job-type">Employment type</label>
+                <label htmlFor="review-job-type">Type de contrat</label>
                 <input
                   id="review-job-type"
                   className="input"
@@ -709,13 +707,13 @@ export function TailorModal({
                   onChange={(e) =>
                     setJobDraft({ ...jobDraft, employmentType: e.target.value })
                   }
-                  placeholder="Full-time, Contract, etc."
+                  placeholder="CDI, CDD, freelance, etc."
                 />
               </div>
             </div>
 
             <div className="field">
-              <label htmlFor="review-job-desc">Role summary</label>
+              <label htmlFor="review-job-desc">Résumé du poste</label>
               <textarea
                 id="review-job-desc"
                 className="textarea"
@@ -729,7 +727,7 @@ export function TailorModal({
 
             <div className="field">
               <label htmlFor="review-job-reqs">
-                Key requirements (one per line)
+                Exigences clés (une par ligne)
               </label>
               <textarea
                 id="review-job-reqs"

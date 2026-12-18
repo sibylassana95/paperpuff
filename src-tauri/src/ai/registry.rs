@@ -1,10 +1,7 @@
 use std::collections::HashMap;
 use std::sync::Arc;
 
-use crate::ai::anthropic::AnthropicProvider;
-use crate::ai::gemini::GeminiProvider;
 use crate::ai::local_extractive::LocalExtractiveProvider;
-use crate::ai::openai::OpenAiProvider;
 use crate::ai::openai_compatible::OpenAiCompatibleProvider;
 use crate::ai::provider::AiProvider;
 use crate::domain::settings::ProviderMetadata;
@@ -24,9 +21,7 @@ impl ProviderRegistry {
             providers: HashMap::new(),
         };
 
-        registry.register(Arc::new(OpenAiProvider::new()));
-        registry.register(Arc::new(AnthropicProvider::new()));
-        registry.register(Arc::new(GeminiProvider::new()));
+        // Fork local : uniquement Ollama (compatible OpenAI) et le moteur hors ligne.
         registry.register(Arc::new(OpenAiCompatibleProvider::new()));
         registry.register(Arc::new(LocalExtractiveProvider::new()));
 

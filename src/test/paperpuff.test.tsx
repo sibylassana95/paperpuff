@@ -103,7 +103,7 @@ describe("Paperpuff CV Layouts, Radix Select & Editor", () => {
     const onChange = vi.fn();
     render(<CvEditorPanel cv={sampleCv} onChange={onChange} />);
 
-    const summaryInput = screen.getByLabelText("Tailored professional summary");
+    const summaryInput = screen.getByLabelText("Résumé professionnel adapté");
     fireEvent.change(summaryInput, {
       target: { value: "Updated factual summary." },
     });
@@ -131,17 +131,17 @@ describe("Paperpuff CV Layouts, Radix Select & Editor", () => {
         value="draft"
         onValueChange={onValueChange}
         options={[
-          { value: "draft", label: "Draft", dotColor: "#8692ad" },
-          { value: "interviewing", label: "Interviewing", dotColor: "#e0007a" },
+          { value: "draft", label: "Brouillon", dotColor: "#8692ad" },
+          { value: "interviewing", label: "Entretiens", dotColor: "#e0007a" },
         ]}
       />
     );
 
     const trigger = screen.getByRole("combobox", { name: "Application status" });
-    expect(trigger).toHaveTextContent("Draft");
+    expect(trigger).toHaveTextContent("Brouillon");
 
     fireEvent.keyDown(trigger, { key: "Enter" });
-    const option = screen.getByRole("option", { name: "Interviewing" });
+    const option = screen.getByRole("option", { name: "Entretiens" });
     fireEvent.click(option);
     expect(onValueChange).toHaveBeenCalledWith("interviewing");
   });
@@ -157,8 +157,8 @@ describe("Paperpuff CV Layouts, Radix Select & Editor", () => {
     };
 
     render(<GroundingPanel report={report} providerUsed="OpenAI (gpt-4o-mini)" />);
-    expect(screen.getByText("Factual grounding verified")).toBeInTheDocument();
-    expect(screen.getByText(/5 verified profile items/)).toBeInTheDocument();
+    expect(screen.getByText("Ancrage factuel vérifié")).toBeInTheDocument();
+    expect(screen.getByText(/5 éléments vérifiés/)).toBeInTheDocument();
     expect(screen.getByText("Kubernetes cluster operations")).toBeInTheDocument();
     expect(screen.getByText(/Blocked unverified skill/)).toBeInTheDocument();
   });
@@ -266,8 +266,8 @@ describe("Paperpuff Profile CV Prefill Merge", () => {
     expect(stats.skillsAdded).toBe(1);
 
     expect(profile.languages).toHaveLength(1);
-    expect(formatImportToast(stats)).toContain("1 experience");
-    expect(formatImportToast(stats)).toContain("1 skill");
+    expect(formatImportToast(stats)).toContain("1 expérience");
+    expect(formatImportToast(stats)).toContain("1 compétence");
   });
 });
 
@@ -297,7 +297,7 @@ describe("Sign in with ChatGPT & Extensible OAuth Settings UI", () => {
       providerId: "openai",
       supported: true,
       connected: true,
-      accountLabel: "alex@example.com",
+      accountLabel: "toi@exemple.com",
       planUsageEnabled: true,
       needsReauth: false,
       manageUsageUrl: "https://chatgpt.com/#settings/Usage",
@@ -377,7 +377,7 @@ describe("Sign in with ChatGPT & Extensible OAuth Settings UI", () => {
     );
 
     // Starts in API Key mode (existing API key option preserved)
-    expect(screen.getByLabelText("API Key (OpenAI (ChatGPT))")).toBeInTheDocument();
+    expect(screen.getByLabelText("Clé API (OpenAI (ChatGPT))")).toBeInTheDocument();
 
     // Switch to ChatGPT Account mode
     fireEvent.click(screen.getByRole("radio", { name: /ChatGPT Account/i }));
@@ -500,7 +500,7 @@ describe("Modern Executive Layout, Declarative Custom Templates & AI Template St
       })
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "Move Work Experience up" }));
+    fireEvent.click(screen.getByRole("button", { name: "Monter Expérience professionnelle" }));
     expect(onStyleChange).toHaveBeenLastCalledWith(
       expect.objectContaining({
         sectionOrder: [
@@ -528,10 +528,10 @@ describe("Modern Executive Layout, Declarative Custom Templates & AI Template St
       />
     );
 
-    const leftRadio = screen.getByRole("radio", { name: "Align paragraphs left" });
-    const centerRadio = screen.getByRole("radio", { name: "Align paragraphs center" });
-    const rightRadio = screen.getByRole("radio", { name: "Align paragraphs right" });
-    const justifyRadio = screen.getByRole("radio", { name: "Justify paragraphs" });
+    const leftRadio = screen.getByRole("radio", { name: "Aligner les paragraphes à gauche" });
+    const centerRadio = screen.getByRole("radio", { name: "Centrer les paragraphes" });
+    const rightRadio = screen.getByRole("radio", { name: "Aligner les paragraphes à droite" });
+    const justifyRadio = screen.getByRole("radio", { name: "Justifier les paragraphes" });
 
     expect(leftRadio).toHaveAttribute("aria-checked", "true");
 
@@ -629,12 +629,12 @@ describe("Modern Executive Layout, Declarative Custom Templates & AI Template St
     );
 
     // Clicking Justify from the preview toolbar while viewing a built-in template forks a customizable draft
-    fireEvent.click(screen.getByRole("radio", { name: "Justify paragraphs" }));
-    expect(onNotify).toHaveBeenCalledWith(expect.stringContaining("Justify alignment"));
+    fireEvent.click(screen.getByRole("radio", { name: "Justifier les paragraphes" }));
+    expect(onNotify).toHaveBeenCalledWith(expect.stringContaining("alignement Justifié"));
     expect(container.querySelector(".ct-summary.ct-align-justify")).toBeInTheDocument();
 
     // Switching to Right updates the active draft live without recreating it
-    const rightRadios = screen.getAllByRole("radio", { name: "Align paragraphs right" });
+    const rightRadios = screen.getAllByRole("radio", { name: "Aligner les paragraphes à droite" });
     fireEvent.click(rightRadios[rightRadios.length - 1]);
     expect(container.querySelector(".ct-summary.ct-align-right")).toBeInTheDocument();
     expect(container.querySelector(".ct-bullets.ct-align-right")).toBeInTheDocument();
@@ -671,7 +671,7 @@ describe("Modern Executive Layout, Declarative Custom Templates & AI Template St
 
     const offlineProvider: ProviderMetadata = {
       id: "local-extractive",
-      name: "Built-in Offline Matcher",
+      name: "moteur hors ligne intégré",
       description: "Runs locally",
       defaultModel: "extractive-v1",
       suggestedModels: ["extractive-v1"],
@@ -703,16 +703,16 @@ describe("Modern Executive Layout, Declarative Custom Templates & AI Template St
     );
 
     // Switch to AI Generator tab
-    fireEvent.click(screen.getByRole("tab", { name: "AI Generator" }));
+    fireEvent.click(screen.getByRole("tab", { name: "générateur IA" }));
 
-    const promptInput = screen.getByLabelText("Style description");
+    const promptInput = screen.getByLabelText("Description du style");
     fireEvent.change(promptInput, {
       target: { value: "Forest green editorial two-column layout" },
     });
 
-    fireEvent.click(screen.getByRole("button", { name: /Generate template draft/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Générer un brouillon de modèle/i }));
 
-    await screen.findByText(/Draft generated via Built-in Offline Matcher/i);
+    await screen.findByText(/Brouillon généré via Built-in Offline Matcher/i);
     expect(generateSpy).toHaveBeenCalledWith(
       "Forest green editorial two-column layout",
       null,
@@ -720,8 +720,8 @@ describe("Modern Executive Layout, Declarative Custom Templates & AI Template St
     );
 
     // Save the generated draft
-    fireEvent.click(screen.getByRole("button", { name: "Save template" }));
-    await screen.findByRole("button", { name: "Saved" });
+    fireEvent.click(screen.getByRole("button", { name: "Enregistrer le modèle" }));
+    await screen.findByRole("button", { name: "Enregistré" });
     expect(onSaveTemplate).toHaveBeenCalledWith(
       expect.objectContaining({
         name: "Forest Editorial AI",
@@ -863,7 +863,7 @@ describe("Guided Skill Check-In (Missing Vacancy Skills)", () => {
     const onSaveProfile = vi.fn().mockResolvedValue(undefined);
     const offlineProvider: ProviderMetadata = {
       id: "local-extractive",
-      name: "Built-in Offline Matcher",
+      name: "moteur hors ligne intégré",
       description: "Runs locally",
       defaultModel: "extractive-v1",
       suggestedModels: ["extractive-v1"],
@@ -896,44 +896,44 @@ describe("Guided Skill Check-In (Missing Vacancy Skills)", () => {
 
     // Paste job description text and submit Step 1
     fireEvent.click(
-      screen.getByRole("button", { name: /Paste job description/i })
+      screen.getByRole("button", { name: /Colle la description de l'offre/i })
     );
-    fireEvent.change(screen.getByLabelText("Job description text"), {
+    fireEvent.change(screen.getByLabelText("Texte de l'offre"), {
       target: {
         value:
           "Senior Full-Stack Engineer at Linear requiring TypeScript, GraphQL, Kubernetes, and Redis.",
       },
     });
-    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+    fireEvent.click(screen.getByRole("button", { name: "Continuer" }));
 
     // Step 2: Quick Skill Check-In opens on GraphQL
-    await screen.findByText("Quick Skill Check-In");
-    expect(screen.getByText(/Skill 1 of 3/i)).toBeInTheDocument();
-    expect(screen.getByText("In your work history")).toBeInTheDocument();
+    await screen.findByText("Vérification rapide des compétences");
+    expect(screen.getByText(/Compétence 1 sur 3/i)).toBeInTheDocument();
+    expect(screen.getByText("Dans ton parcours")).toBeInTheDocument();
 
     // Confirm GraphQL via keyboard shortcut 'y'
     fireEvent.keyDown(window, { key: "y" });
-    expect(screen.getByText(/Skill 2 of 3/i)).toBeInTheDocument();
+    expect(screen.getByText(/Compétence 2 sur 3/i)).toBeInTheDocument();
 
     // Skip Kubernetes via keyboard shortcut 'n'
     fireEvent.keyDown(window, { key: "n" });
-    expect(screen.getByText(/Skill 3 of 3/i)).toBeInTheDocument();
+    expect(screen.getByText(/Compétence 3 sur 3/i)).toBeInTheDocument();
 
     // Skip Redis via button click -> reaches Summary state
-    fireEvent.click(screen.getByRole("button", { name: /Not really/i }));
-    await screen.findByText(/1 skill ready to save to your Profile/i);
+    fireEvent.click(screen.getByRole("button", { name: /Pas vraiment/i }));
+    await screen.findByText(/1 compétence prête à enregistrer dans ton profil/i);
 
     // Save confirmed skills and continue to Review
     fireEvent.click(
-      screen.getByRole("button", { name: /Save 1 skill & Continue/i })
+      screen.getByRole("button", { name: /Enregistrer 1 compétence & continuer/i })
     );
 
-    await screen.findByText("Review Vacancy & Tailor CV");
+    await screen.findByText("Vérifier l'offre & adapter le CV");
     expect(onSaveProfile).toHaveBeenCalledTimes(1);
     const savedProfileArg = onSaveProfile.mock.calls[0][0] as UserProfile;
     expect(savedProfileArg.skills.some((s) => s.name === "GraphQL")).toBe(true);
     expect(savedProfileArg.skills.some((s) => s.name === "Kubernetes")).toBe(false);
-    expect(screen.getByText(/Saved 1 skill to your Profile/i)).toBeInTheDocument();
+    expect(screen.getByText(/1 compétence ajoutée à ton profil/i)).toBeInTheDocument();
 
     extractSpy.mockRestore();
   });
@@ -957,7 +957,7 @@ describe("Guided Skill Check-In (Missing Vacancy Skills)", () => {
 
     const offlineProvider: ProviderMetadata = {
       id: "local-extractive",
-      name: "Built-in Offline Matcher",
+      name: "moteur hors ligne intégré",
       description: "Runs locally",
       defaultModel: "extractive-v1",
       suggestedModels: ["extractive-v1"],
@@ -989,15 +989,15 @@ describe("Guided Skill Check-In (Missing Vacancy Skills)", () => {
     );
 
     fireEvent.click(
-      screen.getByRole("button", { name: /Paste job description/i })
+      screen.getByRole("button", { name: /Colle la description de l'offre/i })
     );
-    fireEvent.change(screen.getByLabelText("Job description text"), {
+    fireEvent.change(screen.getByLabelText("Texte de l'offre"), {
       target: { value: "Senior TypeScript Engineer role with great benefits." },
     });
-    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+    fireEvent.click(screen.getByRole("button", { name: "Continuer" }));
 
-    await screen.findByText("Review Vacancy & Tailor CV");
-    expect(screen.queryByText("Quick Skill Check-In")).not.toBeInTheDocument();
+    await screen.findByText("Vérifier l'offre & adapter le CV");
+    expect(screen.queryByText("Vérification rapide des compétences")).not.toBeInTheDocument();
 
     extractSpy.mockRestore();
   });
@@ -1011,7 +1011,7 @@ describe("Custom CV Sections (Open Source, Projects, & User-Defined Sections)", 
     customSections: [
       {
         sourceId: "sec-oss",
-        title: "Open Source",
+        title: "Open source",
         included: true,
         items: [
           {
@@ -1044,7 +1044,7 @@ describe("Custom CV Sections (Open Source, Projects, & User-Defined Sections)", 
       },
       {
         sourceId: "sec-hidden",
-        title: "Volunteering",
+        title: "Bénévolat",
         included: false,
         items: [
           {
@@ -1075,31 +1075,31 @@ describe("Custom CV Sections (Open Source, Projects, & User-Defined Sections)", 
       />
     );
 
-    fireEvent.click(screen.getByRole("tab", { name: /Custom Sections/i }));
-    fireEvent.click(screen.getByRole("button", { name: "+ Open Source" }));
+    fireEvent.click(screen.getByRole("tab", { name: /Sections personnalisées/i }));
+    fireEvent.click(screen.getByRole("button", { name: "+ Open source" }));
 
-    fireEvent.change(screen.getByLabelText("Title / Project name"), {
+    fireEvent.change(screen.getByLabelText("Titre / nom du projet"), {
       target: { value: "Paperpuff" },
     });
-    fireEvent.change(screen.getByLabelText("Role / Subtitle (optional)"), {
+    fireEvent.change(screen.getByLabelText("Rôle / sous-titre (facultatif)"), {
       target: { value: "Creator & Maintainer" },
     });
-    fireEvent.change(screen.getByLabelText("Link / URL (optional)"), {
+    fireEvent.change(screen.getByLabelText("Lien / URL (facultatif)"), {
       target: { value: "github.com/vmiguellima/paperpuff" },
     });
-    fireEvent.change(screen.getByLabelText("Paperpuff highlight 1"), {
+    fireEvent.change(screen.getByLabelText("Paperpuff point clé 1"), {
       target: { value: "Engineered local-first AI CV tailoring with Rust and React." },
     });
 
-    fireEvent.click(screen.getByRole("button", { name: "Save profile" }));
+    fireEvent.click(screen.getByRole("button", { name: "Enregistrer le profil" }));
 
-    await screen.findByRole("button", { name: "Save profile" });
-    expect(screen.getByRole("button", { name: "Save profile" })).toBeDisabled();
+    await screen.findByRole("button", { name: "Enregistrer le profil" });
+    expect(screen.getByRole("button", { name: "Enregistrer le profil" })).toBeDisabled();
     expect(onSave).toHaveBeenCalledWith(
       expect.objectContaining({
         customSections: [
           expect.objectContaining({
-            title: "Open Source",
+            title: "Open source",
             items: [
               expect.objectContaining({
                 title: "Paperpuff",
@@ -1120,25 +1120,25 @@ describe("Custom CV Sections (Open Source, Projects, & User-Defined Sections)", 
     const { unmount } = render(
       <ClassicEditorialLayout document={cvWithCustomSections} pageSize="a4" />
     );
-    expect(screen.getByText("Open Source")).toBeInTheDocument();
+    expect(screen.getByText("Open source")).toBeInTheDocument();
     expect(screen.getByText("Paperpuff")).toBeInTheDocument();
     expect(screen.getByText(/Creator & Maintainer · github.com\/vmiguellima\/paperpuff/)).toBeInTheDocument();
     expect(screen.queryByText("Archived Script")).not.toBeInTheDocument();
-    expect(screen.queryByText("Volunteering")).not.toBeInTheDocument();
+    expect(screen.queryByText("Bénévolat")).not.toBeInTheDocument();
     unmount();
 
     render(<ModernExecutiveLayout document={cvWithCustomSections} pageSize="a4" />);
-    expect(screen.getByText("Open Source")).toBeInTheDocument();
+    expect(screen.getByText("Open source")).toBeInTheDocument();
     expect(screen.getByText("Paperpuff")).toBeInTheDocument();
     expect(screen.queryByText("Archived Script")).not.toBeInTheDocument();
-    expect(screen.queryByText("Volunteering")).not.toBeInTheDocument();
+    expect(screen.queryByText("Bénévolat")).not.toBeInTheDocument();
   });
 
   it("supports toggling and editing custom section highlights in CvEditorPanel", () => {
     const onChange = vi.fn();
     render(<CvEditorPanel cv={cvWithCustomSections} onChange={onChange} />);
 
-    const bulletInput = screen.getByLabelText("Paperpuff bullet 1");
+    const bulletInput = screen.getByLabelText("Paperpuff puce 1");
     fireEvent.change(bulletInput, {
       target: { value: "Rephrased highlight tailored to target vacancy." },
     });
@@ -1165,7 +1165,7 @@ describe("Custom CV Sections (Open Source, Projects, & User-Defined Sections)", 
       customSections: [
         {
           id: "sec-existing",
-          title: "Open Source",
+          title: "Open source",
           items: [
             {
               id: "item-1",
@@ -1229,7 +1229,7 @@ describe("Custom CV Sections (Open Source, Projects, & User-Defined Sections)", 
     expect(profile.customSections).toHaveLength(1);
     expect(profile.customSections?.[0].items).toHaveLength(2);
     expect(stats.customSectionsAdded).toBe(1);
-    expect(formatImportToast(stats)).toContain("1 custom entry");
+    expect(formatImportToast(stats)).toContain("1 entrée personnalisée");
   });
 });
 

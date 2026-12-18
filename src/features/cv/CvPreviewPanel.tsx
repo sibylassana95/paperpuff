@@ -47,9 +47,9 @@ export function CvPreviewPanel({
     label: item.name,
     description: item.isCustom
       ? item.customTemplate?.createdWithAi
-        ? "Custom · AI Styled"
-        : "Custom template"
-      : "Built-in",
+        ? "Personnalisé · stylé par IA"
+        : "Modèle personnalisé"
+      : "Intégré",
   }));
 
   return (
@@ -57,7 +57,7 @@ export function CvPreviewPanel({
       <div className="preview-toolbar no-print">
         <div className="preview-toolbar-group">
           <label htmlFor="cv-layout-select" className="text-muted preview-toolbar-label">
-            Layout
+            Mise en page
           </label>
           <Select
             id="cv-layout-select"
@@ -73,7 +73,7 @@ export function CvPreviewPanel({
               type="button"
               className="btn btn-ghost btn-sm"
               onClick={onOpenTemplates}
-              title="Customize styles or generate a new CV template with AI"
+              title="Personnaliser le style ou générer un nouveau modèle de CV avec l'IA"
             >
               <IconPalette size={13} />
               Studio
@@ -82,7 +82,7 @@ export function CvPreviewPanel({
 
           <Select
             size="sm"
-            ariaLabel="Page size"
+            ariaLabel="Format de page"
             className="preview-compact-select"
             value={pageSize}
             onValueChange={(v) => onPageSizeChange(v as PageSize)}
@@ -91,7 +91,7 @@ export function CvPreviewPanel({
 
           <Select
             size="sm"
-            ariaLabel="Preview zoom"
+            ariaLabel="Zoom de l'aperçu"
             className="preview-zoom-select"
             value={zoom}
             onValueChange={(v) => setZoom(v as PreviewZoomValue)}
@@ -105,7 +105,7 @@ export function CvPreviewPanel({
             className="btn btn-sm"
             onClick={() => window.print()}
           >
-            Print
+            Imprimer
           </button>
           <button
             type="button"
@@ -115,7 +115,7 @@ export function CvPreviewPanel({
             disabled={exporting}
           >
             <IconDownload size={14} />
-            {exporting ? "Exporting…" : "Export PDF"}
+            {exporting ? "Export…" : "Exporter en PDF"}
           </button>
         </div>
       </div>

@@ -123,7 +123,7 @@ export function SkillCheckInStep({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [viewMode, currentItem, safeIndex, items.length, onDecide, onActiveIndexChange]);
 
-  const companyLabel = company.trim() || "this job";
+  const companyLabel = company.trim() || "cette offre";
 
   return (
     <div className="section-stack" style={{ gap: 14 }}>
@@ -131,7 +131,7 @@ export function SkillCheckInStep({
       <div className="skill-checkin-meter">
         <div className="row-between" style={{ flexWrap: "wrap", gap: 8 }}>
           <div className="row-inline" style={{ gap: 8 }}>
-            <span className="skill-checkin-meter-title">Profile Skill Coverage</span>
+            <span className="skill-checkin-meter-title">Couverture des compétences du profil</span>
             {confirmedItems.length > 0 && (
               <span className="skill-checkin-added-pill">
                 +{confirmedItems.length} confirmed
@@ -148,7 +148,7 @@ export function SkillCheckInStep({
         <div
           className="skill-checkin-bar"
           role="progressbar"
-          aria-label="Profile skill coverage"
+          aria-label="Couverture des compétences du profil"
           aria-valuenow={currentPct}
           aria-valuemin={0}
           aria-valuemax={100}
@@ -168,7 +168,7 @@ export function SkillCheckInStep({
       <div
         className="skill-checkin-queue"
         role="group"
-        aria-label="Missing skills to review"
+        aria-label="Compétences manquantes à vérifier"
       >
         {items.map((item, idx) => {
           const isCurrent = viewMode === "deck" && idx === safeIndex;
@@ -209,24 +209,24 @@ export function SkillCheckInStep({
             <div style={{ minWidth: 0 }}>
               <div className="skill-checkin-summary-kicker">
                 <IconCheckCircle size={14} />
-                <span>Check-in complete</span>
+                <span>Vérification terminée</span>
               </div>
               <h3 className="skill-checkin-summary-title">
                 {confirmedItems.length > 0
-                  ? `Great catch - ${confirmedItems.length} ${confirmedItems.length === 1 ? "skill" : "skills"} ready to save to your Profile`
+                  ? `Bien vu : ${confirmedItems.length} ${confirmedItems.length === 1 ? "compétence prête" : "compétences prêtes"} à enregistrer dans ton profil`
                   : matchedSkills.length > 0
-                    ? `All set - we'll highlight your ${matchedSkills.length} matched Profile ${matchedSkills.length === 1 ? "strength" : "strengths"}`
-                    : "All set - continuing with your existing Profile"}
+                    ? `C'est bon : on mettra en avant ${matchedSkills.length === 1 ? "ton point fort correspondant" : `tes ${matchedSkills.length} points forts correspondants`} du profil`
+                    : "C'est bon : on continue avec ton profil actuel"}
               </h3>
               <p className="skill-checkin-summary-sub">
                 {confirmedItems.length > 0
-                  ? `Your skill coverage rose from ${basePct}% to ${currentPct}%. Confirmed skills will be saved to your Profile so they're grounded in this CV and ready for future vacancies.`
-                  : "Unmatched requirements will remain transparently flagged in Fact Check and never added to your CV."}
+                  ? `Ta couverture de compétences passe de ${basePct}% à ${currentPct}%. Les compétences confirmées seront enregistrées dans ton profil pour être ancrées dans ce CV et prêtes pour tes prochaines candidatures.`
+                  : "Les exigences non couvertes restent signalées dans la vérification des faits et ne sont jamais ajoutées à ton CV."}
               </p>
             </div>
             {totalCount > 0 && (
               <div className="skill-checkin-lift-box">
-                <span className="skill-checkin-lift-label">Match Lift</span>
+                <span className="skill-checkin-lift-label">Gain de correspondance</span>
                 <span className="skill-checkin-lift-value">
                   {basePct}% <span className="skill-checkin-lift-arrow">→</span>{" "}
                   <strong>{currentPct}%</strong>
@@ -238,7 +238,7 @@ export function SkillCheckInStep({
           {confirmedItems.length > 0 && (
             <div className="skill-checkin-confirmed-wrap">
               <span className="skill-checkin-confirmed-label">
-                Skills to add to your Profile:
+                Compétences à ajouter à ton profil :
               </span>
               <div className="chip-list">
                 {confirmedItems.map((item) => (
@@ -253,7 +253,7 @@ export function SkillCheckInStep({
                       type="button"
                       className="chip-remove"
                       onClick={() => onDecide(item.candidate.id, "no")}
-                      aria-label={`Remove ${item.candidate.skill.name} from confirmed skills`}
+                      aria-label={`Retirer ${item.candidate.skill.name} des compétences confirmées`}
                     >
                       ×
                     </button>
@@ -274,13 +274,13 @@ export function SkillCheckInStep({
             <div className="skill-spotlight-body">
               <div className="row-between" style={{ flexWrap: "wrap", gap: 8 }}>
                 <span className="skill-spotlight-counter">
-                  Skill {safeIndex + 1} of {items.length} · Not in your Profile yet
+                  Compétence {safeIndex + 1} sur {items.length} · Pas encore dans ton profil
                 </span>
                 <div className="row-inline" style={{ gap: 6, flexWrap: "wrap" }}>
                   {currentItem.candidate.mentionedInExperience && (
                     <span className="skill-priority-badge is-history">
                       <IconSparkles size={12} />
-                      In your work history
+                      Dans ton parcours
                     </span>
                   )}
                   <span
@@ -294,22 +294,22 @@ export function SkillCheckInStep({
                       <span className="skill-priority-dot" aria-hidden="true" />
                     )}
                     {currentItem.candidate.skill.priority === "core"
-                      ? "Core requirement"
-                      : "Nice to have"}
+                      ? "Exigence principale"
+                      : "Un plus"}
                   </span>
                 </div>
               </div>
 
               <div className="skill-spotlight-prompt">
                 <span className="skill-spotlight-eyebrow">
-                  This vacancy asks for:
+                  Cette offre demande :
                 </span>
                 <div className="skill-spotlight-heading-row">
                   <h3 className="skill-spotlight-name">
                     {currentItem.candidate.skill.name}
                   </h3>
                   <span className="skill-spotlight-question">
-                    - do you have this skill?
+                    - as-tu cette compétence ?
                   </span>
                 </div>
               </div>
@@ -318,7 +318,7 @@ export function SkillCheckInStep({
                 <div className="skill-spotlight-quote">
                   <div className="skill-spotlight-quote-head">
                     <IconFileText size={13} />
-                    <span>Mentioned in {companyLabel}&apos;s posting</span>
+                    <span>Mentionné dans l'offre de {companyLabel}</span>
                   </div>
                   <p className="skill-spotlight-quote-text">
                     “
@@ -342,7 +342,7 @@ export function SkillCheckInStep({
               <div className="skill-spotlight-fields">
                 <div className="form-grid-2">
                   <div className="field">
-                    <label htmlFor="checkin-skill-category">Profile category</label>
+                    <label htmlFor="checkin-skill-category">Catégorie dans le profil</label>
                     <Select
                       id="checkin-skill-category"
                       size="sm"
@@ -355,7 +355,7 @@ export function SkillCheckInStep({
                   </div>
                   <div className="field">
                     <label htmlFor="checkin-skill-proficiency">
-                      Proficiency <span className="text-muted">(optional)</span>
+                      Niveau <span className="text-muted">(facultatif)</span>
                     </label>
                     <Select
                       id="checkin-skill-proficiency"
@@ -369,7 +369,7 @@ export function SkillCheckInStep({
                   </div>
                 </div>
                 <span className="field-hint">
-                  Confirmed skills are saved to your Profile so they&apos;re grounded in this CV and ready for future applications.
+                  Les compétences confirmées sont enregistrées dans ton profil : elles sont ancrées dans ce CV et prêtes pour tes prochaines candidatures.
                 </span>
               </div>
 
@@ -379,7 +379,7 @@ export function SkillCheckInStep({
                   className="btn btn-primary skill-btn-yes"
                   onClick={() => onDecide(currentItem.candidate.id, "yes")}
                 >
-                  <span>Yes, add {currentItem.candidate.skill.name} to my Profile</span>
+                  <span>Oui, ajouter {currentItem.candidate.skill.name} à mon profil</span>
                   <kbd className="pp-kbd pp-kbd-on-primary" aria-hidden="true">Y</kbd>
                 </button>
                 <button
@@ -387,7 +387,7 @@ export function SkillCheckInStep({
                   className="btn skill-btn-no"
                   onClick={() => onDecide(currentItem.candidate.id, "no")}
                 >
-                  <span>Not really · Skip</span>
+                  <span>Pas vraiment · Passer</span>
                   <kbd className="pp-kbd" aria-hidden="true">N</kbd>
                 </button>
               </div>
@@ -408,7 +408,7 @@ export function SkillCheckInStep({
             <span className="row-inline" style={{ gap: 8 }}>
               <span className="skill-matched-check-badge" aria-hidden="true">✓</span>
               <span>
-                Already matched from your Profile (
+                Déjà présentes dans ton profil (
                 <strong>
                   {matchedSkills.length}{" "}
                   {matchedSkills.length === 1 ? "skill" : "skills"}

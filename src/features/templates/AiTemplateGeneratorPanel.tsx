@@ -19,10 +19,10 @@ import {
 } from "../../types/domain";
 
 const STYLE_INSPIRATION_PROMPTS = [
-  "Two-column executive layout with forest green accents, editorial serif headings, and skill pills",
-  "Compact Swiss monochrome single-column layout for a senior systems engineer with left accent bars",
-  "Deep teal accent banner header with balanced spacing and stacked skills",
-  "Warm terracotta classic serif template with centered academic header and education first",
+  "Mise en page exécutive à deux colonnes, accents vert forêt, titres serif éditoriaux et compétences en pastilles",
+  "Mise en page suisse monochrome compacte à une colonne pour un ingénieur systèmes senior, avec barres d'accent à gauche",
+  "En-tête bandeau bleu canard profond, espacement équilibré et compétences empilées",
+  "Modèle serif classique terre cuite, en-tête académique centré et formation en premier",
 ];
 
 interface AiTemplateGeneratorPanelProps {
@@ -89,7 +89,7 @@ export function AiTemplateGeneratorPanel({
       value: p.id,
       label: p.name,
       description: p.isOffline
-        ? "Zero network · local style synthesizer"
+        ? "Aucun réseau · générateur de style local"
         : isOAuthActive && p.oauth
           ? `${p.oauth.connectedBadgeLabel} · ${pCfg?.model || p.defaultModel}`
           : pCfg?.model || p.defaultModel,
@@ -100,7 +100,7 @@ export function AiTemplateGeneratorPanel({
     e.preventDefault();
     const trimmed = prompt.trim();
     if (trimmed.length < 5) {
-      setError("Describe the visual aesthetic you want (at least 5 characters).");
+      setError("Décris le style visuel souhaité (au moins 5 caractères).");
       return;
     }
 
@@ -125,10 +125,9 @@ export function AiTemplateGeneratorPanel({
   return (
     <form className="section-stack" onSubmit={handleGenerate}>
       <div>
-        <h2 style={{ fontSize: 14, fontWeight: 650 }}>Generate Template with AI</h2>
+        <h2 style={{ fontSize: 14, fontWeight: 650 }}>Générer un modèle avec l'IA</h2>
         <p className="text-muted" style={{ fontSize: 12.5 }}>
-          Describe the layout, typography, colors, or mood you want. Paperpuff generates a
-          validated, print-safe declarative design you can preview, fine-tune, and save.
+          Décris la mise en page, la typographie, les couleurs ou l'ambiance souhaitées. Paperpuff génère un design déclaratif validé et imprimable que tu peux prévisualiser, ajuster et enregistrer.
         </p>
       </div>
 
@@ -139,7 +138,7 @@ export function AiTemplateGeneratorPanel({
       )}
 
       <div className="field">
-        <label htmlFor="ai-template-prompt">Style description</label>
+        <label htmlFor="ai-template-prompt">Description du style</label>
         <textarea
           id="ai-template-prompt"
           className="textarea"
@@ -147,11 +146,10 @@ export function AiTemplateGeneratorPanel({
           maxLength={1000}
           value={prompt}
           onChange={(e) => setPrompt(e.target.value)}
-          placeholder="e.g., Refined two-column layout with forest green accents, editorial serif headings, subtle tinted sidebar, and compact spacing for a senior product engineer..."
+          placeholder="ex. : Mise en page élégante à deux colonnes, accents vert forêt, titres serif éditoriaux, barre latérale légèrement teintée et espacement compact pour un profil senior."
         />
         <span className="field-hint">
-          {prompt.length}/1000 characters · Try mentioning structure, accent color, font mood,
-          paragraph alignment, density, or section order.
+          {prompt.length}/1000 caractères · Mentionne la structure, la couleur d'accent, l'ambiance typographique, l'alignement des paragraphes, la densité ou l'ordre des sections.
         </span>
       </div>
 
@@ -159,7 +157,7 @@ export function AiTemplateGeneratorPanel({
         <span
           style={{ fontSize: 12, fontWeight: 550, color: "var(--text-secondary)" }}
         >
-          Quick inspiration
+          Idées rapides
         </span>
         <div className="template-chip-grid">
           {STYLE_INSPIRATION_PROMPTS.map((idea) => (
@@ -181,11 +179,11 @@ export function AiTemplateGeneratorPanel({
           checked={refineCurrent}
           onChange={(e) => setRefineCurrent(e.target.checked)}
         />
-        <span>Refine the currently previewed template style instead of starting fresh</span>
+        <span>Affiner le style du modèle affiché au lieu de repartir de zéro</span>
       </label>
 
       <div className="field">
-        <label htmlFor="ai-template-provider-select">AI provider</label>
+        <label htmlFor="ai-template-provider-select">Moteur d'IA</label>
         <Select
           id="ai-template-provider-select"
           value={providerId}
@@ -215,9 +213,7 @@ export function AiTemplateGeneratorPanel({
         {needsSetup && (
           <div className="notice notice-warning" style={{ marginTop: 6 }}>
             <span>
-              <strong>{selectedProvider?.name}</strong> is not configured yet. Connect it in
-              Settings, or pick <strong>Built-in Offline Matcher</strong> to synthesize styles
-              locally without an API key.
+              <strong>{selectedProvider?.name}</strong> n'est pas encore configuré. Configure-le dans les Réglages, ou choisis le <strong>moteur hors ligne intégré</strong> pour générer des styles localement, sans IA.
             </span>
             <div>
               <button
@@ -226,7 +222,7 @@ export function AiTemplateGeneratorPanel({
                 style={{ marginTop: 6 }}
                 onClick={onGoToSettings}
               >
-                Configure in Settings
+                Configurer dans les Réglages
               </button>
             </div>
           </div>
@@ -242,22 +238,22 @@ export function AiTemplateGeneratorPanel({
         {generating ? (
           <>
             <span className="spinner" aria-hidden="true" />
-            Generating template…
+            Génération du modèle…
           </>
         ) : (
           <>
             <IconSparkles size={15} />
-            Generate template draft
+            Générer un brouillon de modèle
           </>
         )}
       </button>
 
       {lastProviderUsed && (
         <div className="notice" role="status">
-          <strong>Draft generated via {lastProviderUsed}.</strong>
+          <strong>Brouillon généré via {lastProviderUsed}.</strong>
           <span>
-            Review the live preview on the right, tweak any token in{" "}
-            <strong>Customize Style</strong>, and click <strong>Save template</strong> when ready.
+            Vérifie l'aperçu à droite, ajuste ce que tu veux dans{" "}
+            <strong>Personnaliser le style</strong>, puis clique sur <strong>Enregistrer le modèle</strong> quand c'est prêt.
           </span>
           {lastAdjustments.length > 0 && (
             <ul style={{ margin: "6px 0 0 18px", fontSize: 12 }}>
@@ -272,12 +268,10 @@ export function AiTemplateGeneratorPanel({
       <div className="notice">
         <div className="row-inline" style={{ gap: 6 }}>
           <IconShield size={14} />
-          <strong>Privacy &amp; injection-free design</strong>
+          <strong>Confidentialité &amp; design sans injection</strong>
         </div>
         <span>
-          Only your visual style description is sent to the selected AI provider - never your
-          personal CV data. Outputs are strictly validated declarative tokens with WCAG contrast
-          guardrails (zero raw HTML, CSS, or scripts).
+          Seule ta description de style est envoyée au moteur d'IA choisi, jamais les données de ton CV. Les résultats sont strictement validés sous forme de jetons déclaratifs (aucun HTML, CSS ou JavaScript brut).
         </span>
       </div>
     </form>

@@ -54,26 +54,26 @@ export function LanguagesSection({ items, onChange }: LanguagesSectionProps) {
   return (
     <div className="section-stack">
       <div>
-        <h2>Languages</h2>
+        <h2>Langues</h2>
         <p className="text-muted">
-          Add the languages you speak and your proficiency level.
+          Ajoute les langues que tu parles et ton niveau.
         </p>
       </div>
 
       <form className="surface-card" onSubmit={handleAdd}>
         <div className="form-grid-2">
           <div className="field">
-            <label htmlFor="language-name-input">Language</label>
+            <label htmlFor="language-name-input">Langue</label>
             <input
               id="language-name-input"
               className="input"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="e.g., English, Dutch, Spanish"
+              placeholder="ex. : Français, Wolof, Anglais"
             />
           </div>
           <div className="field">
-            <label htmlFor="language-level-select">Proficiency</label>
+            <label htmlFor="language-level-select">Niveau</label>
             <Select
               id="language-level-select"
               value={proficiency}
@@ -85,15 +85,15 @@ export function LanguagesSection({ items, onChange }: LanguagesSectionProps) {
         <div style={{ marginTop: 12 }}>
           <button type="submit" className="btn btn-primary btn-sm">
             <IconPlus size={14} />
-            Add language
+            Ajouter une langue
           </button>
         </div>
       </form>
 
       {items.length === 0 ? (
         <EmptyState
-          title="No languages added yet"
-          description="Add your spoken and written languages so they can be included in your tailored CVs."
+          title="Aucune langue ajoutée"
+          description="Ajoute les langues que tu parles et écris pour les inclure dans tes CV adaptés."
         />
       ) : (
         <div className="item-list">
@@ -108,13 +108,13 @@ export function LanguagesSection({ items, onChange }: LanguagesSectionProps) {
                   <div className="form-grid-2" style={{ flex: 1 }}>
                     <input
                       className="input input-sm"
-                      aria-label="Language name"
+                      aria-label="Nom de la langue"
                       value={lang.name}
                       onChange={(e) => updateItem(lang.id, { name: e.target.value })}
                     />
                     <Select
                       size="sm"
-                      ariaLabel={`Proficiency for ${lang.name}`}
+                      ariaLabel={`Niveau en ${lang.name}`}
                       value={lang.proficiency}
                       onValueChange={(value) =>
                         updateItem(lang.id, { proficiency: value })
@@ -126,7 +126,7 @@ export function LanguagesSection({ items, onChange }: LanguagesSectionProps) {
                     type="button"
                     className="btn btn-ghost btn-icon"
                     onClick={() => removeItem(lang.id)}
-                    aria-label={`Remove ${lang.name}`}
+                    aria-label={`Supprimer ${lang.name}`}
                   >
                     <IconTrash />
                   </button>

@@ -51,25 +51,25 @@ export function ExperienceSection({ items, onChange }: ExperienceSectionProps) {
     <div className="section-stack">
       <div className="row-between">
         <div>
-          <h2>Work Experience</h2>
+          <h2>Expérience professionnelle</h2>
           <p className="text-muted">
-            Record your real roles, dates, and measurable accomplishments. Paperpuff only draws from saved entries.
+            Enregistre tes vrais postes, dates et réalisations mesurables. Paperpuff n'utilise que les entrées enregistrées.
           </p>
         </div>
         <button type="button" className="btn btn-primary btn-sm" onClick={addEntry}>
           <IconPlus size={14} />
-          Add experience
+          Ajouter une expérience
         </button>
       </div>
 
       {items.length === 0 ? (
         <EmptyState
-          title="No experience added yet"
-          description="Add your previous and current roles with key highlights so Paperpuff can tailor relevant experience to each vacancy."
+          title="Aucune expérience ajoutée"
+          description="Ajoute tes postes précédents et actuels avec leurs points clés pour que Paperpuff mette en avant l'expérience pertinente pour chaque offre."
           action={
             <button type="button" className="btn btn-primary" onClick={addEntry}>
               <IconPlus />
-              Add your first role
+              Ajouter mon premier poste
             </button>
           }
         />
@@ -80,13 +80,13 @@ export function ExperienceSection({ items, onChange }: ExperienceSectionProps) {
               <div className="entry-card-header">
                 <div>
                   <h3>
-                    {exp.role.trim() || "Untitled role"}
+                    {exp.role.trim() || "Poste sans titre"}
                     {exp.company.trim() ? ` · ${exp.company.trim()}` : ""}
                   </h3>
                   <span className="entry-meta">
-                    {[exp.startDate, exp.current ? "Present" : exp.endDate]
+                    {[exp.startDate, exp.current ? "Aujourd'hui" : exp.endDate]
                       .filter(Boolean)
-                      .join(" – ") || "Add dates"}
+                      .join(" – ") || "Ajouter les dates"}
                   </span>
                 </div>
                 <div className="entry-actions">
@@ -95,7 +95,7 @@ export function ExperienceSection({ items, onChange }: ExperienceSectionProps) {
                     className="btn btn-ghost btn-sm"
                     onClick={() => moveEntry(idx, -1)}
                     disabled={idx === 0}
-                    aria-label="Move experience up"
+                    aria-label="Monter l'expérience"
                   >
                     ↑
                   </button>
@@ -104,7 +104,7 @@ export function ExperienceSection({ items, onChange }: ExperienceSectionProps) {
                     className="btn btn-ghost btn-sm"
                     onClick={() => moveEntry(idx, 1)}
                     disabled={idx === items.length - 1}
-                    aria-label="Move experience down"
+                    aria-label="Descendre l'expérience"
                   >
                     ↓
                   </button>
@@ -112,7 +112,7 @@ export function ExperienceSection({ items, onChange }: ExperienceSectionProps) {
                     type="button"
                     className="btn btn-ghost btn-icon"
                     onClick={() => removeEntry(exp.id)}
-                    aria-label={`Remove ${exp.role || "experience"}`}
+                    aria-label={`Supprimer ${exp.role || "l'expérience"}`}
                   >
                     <IconTrash />
                   </button>
@@ -121,57 +121,57 @@ export function ExperienceSection({ items, onChange }: ExperienceSectionProps) {
 
               <div className="form-grid-2">
                 <div className="field">
-                  <label htmlFor={`exp-role-${exp.id}`}>Job title</label>
+                  <label htmlFor={`exp-role-${exp.id}`}>Intitulé du poste</label>
                   <input
                     id={`exp-role-${exp.id}`}
                     className="input"
                     value={exp.role}
                     onChange={(e) => updateEntry(exp.id, { role: e.target.value })}
-                    placeholder="e.g., Product Engineer"
+                    placeholder="ex. : Ingénieur produit"
                   />
                 </div>
                 <div className="field">
-                  <label htmlFor={`exp-company-${exp.id}`}>Company</label>
+                  <label htmlFor={`exp-company-${exp.id}`}>Entreprise</label>
                   <input
                     id={`exp-company-${exp.id}`}
                     className="input"
                     value={exp.company}
                     onChange={(e) => updateEntry(exp.id, { company: e.target.value })}
-                    placeholder="e.g., Acme Corp"
+                    placeholder="ex. : SAGAM International"
                   />
                 </div>
               </div>
 
               <div className="form-grid-3">
                 <div className="field">
-                  <label htmlFor={`exp-location-${exp.id}`}>Location</label>
+                  <label htmlFor={`exp-location-${exp.id}`}>Lieu</label>
                   <input
                     id={`exp-location-${exp.id}`}
                     className="input"
                     value={exp.location}
                     onChange={(e) => updateEntry(exp.id, { location: e.target.value })}
-                    placeholder="Berlin / Remote"
+                    placeholder="Dakar / Télétravail"
                   />
                 </div>
                 <div className="field">
-                  <label htmlFor={`exp-start-${exp.id}`}>Start date</label>
+                  <label htmlFor={`exp-start-${exp.id}`}>Date de début</label>
                   <input
                     id={`exp-start-${exp.id}`}
                     className="input"
                     value={exp.startDate}
                     onChange={(e) => updateEntry(exp.id, { startDate: e.target.value })}
-                    placeholder="2022-03 or Mar 2022"
+                    placeholder="2022-03 ou mars 2022"
                   />
                 </div>
                 <div className="field">
-                  <label htmlFor={`exp-end-${exp.id}`}>End date</label>
+                  <label htmlFor={`exp-end-${exp.id}`}>Date de fin</label>
                   <input
                     id={`exp-end-${exp.id}`}
                     className="input"
                     value={exp.current ? "" : exp.endDate ?? ""}
                     disabled={exp.current}
                     onChange={(e) => updateEntry(exp.id, { endDate: e.target.value })}
-                    placeholder={exp.current ? "Present" : "2025-01"}
+                    placeholder={exp.current ? "Aujourd'hui" : "2025-01"}
                   />
                 </div>
               </div>
@@ -187,24 +187,24 @@ export function ExperienceSection({ items, onChange }: ExperienceSectionProps) {
                     })
                   }
                 />
-                <span>I currently work in this role</span>
+                <span>J'occupe actuellement ce poste</span>
               </label>
 
               <div className="field">
-                <label htmlFor={`exp-summary-${exp.id}`}>Role context (optional)</label>
+                <label htmlFor={`exp-summary-${exp.id}`}>Contexte du poste (facultatif)</label>
                 <textarea
                   id={`exp-summary-${exp.id}`}
                   className="textarea"
                   rows={2}
                   value={exp.summary}
                   onChange={(e) => updateEntry(exp.id, { summary: e.target.value })}
-                  placeholder="Brief context about the team, scope, or product..."
+                  placeholder="Bref contexte sur l'équipe, le périmètre ou le produit..."
                 />
               </div>
 
               <div className="field">
                 <div className="row-between">
-                  <label>Key highlights & achievements</label>
+                  <label>Points clés & réalisations</label>
                   <button
                     type="button"
                     className="btn btn-ghost btn-sm"
@@ -212,7 +212,7 @@ export function ExperienceSection({ items, onChange }: ExperienceSectionProps) {
                       updateEntry(exp.id, { highlights: [...exp.highlights, ""] })
                     }
                   >
-                    + Add bullet
+                    + Ajouter une puce
                   </button>
                 </div>
                 <div className="item-list">
@@ -220,14 +220,14 @@ export function ExperienceSection({ items, onChange }: ExperienceSectionProps) {
                     <div key={bIdx} className="bullet-row">
                       <input
                         className="input"
-                        aria-label={`Highlight ${bIdx + 1}`}
+                        aria-label={`Point clé ${bIdx + 1}`}
                         value={bullet}
                         onChange={(e) => {
                           const next = [...exp.highlights];
                           next[bIdx] = e.target.value;
                           updateEntry(exp.id, { highlights: next });
                         }}
-                        placeholder="e.g., Reduced checkout latency by 32% by optimizing SQL queries."
+                        placeholder="ex. : Réduction de 32 % du temps de paiement grâce à l'optimisation des requêtes SQL."
                       />
                       <button
                         type="button"
@@ -237,7 +237,7 @@ export function ExperienceSection({ items, onChange }: ExperienceSectionProps) {
                             highlights: exp.highlights.filter((_, i) => i !== bIdx),
                           })
                         }
-                        aria-label={`Remove highlight ${bIdx + 1}`}
+                        aria-label={`Supprimer le point clé ${bIdx + 1}`}
                       >
                         ×
                       </button>
@@ -247,7 +247,7 @@ export function ExperienceSection({ items, onChange }: ExperienceSectionProps) {
               </div>
 
               <div className="field">
-                <label htmlFor={`exp-tech-${exp.id}`}>Tools & technologies used</label>
+                <label htmlFor={`exp-tech-${exp.id}`}>Outils & technologies utilisés</label>
                 <div className="row-inline">
                   <input
                     id={`exp-tech-${exp.id}`}
@@ -268,7 +268,7 @@ export function ExperienceSection({ items, onChange }: ExperienceSectionProps) {
                         setTechDrafts((prev) => ({ ...prev, [exp.id]: "" }));
                       }
                     }}
-                    placeholder="Type a tool (e.g., TypeScript) and press Enter"
+                    placeholder="Saisis un outil (ex. : TypeScript) puis appuie sur Entrée"
                   />
                   <button
                     type="button"
@@ -283,7 +283,7 @@ export function ExperienceSection({ items, onChange }: ExperienceSectionProps) {
                       setTechDrafts((prev) => ({ ...prev, [exp.id]: "" }));
                     }}
                   >
-                    Add
+                    Ajouter
                   </button>
                 </div>
                 {exp.technologies.length > 0 && (
@@ -299,7 +299,7 @@ export function ExperienceSection({ items, onChange }: ExperienceSectionProps) {
                               technologies: exp.technologies.filter((t) => t !== tech),
                             })
                           }
-                          aria-label={`Remove ${tech}`}
+                          aria-label={`Supprimer ${tech}`}
                         >
                           ×
                         </button>

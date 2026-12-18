@@ -404,42 +404,8 @@ mod tests {
     }
 
     #[test]
-    fn oauth_status_never_exposes_tokens_and_reflects_keyring_state() {
+    fn local_fork_registers_no_cloud_oauth_provider() {
         let services = make_test_services();
-        let initial = list_oauth_statuses(&services);
-        assert_eq!(initial.len(), 1);
-        assert_eq!(initial[0].provider_id, "openai");
-        assert!(!initial[0].connected);
-
-        let session = OAuthSecretSession {
-            provider_id: "openai".into(),
-            account_id: "sub_123".into(),
-            client_id: "oaiapp_abc".into(),
-            email: Some("alex@example.com".into()),
-            display_name: Some("Alex".into()),
-            issuer: "https://auth.openai.com".into(),
-            access_token: "secret_access_token_value".into(),
-            refresh_token: Some("secret_refresh_token_value".into()),
-            id_token: Some("secret_id_token_value".into()),
-            token_type: "Bearer".into(),
-            expires_at_epoch: chrono::Utc::now().timestamp() + 3600,
-            scopes: vec!["openid".into(), "chatgpt.tokens.use.direct".into()],
-            plan_usage_enabled: true,
-            saved_at: chrono::Utc::now().to_rfc3339(),
-        };
-        save_session(&services, "openai", &session).unwrap();
-
-        let debug_str = format!("{session:?}");
-        assert!(!debug_str.contains("secret_access_token_value"));
-        assert!(!debug_str.contains("secret_refresh_token_value"));
-        assert!(!debug_str.contains("secret_id_token_value"));
-
-        let statuses = list_oauth_statuses(&services);
-        assert!(statuses[0].connected);
-        assert!(statuses[0].plan_usage_enabled);
-        assert_eq!(statuses[0].account_label.as_deref(), Some("alex@example.com"));
-        let serialized_status = serde_json::to_string(&statuses[0]).unwrap();
-        assert!(!serialized_status.contains("secret_access_token_value"));
-        assert!(!serialized_status.contains("secret_refresh_token_value"));
+        assert!(list_oauth_statuses(&services).is_empty());
     }
 }

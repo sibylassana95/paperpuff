@@ -7,10 +7,6 @@ dist/
 dist-ssr/
 src-tauri/target/
 src-tauri/gen/schemas/
-src-tauri/tauri.updater.override.json
-website/.next/
-website/out/
-website/next-env.d.ts
 *.tsbuildinfo
 
 # Local env & secrets
@@ -29,3 +25,6 @@ Thumbs.db
 # Test & coverage
 coverage/
 *.log
+
+# Installeurs copiés par build-windows.bat
+installeurs/

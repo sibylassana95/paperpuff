@@ -3,7 +3,6 @@ use std::sync::Arc;
 
 use tokio::sync::{watch, Mutex};
 
-use crate::auth::openai_chatgpt::OpenAiChatGptOAuthProvider;
 use crate::auth::provider::OAuthProvider;
 use crate::error::{AppError, AppResult};
 
@@ -24,17 +23,14 @@ pub struct OAuthProviderRegistry {
 
 impl OAuthProviderRegistry {
     pub fn with_defaults() -> Self {
-        let mut registry = Self {
+        let registry = Self {
             order: Vec::new(),
             providers: HashMap::new(),
             refresh_locks: HashMap::new(),
             pending_sign_ins: Mutex::new(HashMap::new()),
         };
 
-        registry.register(Arc::new(OpenAiChatGptOAuthProvider::new()));
-        // Future providers (e.g., Claude OAuth, Gemini OAuth) register here:
-        // registry.register(Arc::new(AnthropicOAuthProvider::new()));
-        // registry.register(Arc::new(GeminiOAuthProvider::new()));
+        // Fork local : aucune connexion OAuth cloud n'est enregistrée.
 
         registry
     }

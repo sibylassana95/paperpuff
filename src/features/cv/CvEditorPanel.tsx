@@ -106,10 +106,10 @@ export function CvEditorPanel({
   return (
     <div className="section-stack">
       <div className="entry-card">
-        <h3>Header & Summary</h3>
+        <h3>En-tête & résumé</h3>
         <div className="field">
           <label htmlFor="cv-target-role">
-            {isGeneral ? "Professional headline" : "Target role headline"}
+            {isGeneral ? "Titre professionnel" : "Titre ciblé pour le poste"}
           </label>
           <input
             id="cv-target-role"
@@ -118,14 +118,14 @@ export function CvEditorPanel({
             onChange={(e) => onChange({ ...cv, targetRole: e.target.value })}
             placeholder={
               isGeneral
-                ? "e.g., Senior Software Engineer"
-                : "e.g., Senior Frontend Engineer"
+                ? "ex. : Développeur full-stack senior"
+                : "ex. : Développeur frontend senior"
             }
           />
         </div>
         <div className="field">
           <label htmlFor="cv-summary">
-            {isGeneral ? "Professional summary" : "Tailored professional summary"}
+            {isGeneral ? "Résumé professionnel" : "Résumé professionnel adapté"}
           </label>
           <textarea
             id="cv-summary"
@@ -140,11 +140,11 @@ export function CvEditorPanel({
       {cv.experiences.length > 0 && (
         <div className="section-stack">
           <div>
-            <h3>Experience</h3>
+            <h3>Expérience</h3>
             <p className="text-muted">
               {isGeneral
-                ? "Toggle entries on/off, reorder them, or refine highlights for this export."
-                : "Toggle entries on/off, reorder relevance, or refine wording of highlights."}
+                ? "Active ou masque des entrées, réordonne-les ou retouche les points clés pour cet export."
+                : "Active ou masque des entrées, réordonne-les selon la pertinence ou retouche la formulation."}
             </p>
           </div>
           <div className="item-list">
@@ -169,7 +169,7 @@ export function CvEditorPanel({
                       className="btn btn-ghost btn-sm"
                       disabled={idx === 0}
                       onClick={() => moveExp(idx, -1)}
-                      aria-label={`Move ${exp.role} up`}
+                      aria-label={`Monter ${exp.role}`}
                     >
                       ↑
                     </button>
@@ -178,7 +178,7 @@ export function CvEditorPanel({
                       className="btn btn-ghost btn-sm"
                       disabled={idx === cv.experiences.length - 1}
                       onClick={() => moveExp(idx, 1)}
-                      aria-label={`Move ${exp.role} down`}
+                      aria-label={`Descendre ${exp.role}`}
                     >
                       ↓
                     </button>
@@ -188,7 +188,7 @@ export function CvEditorPanel({
                 {exp.included && (
                   <div className="field">
                     <div className="row-between">
-                      <label>Highlights</label>
+                      <label>Points clés</label>
                       <button
                         type="button"
                         className="btn btn-ghost btn-sm"
@@ -198,7 +198,7 @@ export function CvEditorPanel({
                           })
                         }
                       >
-                        + Bullet
+                        + Puce
                       </button>
                     </div>
                     <div className="item-list">
@@ -208,7 +208,7 @@ export function CvEditorPanel({
                             className="textarea"
                             rows={2}
                             style={{ minHeight: 54 }}
-                            aria-label={`${exp.role} bullet ${bIdx + 1}`}
+                            aria-label={`${exp.role} puce ${bIdx + 1}`}
                             value={bullet}
                             onChange={(e) => {
                               const next = [...exp.highlights];
@@ -224,7 +224,7 @@ export function CvEditorPanel({
                                 highlights: exp.highlights.filter((_, i) => i !== bIdx),
                               })
                             }
-                            aria-label={`Remove bullet ${bIdx + 1}`}
+                            aria-label={`Supprimer la puce ${bIdx + 1}`}
                           >
                             ×
                           </button>
@@ -242,11 +242,11 @@ export function CvEditorPanel({
       {customSections.length > 0 && (
         <div className="section-stack">
           <div>
-            <h3>Custom Sections</h3>
+            <h3>Sections personnalisées</h3>
             <p className="text-muted">
               {isGeneral
-                ? "Toggle sections or entries on/off, reorder them, or refine highlights for this export."
-                : "Toggle sections or entries on/off, reorder them, or fine-tune tailored highlights."}
+                ? "Active ou masque des sections ou entrées, réordonne-les ou retouche les points clés pour cet export."
+                : "Active ou masque des sections ou entrées, réordonne-les ou ajuste les points clés adaptés."}
             </p>
           </div>
           <div className="item-list">
@@ -271,7 +271,7 @@ export function CvEditorPanel({
                       className="btn btn-ghost btn-sm"
                       disabled={sIdx === 0}
                       onClick={() => moveCustomSection(sIdx, -1)}
-                      aria-label={`Move ${section.title} section up`}
+                      aria-label={`Monter la section ${section.title}`}
                     >
                       ↑
                     </button>
@@ -280,7 +280,7 @@ export function CvEditorPanel({
                       className="btn btn-ghost btn-sm"
                       disabled={sIdx === customSections.length - 1}
                       onClick={() => moveCustomSection(sIdx, 1)}
-                      aria-label={`Move ${section.title} section down`}
+                      aria-label={`Descendre la section ${section.title}`}
                     >
                       ↓
                     </button>
@@ -317,7 +317,7 @@ export function CvEditorPanel({
                               className="btn btn-ghost btn-sm"
                               disabled={iIdx === 0}
                               onClick={() => moveCustomItem(section.sourceId, iIdx, -1)}
-                              aria-label={`Move ${item.title} up`}
+                              aria-label={`Monter ${item.title}`}
                             >
                               ↑
                             </button>
@@ -326,7 +326,7 @@ export function CvEditorPanel({
                               className="btn btn-ghost btn-sm"
                               disabled={iIdx === section.items.length - 1}
                               onClick={() => moveCustomItem(section.sourceId, iIdx, 1)}
-                              aria-label={`Move ${item.title} down`}
+                              aria-label={`Descendre ${item.title}`}
                             >
                               ↓
                             </button>
@@ -336,7 +336,7 @@ export function CvEditorPanel({
                         {item.included && (
                           <div className="field">
                             <div className="row-between">
-                              <label>Highlights</label>
+                              <label>Points clés</label>
                               <button
                                 type="button"
                                 className="btn btn-ghost btn-sm"
@@ -346,7 +346,7 @@ export function CvEditorPanel({
                                   })
                                 }
                               >
-                                + Bullet
+                                + Puce
                               </button>
                             </div>
                             <div className="item-list">
@@ -356,7 +356,7 @@ export function CvEditorPanel({
                                     className="textarea"
                                     rows={2}
                                     style={{ minHeight: 54 }}
-                                    aria-label={`${item.title} bullet ${bIdx + 1}`}
+                                    aria-label={`${item.title} puce ${bIdx + 1}`}
                                     value={bullet}
                                     onChange={(e) => {
                                       const next = [...item.highlights];
@@ -376,7 +376,7 @@ export function CvEditorPanel({
                                         ),
                                       })
                                     }
-                                    aria-label={`Remove ${item.title} bullet ${bIdx + 1}`}
+                                    aria-label={`Supprimer ${item.title} puce ${bIdx + 1}`}
                                   >
                                     ×
                                   </button>
@@ -397,7 +397,7 @@ export function CvEditorPanel({
 
       {cv.education.length > 0 && (
         <div className="section-stack">
-          <h3>Education</h3>
+          <h3>Formation</h3>
           <div className="item-list">
             {cv.education.map((edu) => (
               <div key={edu.sourceId} className="entry-card">
@@ -426,9 +426,9 @@ export function CvEditorPanel({
       {cv.skills.length > 0 && (
         <div className="entry-card">
           <div>
-            <h3>Skills</h3>
+            <h3>Compétences</h3>
             <p className="text-muted">
-              Click a saved skill to include or hide it on this CV.
+              Clique sur une compétence enregistrée pour l'afficher ou la masquer sur ce CV.
             </p>
           </div>
           <div className="chip-list">
@@ -459,9 +459,9 @@ export function CvEditorPanel({
       {cv.languages.length > 0 && (
         <div className="entry-card">
           <div>
-            <h3>Languages</h3>
+            <h3>Langues</h3>
             <p className="text-muted">
-              Click a saved language to include or hide it on this CV.
+              Clique sur une langue enregistrée pour l'afficher ou la masquer sur ce CV.
             </p>
           </div>
           <div className="chip-list">

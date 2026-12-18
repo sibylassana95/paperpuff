@@ -13,9 +13,6 @@ import { ProfileView } from "./features/profile/ProfileView";
 import { SettingsView } from "./features/settings/SettingsView";
 import { TailorModal } from "./features/tailor/TailorModal";
 import { TemplatesView } from "./features/templates/TemplatesView";
-import { UpdateBanner } from "./features/updates/UpdateBanner";
-import { UpdateModal } from "./features/updates/UpdateModal";
-import { useAppUpdater } from "./features/updates/useAppUpdater";
 import { CV_LAYOUTS, DEFAULT_LAYOUT_ID } from "./layouts/registry";
 import { api, formatApiError } from "./services/api";
 import {
@@ -36,11 +33,11 @@ import {
 } from "./types/domain";
 
 const DEFAULT_SETTINGS: AppSettings = {
-  activeProviderId: "openai",
+  activeProviderId: "openai-compatible",
   defaultLayoutId: DEFAULT_LAYOUT_ID,
   pageSize: "a4",
   providerConfigs: {},
-  autoCheckUpdates: true,
+  autoCheckUpdates: false,
   skippedUpdateVersion: null,
 };
 
@@ -154,7 +151,7 @@ export function App() {
       const saved = await api.saveProfile(next);
       setProfile(saved);
       generalCv.handleProfileSaved(saved);
-      notify(customMessage ?? "Profile saved securely on this device.");
+      notify(customMessage ?? "Profil enregistré en sécurité sur cet appareil.");
     } catch (err) {
       notify(formatApiError(err), "error");
       throw err;
@@ -187,7 +184,7 @@ export function App() {
     try {
       await api.updateApplicationStatus(id, status);
       await refreshApplications();
-      notify("Application status updated.");
+      notify("Statut de la candidature mis à jour.");
     } catch (err) {
       notify(formatApiError(err), "error");
     }
@@ -200,7 +197,7 @@ export function App() {
         setSelectedApplication(null);
       }
       await refreshApplications();
-      notify("Application deleted.");
+      notify("Candidature supprimée.");
     } catch (err) {
       notify(formatApiError(err), "error");
     }
@@ -213,7 +210,7 @@ export function App() {
         const saved = await api.saveSettings(next);
         setSettings(saved);
         if (!silent) {
-          notify("Settings saved.");
+          notify("Réglages enregistrés.");
         }
       } catch (err) {
         notify(formatApiError(err), "error");
@@ -224,20 +221,13 @@ export function App() {
     [notify]
   );
 
-  const updater = useAppUpdater({
-    bootstrapped: !loading && !loadError,
-    settings,
-    onPersistSettings: handleSaveSettings,
-    onNotify: notify,
-  });
-
   const handleSaveApiKey = async (providerId: string, apiKey: string) => {
     try {
       const status = await api.setProviderApiKey(providerId, apiKey);
       setKeyStatuses((prev) =>
         prev.map((k) => (k.providerId === providerId ? status : k))
       );
-      notify(`API key saved securely in ${status.storageBackend}.`);
+      notify(`Clé API enregistrée en sécurité dans ${status.storageBackend}.`);
     } catch (err) {
       notify(formatApiError(err), "error");
     }
@@ -249,7 +239,7 @@ export function App() {
       setKeyStatuses((prev) =>
         prev.map((k) => (k.providerId === providerId ? status : k))
       );
-      notify("API key removed from OS credential store.");
+      notify("Clé API supprimée du gestionnaire d'identifiants.");
     } catch (err) {
       notify(formatApiError(err), "error");
     }
@@ -324,7 +314,7 @@ export function App() {
     try {
       const saved = await api.saveCustomTemplate(input);
       await refreshCustomTemplates();
-      notify(`Saved template "${saved.name}".`);
+      notify(`Modèle « ${saved.name} » enregistré.`);
       return saved;
     } catch (err) {
       notify(formatApiError(err), "error");
@@ -341,7 +331,7 @@ export function App() {
         const reloadedSettings = await api.getSettings();
         setSettings(reloadedSettings);
       }
-      notify("Custom template deleted.");
+      notify("Modèle personnalisé supprimé.");
     } catch (err) {
       notify(formatApiError(err), "error");
     }
@@ -364,7 +354,7 @@ export function App() {
   return (
     <div className="app-shell">
       <a href="#main-workspace" className="skip-link">
-        Skip to main content
+        Aller au contenu principal
       </a>
 
       <Sidebar
@@ -373,49 +363,22 @@ export function App() {
         templateCount={CV_LAYOUTS.length + customTemplates.length}
         profileReady={profileReady}
         securityStatus={securityStatus}
-        appVersion={updater.versionInfo?.currentVersion ?? null}
-        updateAvailableVersion={
-          updater.updateAvailable && !updater.isVersionSkipped
-            ? updater.checkResult?.latestVersion ?? null
-            : null
-        }
-        restartReady={updater.restartReady}
-        onOpenUpdate={updater.openModal}
+        appVersion={__APP_VERSION__}
         onNavigate={handleNavigate}
       />
 
       <main id="main-workspace" className="main-content" tabIndex={-1}>
-        {updater.showBanner && (
-          <UpdateBanner
-            checkResult={updater.checkResult}
-            installing={updater.installing}
-            downloadProgress={updater.downloadProgress}
-            restartReady={updater.restartReady}
-            onInstall={() => {
-              void updater.installUpdate();
-            }}
-            onRestart={() => {
-              void updater.restartNow();
-            }}
-            onOpenDownload={() => {
-              void updater.openUpdateLink("installer");
-            }}
-            onOpenDetails={updater.openModal}
-            onDismiss={updater.dismissBanner}
-          />
-        )}
-
         {loading ? (
           <div className="page-scroll">
             <div className="row-inline text-muted">
               <span className="spinner" aria-hidden="true" />
-              <span>Loading Paperpuff…</span>
+              <span>Chargement de Paperpuff…</span>
             </div>
           </div>
         ) : loadError ? (
           <div className="page-scroll">
             <div className="notice notice-error" role="alert">
-              <strong>Could not initialize Paperpuff.</strong>
+              <strong>Impossible de démarrer Paperpuff.</strong>
               <span>{loadError}</span>
             </div>
           </div>
@@ -500,7 +463,6 @@ export function App() {
             oauthStatuses={oauthStatuses}
             securityStatus={securityStatus}
             saving={savingSettings}
-            updater={updater}
             onSaveSettings={(next) => handleSaveSettings(next)}
             onSaveApiKey={handleSaveApiKey}
             onDeleteApiKey={handleDeleteApiKey}
@@ -531,7 +493,7 @@ export function App() {
           setSelectedApplication(created);
           setRoute("applications");
           refreshApplications().catch(() => {});
-          notify("Tailored CV created from your verified profile.");
+          notify("CV adapté créé à partir de ton profil vérifié.");
         }}
       />
 
@@ -550,31 +512,6 @@ export function App() {
         onApplyProfile={async (merged, toastMessage) => {
           await handleSaveProfile(merged, toastMessage);
           setRoute("profile");
-        }}
-      />
-
-      <UpdateModal
-        open={updater.modalOpen}
-        checkResult={updater.checkResult}
-        installing={updater.installing}
-        downloadProgress={updater.downloadProgress}
-        installError={updater.installError}
-        restartReady={updater.restartReady}
-        onClose={updater.closeModal}
-        onInstall={() => {
-          void updater.installUpdate();
-        }}
-        onRestart={() => {
-          void updater.restartNow();
-        }}
-        onOpenInstaller={() => {
-          void updater.openUpdateLink("installer");
-        }}
-        onOpenReleasePage={() => {
-          void updater.openUpdateLink("releasePage");
-        }}
-        onSkipVersion={() => {
-          void updater.skipCurrentVersion();
         }}
       />
 

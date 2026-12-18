@@ -9,13 +9,13 @@ interface CustomSectionsSectionProps {
 }
 
 const SECTION_PRESETS = [
-  "Open Source",
-  "Projects",
+  "Open source",
+  "Projets",
   "Publications",
   "Certifications",
-  "Volunteering",
-  "Speaking",
-  "Awards",
+  "Bénévolat",
+  "Conférences",
+  "Distinctions",
 ] as const;
 
 function createCustomItem(): CustomSectionItem {
@@ -143,9 +143,9 @@ export function CustomSectionsSection({
     <div className="section-stack">
       <div className="row-between">
         <div>
-          <h2>Custom Sections</h2>
+          <h2>Sections personnalisées</h2>
           <p className="text-muted">
-            Add open-source work, side projects, publications, certifications, or any custom CV section. AI will tailor and rephrase highlights from your saved facts for each vacancy.
+            Ajoute tes projets open source, projets perso, publications, certifications ou toute section personnalisée. L'IA adaptera et reformulera les points clés à partir de tes faits enregistrés.
           </p>
         </div>
         <button
@@ -154,11 +154,11 @@ export function CustomSectionsSection({
           onClick={() => addSection("")}
         >
           <IconPlus size={14} />
-          New section
+          Nouvelle section
         </button>
       </div>
 
-      <div className="chip-list" aria-label="Quick section presets">
+      <div className="chip-list" aria-label="Sections prédéfinies">
         {SECTION_PRESETS.map((preset) => (
           <button
             key={preset}
@@ -173,16 +173,16 @@ export function CustomSectionsSection({
 
       {sections.length === 0 ? (
         <EmptyState
-          title="No custom sections yet"
-          description="Highlight open-source projects like Paperpuff, publications, certifications, talks, or volunteering so Paperpuff can weave them into tailored CVs."
+          title="Aucune section personnalisée"
+          description="Mets en avant tes projets open source, publications, certifications, interventions ou bénévolat pour que Paperpuff les intègre dans tes CV adaptés."
           action={
             <button
               type="button"
               className="btn btn-primary"
-              onClick={() => addSection("Open Source")}
+              onClick={() => addSection("Open source")}
             >
               <IconPlus />
-              Add Open Source section
+              Ajouter une section Open source
             </button>
           }
         />
@@ -192,7 +192,7 @@ export function CustomSectionsSection({
             <div key={section.id} className="entry-card">
               <div className="entry-card-header">
                 <div className="field" style={{ flex: 1, marginBottom: 0 }}>
-                  <label htmlFor={`custom-sec-title-${section.id}`}>Section heading</label>
+                  <label htmlFor={`custom-sec-title-${section.id}`}>Titre de la section</label>
                   <input
                     id={`custom-sec-title-${section.id}`}
                     className="input"
@@ -200,7 +200,7 @@ export function CustomSectionsSection({
                     onChange={(e) =>
                       updateSection(section.id, { title: e.target.value })
                     }
-                    placeholder="e.g., Open Source, Projects, Publications, Certifications"
+                    placeholder="ex. : Open source, Projets, Publications, Certifications"
                   />
                 </div>
                 <div className="entry-actions" style={{ alignSelf: "flex-end" }}>
@@ -210,14 +210,14 @@ export function CustomSectionsSection({
                     onClick={() => addItem(section.id)}
                   >
                     <IconPlus size={14} />
-                    Add entry
+                    Ajouter une entrée
                   </button>
                   <button
                     type="button"
                     className="btn btn-ghost btn-sm"
                     onClick={() => moveSection(sIdx, -1)}
                     disabled={sIdx === 0}
-                    aria-label={`Move ${section.title || "section"} up`}
+                    aria-label={`Monter ${section.title || "la section"}`}
                   >
                     ↑
                   </button>
@@ -226,7 +226,7 @@ export function CustomSectionsSection({
                     className="btn btn-ghost btn-sm"
                     onClick={() => moveSection(sIdx, 1)}
                     disabled={sIdx === sections.length - 1}
-                    aria-label={`Move ${section.title || "section"} down`}
+                    aria-label={`Descendre ${section.title || "la section"}`}
                   >
                     ↓
                   </button>
@@ -234,7 +234,7 @@ export function CustomSectionsSection({
                     type="button"
                     className="btn btn-ghost btn-icon"
                     onClick={() => removeSection(section.id)}
-                    aria-label={`Remove ${section.title || "custom section"}`}
+                    aria-label={`Supprimer ${section.title || "la section personnalisée"}`}
                   >
                     <IconTrash />
                   </button>
@@ -243,14 +243,14 @@ export function CustomSectionsSection({
 
               {section.items.length === 0 ? (
                 <div className="row-between" style={{ paddingTop: 4 }}>
-                  <span className="text-muted">No entries in this section yet.</span>
+                  <span className="text-muted">Aucune entrée dans cette section.</span>
                   <button
                     type="button"
                     className="btn btn-sm"
                     onClick={() => addItem(section.id)}
                   >
                     <IconPlus size={14} />
-                    Add first entry
+                    Ajouter la première entrée
                   </button>
                 </div>
               ) : (
@@ -264,18 +264,18 @@ export function CustomSectionsSection({
                       <div className="entry-card-header">
                         <div>
                           <h3>
-                            {item.title.trim() || "Untitled entry"}
+                            {item.title.trim() || "Entrée sans titre"}
                             {item.subtitle.trim() ? ` · ${item.subtitle.trim()}` : ""}
                           </h3>
                           <span className="entry-meta">
                             {[
-                              [item.startDate, item.current ? "Present" : item.endDate]
+                              [item.startDate, item.current ? "Aujourd'hui" : item.endDate]
                                 .filter(Boolean)
                                 .join(" – "),
                               item.url.trim(),
                             ]
                               .filter(Boolean)
-                              .join(" · ") || "Add details below"}
+                              .join(" · ") || "Ajoute les détails ci-dessous"}
                           </span>
                         </div>
                         <div className="entry-actions">
@@ -284,7 +284,7 @@ export function CustomSectionsSection({
                             className="btn btn-ghost btn-sm"
                             onClick={() => moveItem(section.id, iIdx, -1)}
                             disabled={iIdx === 0}
-                            aria-label={`Move ${item.title || "entry"} up`}
+                            aria-label={`Monter ${item.title || "l'entrée"}`}
                           >
                             ↑
                           </button>
@@ -293,7 +293,7 @@ export function CustomSectionsSection({
                             className="btn btn-ghost btn-sm"
                             onClick={() => moveItem(section.id, iIdx, 1)}
                             disabled={iIdx === section.items.length - 1}
-                            aria-label={`Move ${item.title || "entry"} down`}
+                            aria-label={`Descendre ${item.title || "l'entrée"}`}
                           >
                             ↓
                           </button>
@@ -301,7 +301,7 @@ export function CustomSectionsSection({
                             type="button"
                             className="btn btn-ghost btn-icon"
                             onClick={() => removeItem(section.id, item.id)}
-                            aria-label={`Remove ${item.title || "entry"}`}
+                            aria-label={`Supprimer ${item.title || "l'entrée"}`}
                           >
                             <IconTrash />
                           </button>
@@ -310,7 +310,7 @@ export function CustomSectionsSection({
 
                       <div className="form-grid-2">
                         <div className="field">
-                          <label htmlFor={`custom-item-title-${item.id}`}>Title / Project name</label>
+                          <label htmlFor={`custom-item-title-${item.id}`}>Titre / nom du projet</label>
                           <input
                             id={`custom-item-title-${item.id}`}
                             className="input"
@@ -318,12 +318,12 @@ export function CustomSectionsSection({
                             onChange={(e) =>
                               updateItem(section.id, item.id, { title: e.target.value })
                             }
-                            placeholder="e.g., Paperpuff"
+                            placeholder="ex. : TrokSchool"
                           />
                         </div>
                         <div className="field">
                           <label htmlFor={`custom-item-sub-${item.id}`}>
-                            Role / Subtitle (optional)
+                            Rôle / sous-titre (facultatif)
                           </label>
                           <input
                             id={`custom-item-sub-${item.id}`}
@@ -332,14 +332,14 @@ export function CustomSectionsSection({
                             onChange={(e) =>
                               updateItem(section.id, item.id, { subtitle: e.target.value })
                             }
-                            placeholder="e.g., Creator & Maintainer"
+                            placeholder="ex. : Créateur & mainteneur"
                           />
                         </div>
                       </div>
 
                       <div className="form-grid-3">
                         <div className="field">
-                          <label htmlFor={`custom-item-url-${item.id}`}>Link / URL (optional)</label>
+                          <label htmlFor={`custom-item-url-${item.id}`}>Lien / URL (facultatif)</label>
                           <input
                             id={`custom-item-url-${item.id}`}
                             className="input"
@@ -347,12 +347,12 @@ export function CustomSectionsSection({
                             onChange={(e) =>
                               updateItem(section.id, item.id, { url: e.target.value })
                             }
-                            placeholder="e.g., github.com/user/repo"
+                            placeholder="ex. : github.com/utilisateur/depot"
                           />
                         </div>
                         <div className="field">
                           <label htmlFor={`custom-item-start-${item.id}`}>
-                            Start date (optional)
+                            Date de début (facultatif)
                           </label>
                           <input
                             id={`custom-item-start-${item.id}`}
@@ -361,12 +361,12 @@ export function CustomSectionsSection({
                             onChange={(e) =>
                               updateItem(section.id, item.id, { startDate: e.target.value })
                             }
-                            placeholder="e.g., 2026-01"
+                            placeholder="ex. : 2026-01"
                           />
                         </div>
                         <div className="field">
                           <label htmlFor={`custom-item-end-${item.id}`}>
-                            End date (optional)
+                            Date de fin (facultatif)
                           </label>
                           <input
                             id={`custom-item-end-${item.id}`}
@@ -376,7 +376,7 @@ export function CustomSectionsSection({
                             onChange={(e) =>
                               updateItem(section.id, item.id, { endDate: e.target.value })
                             }
-                            placeholder={item.current ? "Present" : "2026-12"}
+                            placeholder={item.current ? "Aujourd'hui" : "2026-12"}
                           />
                         </div>
                       </div>
@@ -392,12 +392,12 @@ export function CustomSectionsSection({
                             })
                           }
                         />
-                        <span>Ongoing / active</span>
+                        <span>En cours / actif</span>
                       </label>
 
                       <div className="field">
                         <label htmlFor={`custom-item-summary-${item.id}`}>
-                          Description / context for AI (optional)
+                          Description / contexte pour l'IA (facultatif)
                         </label>
                         <textarea
                           id={`custom-item-summary-${item.id}`}
@@ -407,13 +407,13 @@ export function CustomSectionsSection({
                           onChange={(e) =>
                             updateItem(section.id, item.id, { summary: e.target.value })
                           }
-                          placeholder="Describe what you built, why it matters, and real outcomes so AI can rephrase it cleanly for each job."
+                          placeholder="Décris ce que tu as construit, pourquoi c'est important et les résultats concrets, pour que l'IA puisse le reformuler pour chaque offre."
                         />
                       </div>
 
                       <div className="field">
                         <div className="row-between">
-                          <label>Key highlights & achievements</label>
+                          <label>Points clés & réalisations</label>
                           <button
                             type="button"
                             className="btn btn-ghost btn-sm"
@@ -423,7 +423,7 @@ export function CustomSectionsSection({
                               })
                             }
                           >
-                            + Add bullet
+                            + Ajouter une puce
                           </button>
                         </div>
                         <div className="item-list">
@@ -431,14 +431,14 @@ export function CustomSectionsSection({
                             <div key={bIdx} className="bullet-row">
                               <input
                                 className="input"
-                                aria-label={`${item.title || "Entry"} highlight ${bIdx + 1}`}
+                                aria-label={`${item.title || "Entrée"} point clé ${bIdx + 1}`}
                                 value={bullet}
                                 onChange={(e) => {
                                   const next = [...item.highlights];
                                   next[bIdx] = e.target.value;
                                   updateItem(section.id, item.id, { highlights: next });
                                 }}
-                                placeholder="e.g., Built a local-first desktop app with Rust, Tauri, and encrypted SQLite."
+                                placeholder="ex. : Création d'une application desktop locale avec Rust, Tauri et SQLite chiffré."
                               />
                               <button
                                 type="button"
@@ -448,7 +448,7 @@ export function CustomSectionsSection({
                                     highlights: item.highlights.filter((_, i) => i !== bIdx),
                                   })
                                 }
-                                aria-label={`Remove highlight ${bIdx + 1}`}
+                                aria-label={`Supprimer le point clé ${bIdx + 1}`}
                               >
                                 ×
                               </button>
@@ -459,7 +459,7 @@ export function CustomSectionsSection({
 
                       <div className="field">
                         <label htmlFor={`custom-item-tech-${item.id}`}>
-                          Tools & technologies used (optional)
+                          Outils & technologies utilisés (facultatif)
                         </label>
                         <div className="row-inline">
                           <input
@@ -478,14 +478,14 @@ export function CustomSectionsSection({
                                 commitTech(section.id, item);
                               }
                             }}
-                            placeholder="Type a tool (e.g., Rust) and press Enter"
+                            placeholder="Saisis un outil (ex. : Rust) puis appuie sur Entrée"
                           />
                           <button
                             type="button"
                             className="btn btn-sm"
                             onClick={() => commitTech(section.id, item)}
                           >
-                            Add
+                            Ajouter
                           </button>
                         </div>
                         {item.technologies.length > 0 && (
@@ -503,7 +503,7 @@ export function CustomSectionsSection({
                                       ),
                                     })
                                   }
-                                  aria-label={`Remove ${tech}`}
+                                  aria-label={`Supprimer ${tech}`}
                                 >
                                   ×
                                 </button>

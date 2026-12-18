@@ -98,3 +98,11 @@ pub fn open_oauth_manage_usage(
 pub fn get_security_status(services: State<'_, AppServices>) -> SecurityStatus {
     settings_service::get_security_status(&services)
 }
+
+#[tauri::command]
+pub async fn list_local_models(
+    services: State<'_, AppServices>,
+    base_url: Option<String>,
+) -> AppResult<Vec<String>> {
+    settings_service::list_local_models(&services, base_url).await
+}

@@ -1061,10 +1061,11 @@ mod tests {
 
         assert!(security_status.credential_store_available);
         assert!(security_status.data_encrypted_at_rest);
-        assert!(oauth_statuses[0].connected);
+        // Fork local : aucun fournisseur OAuth ni cloud n'est enregistré.
+        assert!(oauth_statuses.is_empty());
         assert!(key_statuses
             .iter()
-            .any(|k| k.provider_id == "anthropic" && k.configured));
+            .all(|k| k.provider_id == "openai-compatible" || k.provider_id == "local-extractive"));
         assert_eq!(backend.get_calls.load(Ordering::SeqCst), 1);
         assert_eq!(backend.existing_entry_reads.load(Ordering::SeqCst), 1);
         assert_eq!(backend.set_calls.load(Ordering::SeqCst), 0);

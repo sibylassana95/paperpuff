@@ -9,11 +9,11 @@ use crate::error::{AppError, AppResult};
 pub fn validate_public_job_url(raw: &str) -> AppResult<Url> {
     let trimmed = raw.trim();
     if trimmed.is_empty() {
-        return Err(AppError::Validation("Please enter a job vacancy URL.".into()));
+        return Err(AppError::Validation("Saisis le lien d'une offre d'emploi.".into()));
     }
 
     let url = Url::parse(trimmed)
-        .map_err(|_| AppError::Validation("Please enter a valid URL starting with https:// or http://.".into()))?;
+        .map_err(|_| AppError::Validation("Saisis un lien valide commençant par https:// ou http://.".into()))?;
 
     match url.scheme() {
         "http" | "https" => {}
@@ -26,7 +26,7 @@ pub fn validate_public_job_url(raw: &str) -> AppResult<Url> {
 
     let host = url
         .host_str()
-        .ok_or_else(|| AppError::Validation("Job URL must include a valid host name.".into()))?;
+        .ok_or_else(|| AppError::Validation("Le lien de l'offre doit contenir un nom de domaine valide.".into()))?;
 
     let lower = host.to_ascii_lowercase();
     if lower == "localhost"
@@ -35,14 +35,14 @@ pub fn validate_public_job_url(raw: &str) -> AppResult<Url> {
         || lower.ends_with(".internal")
     {
         return Err(AppError::Security(
-            "Local or private network URLs cannot be fetched as job postings.".into(),
+            "Les liens du réseau local ou privé ne peuvent pas être utilisés comme offres.".into(),
         ));
     }
 
     if let Ok(ip) = host.parse::<IpAddr>() {
         if is_non_public_ip(ip) {
             return Err(AppError::Security(
-                "Private, loopback, or link-local IP addresses are not permitted for job URLs."
+                "Les adresses IP privées ou locales ne sont pas autorisées pour les offres."
                     .into(),
             ));
         }
@@ -56,7 +56,7 @@ pub fn validate_public_job_url(raw: &str) -> AppResult<Url> {
 pub fn validate_provider_base_url(raw: &str) -> AppResult<Url> {
     let trimmed = raw.trim();
     let url = Url::parse(trimmed).map_err(|_| {
-        AppError::Validation("Provider base URL must be a valid http:// or https:// URL.".into())
+        AppError::Validation("L'URL de l'IA doit être une adresse http:// ou https:// valide (ex. http://localhost:11434/v1).".into())
     })?;
 
     match url.scheme() {
@@ -70,7 +70,7 @@ pub fn validate_provider_base_url(raw: &str) -> AppResult<Url> {
 
     if url.host_str().is_none() {
         return Err(AppError::Validation(
-            "Provider base URL must include a host name.".into(),
+            "L'URL de l'IA doit contenir un nom d'hôte.".into(),
         ));
     }
 

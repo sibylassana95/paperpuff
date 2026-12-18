@@ -6,7 +6,43 @@ use crate::security::url_guard::validate_provider_base_url;
 use crate::services::AppServices;
 
 pub fn get_settings(services: &AppServices) -> AppResult<AppSettings> {
-    services.storage.get_settings()
+    let mut settings = services.storage.get_settings()?;
+    normalize_for_local_fork(services, &mut settings);
+    Ok(settings)
+}
+
+/// Fork local : si d'anciens réglages pointent vers un fournisseur cloud retiré
+/// (openai, anthropic, gemini), on bascule automatiquement sur Ollama.
+fn normalize_for_local_fork(services: &AppServices, settings: &mut AppSettings) {
+    let defaults = AppSettings::default();
+    settings
+        .provider_configs
+        .retain(|id, _| services.providers.get(id).is_ok());
+    for (id, cfg) in defaults.provider_configs {
+        settings.provider_configs.entry(id).or_insert(cfg);
+    }
+    if services.providers.get(&settings.active_provider_id).is_err() {
+        settings.active_provider_id = defaults.active_provider_id;
+    }
+    settings.auto_check_updates = false;
+}
+
+/// Retourne les modèles installés sur le serveur Ollama (ou compatible) configuré.
+pub async fn list_local_models(
+    services: &AppServices,
+    base_url: Option<String>,
+) -> AppResult<Vec<String>> {
+    let settings = get_settings(services)?;
+    let url = base_url
+        .filter(|u| !u.trim().is_empty())
+        .or_else(|| {
+            settings
+                .provider_configs
+                .get("openai-compatible")
+                .and_then(|c| c.base_url.clone())
+        })
+        .unwrap_or_else(|| "http://localhost:11434/v1".to_string());
+    crate::ai::chat_completions::list_models(&url).await
 }
 
 pub fn save_settings(services: &AppServices, settings: AppSettings) -> AppResult<AppSettings> {

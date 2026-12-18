@@ -79,7 +79,7 @@ const richProfile: UserProfile = {
   customSections: [
     {
       id: "sec-oss",
-      title: "Open Source",
+      title: "Open source",
       items: [
         {
           id: "oss-1",
@@ -182,10 +182,10 @@ describe("GeneralCvView", () => {
     );
 
     expect(
-      screen.getByText("Set up your Profile to export a General CV")
+      screen.getByText("Remplis ton profil pour exporter un CV général")
     ).toBeInTheDocument();
     fireEvent.click(
-      screen.getByRole("button", { name: /Prefill from existing CV/i })
+      screen.getByRole("button", { name: /Pré-remplir depuis un CV existant/i })
     );
     expect(onImportCv).toHaveBeenCalledTimes(1);
   });
@@ -217,16 +217,16 @@ describe("GeneralCvView", () => {
       />
     );
 
-    expect(screen.getByLabelText("Professional headline")).toHaveValue(
+    expect(screen.getByLabelText("Titre professionnel")).toHaveValue(
       "Staff Systems Engineer"
     );
-    expect(screen.getByLabelText("Professional summary")).toHaveValue(
+    expect(screen.getByLabelText("Résumé professionnel")).toHaveValue(
       richProfile.summary
     );
     expect(screen.getByText("Nadia Al-Mansoor")).toBeInTheDocument();
-    expect(screen.getByText("Your master Profile was updated.")).toBeInTheDocument();
+    expect(screen.getByText("Ton profil principal a été modifié.")).toBeInTheDocument();
 
-    fireEvent.change(screen.getByLabelText("Professional headline"), {
+    fireEvent.change(screen.getByLabelText("Titre professionnel"), {
       target: { value: "Principal Engineer" },
     });
     expect(onDocumentChange).toHaveBeenCalledWith(
@@ -234,32 +234,32 @@ describe("GeneralCvView", () => {
     );
 
     // Cancelling the confirmation dialog must NOT discard local tweaks
-    fireEvent.click(screen.getByRole("button", { name: /Sync from Profile/i }));
-    expect(screen.getByText("Sync General CV from Profile?")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: /^Cancel$/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Synchroniser depuis le profil/i }));
+    expect(screen.getByText("Synchroniser le CV général avec le profil ?")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /^Annuler$/i }));
     expect(onResetToProfile).not.toHaveBeenCalled();
 
     // Confirming the dialog triggers reset/sync
-    fireEvent.click(screen.getByRole("button", { name: /Sync from Profile/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Synchroniser depuis le profil/i }));
     const syncButtons = screen.getAllByRole("button", {
-      name: /Sync from Profile/i,
+      name: /Synchroniser depuis le profil/i,
     });
     fireEvent.click(syncButtons[syncButtons.length - 1]);
     expect(onResetToProfile).toHaveBeenCalledTimes(1);
 
-    fireEvent.click(screen.getByRole("button", { name: /Export PDF/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Exporter en PDF/i }));
     await waitFor(() => {
       expect(exportSpy).toHaveBeenCalledWith(
         doc,
         DEFAULT_LAYOUT_ID,
         "a4",
         "Nadia_Al_Mansoor_CV.pdf",
-        "Export General CV as PDF"
+        "Exporter le CV général en PDF"
       );
       expect(onNotify).toHaveBeenCalledWith(
-        "Exported general CV PDF to /tmp/Nadia_Al_Mansoor_CV.pdf"
+        "CV général exporté en PDF vers /tmp/Nadia_Al_Mansoor_CV.pdf"
       );
-      expect(screen.getByRole("button", { name: /Export PDF/i })).toBeEnabled();
+      expect(screen.getByRole("button", { name: /Exporter en PDF/i })).toBeEnabled();
     });
 
     exportSpy.mockRestore();
@@ -292,18 +292,18 @@ describe("GeneralCvView", () => {
     );
 
     // Cancelled save dialog -> no toast
-    fireEvent.click(screen.getByRole("button", { name: /Export PDF/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Exporter en PDF/i }));
     await waitFor(() => {
       expect(exportSpy).toHaveBeenCalledTimes(1);
-      expect(screen.getByRole("button", { name: /Export PDF/i })).toBeEnabled();
+      expect(screen.getByRole("button", { name: /Exporter en PDF/i })).toBeEnabled();
     });
     expect(onNotify).not.toHaveBeenCalled();
 
     // Failed export -> error toast and button re-enabled
-    fireEvent.click(screen.getByRole("button", { name: /Export PDF/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Exporter en PDF/i }));
     await waitFor(() => {
       expect(onNotify).toHaveBeenCalledWith("Disk full", "error");
-      expect(screen.getByRole("button", { name: /Export PDF/i })).toBeEnabled();
+      expect(screen.getByRole("button", { name: /Exporter en PDF/i })).toBeEnabled();
     });
 
     exportSpy.mockRestore();
@@ -330,7 +330,7 @@ describe("ProfileView Export CV integration", () => {
       />
     );
 
-    expect(screen.getByRole("button", { name: /Export CV/i })).toBeDisabled();
+    expect(screen.getByRole("button", { name: /Exporter le CV/i })).toBeDisabled();
   });
 
   it("opens General CV directly without calling onSave when profile is clean", async () => {
@@ -347,7 +347,7 @@ describe("ProfileView Export CV integration", () => {
       />
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /Export CV/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Exporter le CV/i }));
     await waitFor(() => {
       expect(onOpenGeneralCv).toHaveBeenCalledTimes(1);
     });
@@ -377,15 +377,15 @@ describe("ProfileView Export CV integration", () => {
     });
 
     // First attempt fails -> must not navigate and must keep dirty indicator
-    fireEvent.click(screen.getByRole("button", { name: /Export CV/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Exporter le CV/i }));
     await waitFor(() => {
       expect(onSave).toHaveBeenCalledTimes(1);
     });
     expect(onOpenGeneralCv).not.toHaveBeenCalled();
-    expect(screen.getByText("Unsaved changes")).toBeInTheDocument();
+    expect(screen.getByText("Modifications non enregistrées")).toBeInTheDocument();
 
     // Second attempt succeeds -> navigates to General CV
-    fireEvent.click(screen.getByRole("button", { name: /Export CV/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Exporter le CV/i }));
     await waitFor(() => {
       expect(onSave).toHaveBeenCalledTimes(2);
       expect(onSave).toHaveBeenLastCalledWith(
@@ -458,7 +458,7 @@ describe("useGeneralCvSession", () => {
     expect(result.current.profileOutOfSync).toBe(false);
     expect(result.current.document.summary).toBe("Updated master summary.");
     expect(onNotify).toHaveBeenCalledWith(
-      "General CV synced with your latest Profile."
+      "CV général synchronisé avec ton dernier profil."
     );
 
     // Customizing again, then wiping the profile clears stale draft automatically

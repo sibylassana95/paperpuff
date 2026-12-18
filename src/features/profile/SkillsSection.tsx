@@ -62,33 +62,33 @@ export function SkillsSection({ items, onChange }: SkillsSectionProps) {
   return (
     <div className="section-stack">
       <div>
-        <h2>Skills</h2>
+        <h2>Compétences</h2>
         <p className="text-muted">
-          Only skills listed here can appear on your tailored CVs - Paperpuff strictly blocks invented skills.
+          Seules les compétences listées ici peuvent apparaître sur tes CV adaptés : Paperpuff bloque toute compétence inventée.
         </p>
       </div>
 
       <form className="surface-card" onSubmit={handleAdd}>
         <div className="form-grid-2">
           <div className="field">
-            <label htmlFor="skill-name-input">Skill name (comma-separated supported)</label>
+            <label htmlFor="skill-name-input">Nom de la compétence (plusieurs possibles, séparées par des virgules)</label>
             <input
               id="skill-name-input"
               className="input"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="e.g., TypeScript, Rust, SQLite, Accessibility"
+              placeholder="ex. : Django, React, PostgreSQL, Spring Boot"
             />
           </div>
           <div className="field">
-            <label htmlFor="skill-category-input">Category</label>
+            <label htmlFor="skill-category-input">Catégorie</label>
             <input
               id="skill-category-input"
               className="input"
               list="skill-category-suggestions"
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              placeholder="e.g., Languages"
+              placeholder="ex. : Languages"
             />
             <datalist id="skill-category-suggestions">
               {SUGGESTED_CATEGORIES.map((cat) => (
@@ -100,15 +100,15 @@ export function SkillsSection({ items, onChange }: SkillsSectionProps) {
         <div style={{ marginTop: 12 }}>
           <button type="submit" className="btn btn-primary btn-sm">
             <IconPlus size={14} />
-            Add skill
+            Ajouter la compétence
           </button>
         </div>
       </form>
 
       {items.length === 0 ? (
         <EmptyState
-          title="No skills saved yet"
-          description="Add your technical, domain, and professional skills above. You can enter multiple separated by commas."
+          title="Aucune compétence enregistrée"
+          description="Ajoute tes compétences techniques, métier et professionnelles ci-dessus. Tu peux en saisir plusieurs séparées par des virgules."
         />
       ) : (
         <div className="item-list">
@@ -123,7 +123,7 @@ export function SkillsSection({ items, onChange }: SkillsSectionProps) {
                       type="button"
                       className="chip-remove"
                       onClick={() => removeSkill(skill.id)}
-                      aria-label={`Remove skill ${skill.name}`}
+                      aria-label={`Supprimer la compétence ${skill.name}`}
                     >
                       ×
                     </button>

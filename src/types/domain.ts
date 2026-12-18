@@ -511,12 +511,12 @@ export const APPLICATION_STATUS_OPTIONS: {
   label: string;
   dotColor: string;
 }[] = [
-  { value: "draft", label: "Draft", dotColor: "var(--status-draft-dot)" },
-  { value: "applied", label: "Applied", dotColor: "var(--status-applied-dot)" },
-  { value: "interviewing", label: "Interviewing", dotColor: "var(--status-interviewing-dot)" },
-  { value: "offer", label: "Offer", dotColor: "var(--status-offer-dot)" },
-  { value: "rejected", label: "Rejected", dotColor: "var(--status-rejected-dot)" },
-  { value: "withdrawn", label: "Withdrawn", dotColor: "var(--status-withdrawn-dot)" },
+  { value: "draft", label: "Brouillon", dotColor: "var(--status-draft-dot)" },
+  { value: "applied", label: "Postulé", dotColor: "var(--status-applied-dot)" },
+  { value: "interviewing", label: "Entretiens", dotColor: "var(--status-interviewing-dot)" },
+  { value: "offer", label: "Offre reçue", dotColor: "var(--status-offer-dot)" },
+  { value: "rejected", label: "Refusé", dotColor: "var(--status-rejected-dot)" },
+  { value: "withdrawn", label: "Retiré", dotColor: "var(--status-withdrawn-dot)" },
 ];
 
 export function createEmptyProfile(): UserProfile {

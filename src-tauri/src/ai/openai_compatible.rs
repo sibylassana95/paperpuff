@@ -1,7 +1,7 @@
 use async_trait::async_trait;
 
 use crate::ai::json_extract::parse_json_response;
-use crate::ai::openai::{invoke_chat_completions, RawExtractedJob};
+use crate::ai::chat_completions::{invoke_chat_completions, RawExtractedJob};
 use crate::ai::prompts::{
     build_cv_tailoring_user_prompt, build_job_extraction_user_prompt,
     build_profile_extraction_user_prompt, build_template_generation_user_prompt,
@@ -44,13 +44,14 @@ impl AiProvider for OpenAiCompatibleProvider {
     fn metadata(&self) -> ProviderMetadata {
         ProviderMetadata {
             id: self.id().to_string(),
-            name: "OpenAI-Compatible (Local / Custom)".to_string(),
-            description: "Connect Ollama, LM Studio, OpenRouter, Groq, or any OpenAI-compatible chat endpoint.".to_string(),
-            default_model: "llama3.1".to_string(),
+            name: "Ollama (local)".to_string(),
+            description: "Utilise les modèles installés sur ton PC via Ollama (ou LM Studio). Rien ne quitte ta machine.".to_string(),
+            default_model: "qwen2.5:7b".to_string(),
             suggested_models: vec![
-                "llama3.1".to_string(),
-                "qwen2.5:14b".to_string(),
+                "qwen2.5:7b".to_string(),
+                "llama3.1:8b".to_string(),
                 "mistral".to_string(),
+                "gemma3:12b".to_string(),
             ],
             requires_api_key: false,
             supports_custom_base_url: true,
@@ -74,7 +75,7 @@ impl AiProvider for OpenAiCompatibleProvider {
             &config.model,
             JOB_EXTRACTION_SYSTEM_PROMPT,
             &user_prompt,
-            false,
+            true, // Ollama : mode JSON pour des réponses plus fiables
         )
         .await?;
 
@@ -96,7 +97,7 @@ impl AiProvider for OpenAiCompatibleProvider {
             &config.model,
             PROFILE_EXTRACTION_SYSTEM_PROMPT,
             &user_prompt,
-            false,
+            true, // Ollama : mode JSON pour des réponses plus fiables
         )
         .await?;
 
@@ -117,7 +118,7 @@ impl AiProvider for OpenAiCompatibleProvider {
             &config.model,
             CV_TAILORING_SYSTEM_PROMPT,
             &user_prompt,
-            false,
+            true, // Ollama : mode JSON pour des réponses plus fiables
         )
         .await?;
 
@@ -138,7 +139,7 @@ impl AiProvider for OpenAiCompatibleProvider {
             &config.model,
             TEMPLATE_GENERATION_SYSTEM_PROMPT,
             &user_prompt,
-            false,
+            true, // Ollama : mode JSON pour des réponses plus fiables
         )
         .await?;
 

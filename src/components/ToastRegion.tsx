@@ -27,7 +27,7 @@ export function ToastRegion({ toasts, onDismiss }: ToastRegionProps) {
             type="button"
             className="toast-close"
             onClick={() => onDismiss(toast.id)}
-            aria-label="Dismiss notification"
+            aria-label="Fermer la notification"
           >
             ×
           </button>

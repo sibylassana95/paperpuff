@@ -68,7 +68,7 @@ export function Select({
   value,
   onValueChange,
   options,
-  placeholder = "Select…",
+  placeholder = "Choisir…",
   ariaLabel,
   size = "default",
   disabled = false,

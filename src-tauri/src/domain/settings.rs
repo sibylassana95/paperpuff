@@ -55,33 +55,9 @@ impl Default for AppSettings {
     fn default() -> Self {
         let mut provider_configs = HashMap::new();
         provider_configs.insert(
-            "openai".to_string(),
-            ProviderConfig {
-                model: "gpt-4o-mini".to_string(),
-                base_url: Some("https://api.openai.com/v1".to_string()),
-                auth_method: ProviderAuthMethod::OAuth,
-            },
-        );
-        provider_configs.insert(
-            "anthropic".to_string(),
-            ProviderConfig {
-                model: "claude-sonnet-4-20250514".to_string(),
-                base_url: Some("https://api.anthropic.com".to_string()),
-                auth_method: ProviderAuthMethod::ApiKey,
-            },
-        );
-        provider_configs.insert(
-            "gemini".to_string(),
-            ProviderConfig {
-                model: "gemini-2.5-flash".to_string(),
-                base_url: Some("https://generativelanguage.googleapis.com".to_string()),
-                auth_method: ProviderAuthMethod::ApiKey,
-            },
-        );
-        provider_configs.insert(
             "openai-compatible".to_string(),
             ProviderConfig {
-                model: "llama3.1".to_string(),
+                model: "qwen2.5:7b".to_string(),
                 base_url: Some("http://localhost:11434/v1".to_string()),
                 auth_method: ProviderAuthMethod::ApiKey,
             },
@@ -96,11 +72,11 @@ impl Default for AppSettings {
         );
 
         Self {
-            active_provider_id: "openai".to_string(),
+            active_provider_id: "openai-compatible".to_string(),
             default_layout_id: DEFAULT_LAYOUT_ID.to_string(),
             page_size: PageSize::A4,
             provider_configs,
-            auto_check_updates: true,
+            auto_check_updates: false,
             skipped_update_version: None,
         }
     }

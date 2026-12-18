@@ -32,10 +32,10 @@ export function JobDetailsPanel({
   return (
     <div className="section-stack">
       <div className="entry-card">
-        <h3>Application Tracking</h3>
+        <h3>Suivi de la candidature</h3>
         <div className="form-grid-2">
           <div className="field">
-            <label htmlFor="detail-status">Status</label>
+            <label htmlFor="detail-status">Statut</label>
             <Select
               id="detail-status"
               value={status}
@@ -46,7 +46,7 @@ export function JobDetailsPanel({
             />
           </div>
           <div className="field">
-            <label htmlFor="detail-date">Application date</label>
+            <label htmlFor="detail-date">Date de candidature</label>
             <input
               id="detail-date"
               className="input"
@@ -58,23 +58,23 @@ export function JobDetailsPanel({
         </div>
 
         <div className="field">
-          <label htmlFor="detail-notes">Notes & interview log</label>
+          <label htmlFor="detail-notes">Notes & suivi des entretiens</label>
           <textarea
             id="detail-notes"
             className="textarea"
             rows={4}
             value={notes}
             onChange={(e) => onChange({ notes: e.target.value })}
-            placeholder="Recruiter name, referral details, follow-up dates, interview questions..."
+            placeholder="Nom du recruteur, recommandation, dates de relance, questions d'entretien..."
           />
         </div>
       </div>
 
       <div className="entry-card">
-        <h3>Vacancy Details</h3>
+        <h3>Détails de l'offre</h3>
         <div className="form-grid-2">
           <div className="field">
-            <label htmlFor="detail-title">Job title</label>
+            <label htmlFor="detail-title">Intitulé du poste</label>
             <input
               id="detail-title"
               className="input"
@@ -83,7 +83,7 @@ export function JobDetailsPanel({
             />
           </div>
           <div className="field">
-            <label htmlFor="detail-company">Company</label>
+            <label htmlFor="detail-company">Entreprise</label>
             <input
               id="detail-company"
               className="input"
@@ -95,7 +95,7 @@ export function JobDetailsPanel({
 
         <div className="form-grid-2">
           <div className="field">
-            <label htmlFor="detail-location">Location</label>
+            <label htmlFor="detail-location">Lieu</label>
             <input
               id="detail-location"
               className="input"
@@ -104,7 +104,7 @@ export function JobDetailsPanel({
             />
           </div>
           <div className="field">
-            <label htmlFor="detail-url">Vacancy URL</label>
+            <label htmlFor="detail-url">Lien de l'offre</label>
             <input
               id="detail-url"
               className="input"
@@ -116,7 +116,7 @@ export function JobDetailsPanel({
 
         {job.requirements.length > 0 && (
           <div className="field">
-            <label>Extracted requirements</label>
+            <label>Exigences extraites</label>
             <ul style={{ paddingLeft: 18, display: "flex", flexDirection: "column", gap: 4 }}>
               {job.requirements.map((req, idx) => (
                 <li key={idx} className="entry-meta">
@@ -134,7 +134,7 @@ export function JobDetailsPanel({
             onClick={onSave}
             disabled={saving}
           >
-            {saving ? "Saving…" : "Save application details"}
+            {saving ? "Enregistrement…" : "Enregistrer les détails de la candidature"}
           </button>
         </div>
       </div>

@@ -88,7 +88,7 @@ export function Modal({
             type="button"
             className="btn btn-ghost btn-icon"
             onClick={onClose}
-            aria-label="Close dialog"
+            aria-label="Fermer la fenêtre"
           >
             <IconX />
           </button>

@@ -143,7 +143,7 @@ export function TemplatesView({
     setDraft({
       id: null,
       name: baseName.slice(0, 60),
-      description: "Custom styled CV template.",
+      description: "Modèle de CV personnalisé.",
       style: cloneTemplateStyle(style),
       createdWithAi: false,
       aiPromptSummary: null,
@@ -153,7 +153,7 @@ export function TemplatesView({
   };
 
   const handleNewBlank = () => {
-    handleDuplicateStyle("My Custom Template", MODERN_EXECUTIVE_STYLE);
+    handleDuplicateStyle("Mon modèle personnalisé", MODERN_EXECUTIVE_STYLE);
   };
 
   const activeParagraphAlignment = sanitizeParagraphAlignment(
@@ -190,15 +190,15 @@ export function TemplatesView({
     baseStyle.typography.paragraphAlignment = alignment;
     const baseName =
       baseId === MODERN_EXECUTIVE_LAYOUT_ID
-        ? "Modern Executive Custom"
-        : "Classic Editorial Custom";
+        ? "Modern Executive personnalisé"
+        : "Classic Editorial personnalisé";
     const alignLabel =
       PARAGRAPH_ALIGNMENT_OPTIONS.find((opt) => opt.value === alignment)?.label ??
       alignment;
 
     handleDuplicateStyle(baseName, baseStyle);
     onNotify(
-      `Created custom draft with ${alignLabel} alignment. Click Save template to keep it.`
+      `Brouillon personnalisé créé avec l'alignement ${alignLabel}. Clique sur Enregistrer le modèle pour le garder.`
     );
   };
 
@@ -213,13 +213,13 @@ export function TemplatesView({
       aiPromptSummary: preview.template.aiPromptSummary,
     });
     setDirty(true);
-    onNotify("AI template draft ready. Preview, tweak, and click Save template.");
+    onNotify("Brouillon de modèle IA prêt. Prévisualise, ajuste puis clique sur Enregistrer le modèle.");
   };
 
   const handleSave = async () => {
     if (!draft) return;
     if (draft.name.trim().length < 2) {
-      onNotify("Template name must be at least 2 characters.", "error");
+      onNotify("Le nom du modèle doit contenir au moins 2 caractères.", "error");
       setTab("customize");
       return;
     }
@@ -271,13 +271,13 @@ export function TemplatesView({
       layoutId: activeLayoutIdForExport,
       pageSize,
       suggestedFileName: `Paperpuff_${slug || "Template"}_Sample.pdf`,
-      dialogTitle: "Export Sample CV as PDF",
-      successMessage: (savedPath) => `Exported sample PDF to ${savedPath}`,
+      dialogTitle: "Exporter un CV d'exemple en PDF",
+      successMessage: (savedPath) => `PDF d'exemple exporté vers ${savedPath}`,
     });
   };
 
   const activePreviewLabel = draft
-    ? `${draft.name || "Untitled Template"}${dirty ? " (unsaved)" : ""}`
+    ? `${draft.name || "Modèle sans titre"}${dirty ? " (non enregistré)" : ""}`
     : getCvLayout(selectedBuiltInId ?? DEFAULT_LAYOUT_ID, customTemplates).name;
 
   const BuiltInComponent = !draft
@@ -288,9 +288,9 @@ export function TemplatesView({
     <>
       <header className="page-header no-print">
         <div className="page-header-text">
-          <h1>CV Templates</h1>
+          <h1>Modèles de CV</h1>
           <p>
-            Choose built-in layouts, craft custom styles, or generate new templates with AI - with exact PDF export parity.
+            Choisis une mise en page intégrée, crée tes propres styles ou génère de nouveaux modèles avec l'IA, avec un export PDF identique à l'aperçu.
           </p>
         </div>
 
@@ -301,11 +301,11 @@ export function TemplatesView({
             onClick={() => setTab("ai")}
           >
             <IconSparkles size={14} />
-            AI Generator
+            générateur IA
           </button>
           <button type="button" className="btn btn-sm" onClick={handleNewBlank}>
             <IconPlus size={14} />
-            New template
+            Nouveau modèle
           </button>
           <button
             type="button"
@@ -314,14 +314,14 @@ export function TemplatesView({
             onClick={handleSave}
             disabled={!draft || saving || !dirty}
           >
-            {saving ? "Saving…" : dirty ? "Save template" : draft ? "Saved" : "Save template"}
+            {saving ? "Enregistrement…" : dirty ? "Enregistrer le modèle" : draft ? "Enregistré" : "Enregistrer le modèle"}
           </button>
         </div>
       </header>
 
       <div className="workspace-shell">
-        <section className="workspace-left no-print" aria-label="Template studio controls">
-          <div className="tabs-bar" role="tablist" aria-label="Template studio tabs">
+        <section className="workspace-left no-print" aria-label="Commandes du studio de modèles">
+          <div className="tabs-bar" role="tablist" aria-label="Onglets du studio de modèles">
             <button
               type="button"
               role="tab"
@@ -329,7 +329,7 @@ export function TemplatesView({
               className="tab-btn"
               onClick={() => setTab("library")}
             >
-              Library ({customTemplates.length + 2})
+              Bibliothèque ({customTemplates.length + 2})
             </button>
             <button
               type="button"
@@ -345,15 +345,15 @@ export function TemplatesView({
                       : CLASSIC_EDITORIAL_STYLE;
                   const baseName =
                     baseId === MODERN_EXECUTIVE_LAYOUT_ID
-                      ? "Modern Executive Custom"
-                      : "Classic Editorial Custom";
+                      ? "Modern Executive personnalisé"
+                      : "Classic Editorial personnalisé";
                   handleDuplicateStyle(baseName, baseStyle);
                 } else {
                   setTab("customize");
                 }
               }}
             >
-              Customize Style
+              Personnaliser le style
             </button>
             <button
               type="button"
@@ -362,7 +362,7 @@ export function TemplatesView({
               className="tab-btn"
               onClick={() => setTab("ai")}
             >
-              AI Generator
+              générateur IA
             </button>
           </div>
 
@@ -427,7 +427,7 @@ export function TemplatesView({
               </span>
               <Select
                 size="sm"
-                ariaLabel="Preview page size"
+                ariaLabel="Format de page de l'aperçu"
                 className="preview-compact-select"
                 value={pageSize}
                 onValueChange={(v) => setPageSize(v as PageSize)}
@@ -435,7 +435,7 @@ export function TemplatesView({
               />
               <Select
                 size="sm"
-                ariaLabel="Preview zoom"
+                ariaLabel="Zoom de l'aperçu"
                 className="preview-zoom-select"
                 value={zoom}
                 onValueChange={(v) => setZoom(v as PreviewZoomValue)}
@@ -458,12 +458,12 @@ export function TemplatesView({
                 disabled={exporting || !canExportSaved}
                 title={
                   canExportSaved
-                    ? "Export a sample PDF using this template"
-                    : "Save your template draft first to export a sample PDF"
+                    ? "Exporter un PDF d'exemple avec ce modèle"
+                    : "Enregistre d'abord ton brouillon pour exporter un PDF d'exemple"
                 }
               >
                 <IconDownload size={14} />
-                {exporting ? "Exporting…" : "Sample PDF"}
+                {exporting ? "Export…" : "PDF d'exemple"}
               </button>
             </div>
           </div>
@@ -489,13 +489,13 @@ export function TemplatesView({
 
       <ConfirmDialog
         open={Boolean(deleteTarget)}
-        title="Delete custom template?"
+        title="Supprimer le modèle personnalisé ?"
         message={
           deleteTarget
-            ? `Remove "${deleteTarget.name}" from this device? Applications using it will safely fall back to Classic Editorial.`
+            ? `Supprimer « ${deleteTarget.name} » de cet appareil ? Les candidatures qui l'utilisent repasseront automatiquement sur Classic Editorial.`
             : ""
         }
-        confirmLabel="Delete template"
+        confirmLabel="Supprimer le modèle"
         danger
         onCancel={() => setDeleteTarget(null)}
         onConfirm={handleConfirmDelete}

@@ -141,10 +141,10 @@ export function ImportProfileModal({
       value: p.id,
       label: p.name,
       description: p.isOffline
-        ? "Instant · runs locally · no API key"
+        ? "Instantané · en local · sans IA"
         : isOAuthActive && p.oauth
           ? `${p.oauth.connectedBadgeLabel} · ${pCfg?.model || p.defaultModel}`
-          : `${pCfg?.model || p.defaultModel} · richer extraction`,
+          : `${pCfg?.model || p.defaultModel} · extraction plus fine`,
     };
   });
 
@@ -306,14 +306,14 @@ export function ImportProfileModal({
   return (
     <Modal
       open={open}
-      title="Prefill Profile from Existing CV"
+      title="Pré-remplir le profil depuis un CV existant"
       onClose={resetAndClose}
       size="lg"
       footer={
         step === "source" ? (
           <>
             <button type="button" className="btn" onClick={resetAndClose}>
-              Cancel
+              Annuler
             </button>
             <button
               type="button"
@@ -323,12 +323,12 @@ export function ImportProfileModal({
               onClick={handleExtract}
             >
               <IconSparkles size={14} />
-              Extract profile
+              Extraire le profil
             </button>
           </>
         ) : step === "extracting" ? (
           <button type="button" className="btn" onClick={resetAndClose}>
-            Cancel
+            Annuler
           </button>
         ) : (
           <>
@@ -338,7 +338,7 @@ export function ImportProfileModal({
               disabled={applying}
               onClick={() => setStep("source")}
             >
-              Back
+              Retour
             </button>
             <button
               type="button"
@@ -348,14 +348,14 @@ export function ImportProfileModal({
               onClick={handleApply}
             >
               <IconCheckCircle size={14} />
-              {applying ? "Saving to Profile…" : "Apply & save to Profile"}
+              {applying ? "Enregistrement dans le profil…" : "Appliquer & enregistrer dans le profil"}
             </button>
           </>
         )
       }
     >
       {/* 2-Step Calm Progress Indicator */}
-      <div className="import-stepper" aria-label="Import progress">
+      <div className="import-stepper" aria-label="Progression de l'import">
         <div
           className={`import-step ${
             step === "review" ? "done" : "active"
@@ -364,14 +364,14 @@ export function ImportProfileModal({
           <span className="import-step-num" aria-hidden="true">
             {step === "review" ? "✓" : "1"}
           </span>
-          <span>Add existing CV</span>
+          <span>Ajouter un CV existant</span>
         </div>
         <span className="import-step-line" aria-hidden="true" />
         <div className={`import-step ${step === "review" ? "active" : ""}`}>
           <span className="import-step-num" aria-hidden="true">
             2
           </span>
-          <span>Review & apply</span>
+          <span>Vérifier & appliquer</span>
         </div>
       </div>
 
@@ -387,7 +387,7 @@ export function ImportProfileModal({
           <div
             className="segmented-control"
             role="tablist"
-            aria-label="CV import method"
+            aria-label="Méthode d'import du CV"
           >
             <button
               type="button"
@@ -401,7 +401,7 @@ export function ImportProfileModal({
               }}
             >
               <IconUpload size={15} />
-              <span>Upload CV file</span>
+              <span>Importer un fichier</span>
             </button>
             <button
               type="button"
@@ -415,7 +415,7 @@ export function ImportProfileModal({
               }}
             >
               <IconClipboard size={15} />
-              <span>Paste CV text</span>
+              <span>Coller le texte du CV</span>
             </button>
           </div>
 
@@ -441,7 +441,7 @@ export function ImportProfileModal({
                   tabIndex={0}
                   id="cv-file-dropzone"
                   className={`pp-dropzone ${isDragging ? "dragging" : ""}`}
-                  aria-label="Drop a CV file here or press Enter to browse"
+                  aria-label="Dépose un fichier CV ici ou appuie sur Entrée pour parcourir"
                   onClick={handleBrowseFile}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") {
@@ -469,16 +469,16 @@ export function ImportProfileModal({
                   <div>
                     <div style={{ fontWeight: 600, fontSize: 14 }}>
                       {readingFile
-                        ? "Reading your CV document…"
+                        ? "Lecture de ton CV…"
                         : isDragging
-                          ? "Drop your CV to read it"
-                          : "Drop your CV here, or click to browse"}
+                          ? "Dépose ton CV pour le lire"
+                          : "Dépose ton CV ici, ou clique pour parcourir"}
                     </div>
                     <p className="text-muted" style={{ marginTop: 3 }}>
-                      Paperpuff reads text locally on your device. Max 10 MB.
+                      Paperpuff lit le texte localement sur ton appareil. 10 Mo max.
                     </p>
                   </div>
-                  <div className="pp-format-row" aria-label="Supported formats">
+                  <div className="pp-format-row" aria-label="Formats acceptés">
                     <span className="pp-format-badge">PDF</span>
                     <span className="pp-format-badge">DOCX</span>
                     <span className="pp-format-badge">TXT</span>
@@ -503,7 +503,7 @@ export function ImportProfileModal({
                         </div>
                         <div className="text-muted">
                           {formatBytes(loadedFile.byteSize)} ·{" "}
-                          {loadedFile.characterCount.toLocaleString()} characters read
+                          {loadedFile.characterCount.toLocaleString()} caractères lus
                         </div>
                       </div>
                     </div>
@@ -515,14 +515,14 @@ export function ImportProfileModal({
                         onClick={handleBrowseFile}
                         disabled={readingFile}
                       >
-                        Change file
+                        Changer de fichier
                       </button>
                       <button
                         type="button"
                         className="btn btn-ghost btn-sm"
                         onClick={() => setLoadedFile(null)}
                       >
-                        Remove
+                        Retirer
                       </button>
                     </div>
                   </div>
@@ -535,8 +535,8 @@ export function ImportProfileModal({
                       onClick={() => setShowRawPreview((v) => !v)}
                     >
                       {showRawPreview
-                        ? "Hide extracted text preview"
-                        : "Preview extracted text"}
+                        ? "Masquer l'aperçu du texte extrait"
+                        : "Voir l'aperçu du texte extrait"}
                     </button>
                     {showRawPreview && (
                       <div className="file-extracted-preview" style={{ marginTop: 6 }}>
@@ -550,14 +550,14 @@ export function ImportProfileModal({
           ) : (
             <div className="field">
               <div className="row-between">
-                <label htmlFor="paste-cv-textarea">Paste your existing CV or resume</label>
+                <label htmlFor="paste-cv-textarea">Colle ton CV existant</label>
                 {pastedText.trim() && (
                   <button
                     type="button"
                     className="btn btn-ghost btn-sm"
                     onClick={() => setPastedText("")}
                   >
-                    Clear
+                    Effacer
                   </button>
                 )}
               </div>
@@ -569,13 +569,13 @@ export function ImportProfileModal({
                 value={pastedText}
                 onChange={(e) => setPastedText(e.target.value)}
                 placeholder={
-                  "Paste text from your PDF, Word document, Google Doc, or LinkedIn profile...\n\nInclude your contact details, work experience, education, skills, and languages."
+                  "Colle le texte de ton PDF, document Word, Google Doc ou profil LinkedIn...\n\nInclus tes coordonnées, expériences, formations, compétences et langues pour un résultat optimal."
                 }
                 autoFocus
               />
               <div className="row-between">
                 <span className="field-hint">
-                  Everything is parsed cleanly - you&apos;ll review each item before saving.
+                  Tout est analysé proprement : tu vérifieras chaque élément avant l'enregistrement.
                 </span>
                 <span className="text-muted">
                   {wordCount.toLocaleString()} words
@@ -587,7 +587,7 @@ export function ImportProfileModal({
           {/* Extraction Provider Picker */}
           <div className="entry-card" style={{ background: "var(--bg-subtle)" }}>
             <div className="field">
-              <label htmlFor="import-provider-select">Extraction engine</label>
+              <label htmlFor="import-provider-select">Moteur d'extraction</label>
               <Select
                 id="import-provider-select"
                 value={providerId}
@@ -617,7 +617,7 @@ export function ImportProfileModal({
               )}
               {autoFallbackNotice && (
                 <span className="field-hint">
-                  Using the Built-in Offline Matcher so you can import immediately with no API key. Sign in with ChatGPT or add an AI key in{" "}
+                  Le moteur hors ligne intégré te permet d'importer tout de suite, sans IA. Choisis Ollama (local) au-dessus ou dans les{" "}
                   <button
                     type="button"
                     className="btn btn-ghost btn-sm"
@@ -632,9 +632,9 @@ export function ImportProfileModal({
                       onGoToSettings();
                     }}
                   >
-                    Settings
+                    Réglages
                   </button>{" "}
-                  for even richer parsing on complex layouts.
+                  pour une analyse plus fine des mises en page complexes.
                 </span>
               )}
               {needsKey && (
@@ -648,8 +648,7 @@ export function ImportProfileModal({
                       </>
                     ) : (
                       <>
-                        No API key is saved for <strong>{selectedProvider?.name}</strong>. Switch to
-                        the Built-in Offline Matcher above or add a key in Settings.
+                        Aucune clé API enregistrée pour <strong>{selectedProvider?.name}</strong>. Choisis le moteur hors ligne intégré au-dessus ou ajoute une clé dans les Réglages.
                       </>
                     )}
                   </span>
@@ -666,9 +665,9 @@ export function ImportProfileModal({
             <span className="spinner" aria-hidden="true" />
           </div>
           <div>
-            <h3>Structuring your profile…</h3>
+            <h3>Structuration de ton profil…</h3>
             <p className="text-muted" style={{ marginTop: 4 }}>
-              Extracting contact details, experience, education, skills, and languages using{" "}
+              Extraction des coordonnées, expériences, formations, compétences et langues avec{" "}
               {selectedProvider?.name ?? "Paperpuff"}.
             </p>
           </div>
@@ -680,31 +679,31 @@ export function ImportProfileModal({
           {/* At-a-glance Summary */}
           <div className="review-summary-strip">
             <span className="text-muted" style={{ marginRight: 4 }}>
-              Detected:
+              Détecté :
             </span>
             {hasAnyContactData(extracted.profile.contact) && (
-              <span className="review-stat-pill">Contact</span>
+              <span className="review-stat-pill">Coordonnées</span>
             )}
             <span className="review-stat-pill">
               {extracted.profile.experiences.length}{" "}
-              {extracted.profile.experiences.length === 1 ? "Experience" : "Experiences"}
+              {extracted.profile.experiences.length === 1 ? "Expérience" : "Expériences"}
             </span>
             {(extracted.profile.customSections ?? []).length > 0 && (
               <span className="review-stat-pill">
                 {(extracted.profile.customSections ?? []).length}{" "}
                 {(extracted.profile.customSections ?? []).length === 1
-                  ? "Custom Section"
-                  : "Custom Sections"}
+                  ? "Section personnalisée"
+                  : "Sections personnalisées"}
               </span>
             )}
             <span className="review-stat-pill">
-              {extracted.profile.education.length} Education
+              {extracted.profile.education.length} Formation
             </span>
             <span className="review-stat-pill">
-              {extracted.profile.skills.length} Skills
+              {extracted.profile.skills.length} Compétences
             </span>
             <span className="review-stat-pill">
-              {extracted.profile.languages.length} Languages
+              {extracted.profile.languages.length} Langues
             </span>
           </div>
 
@@ -719,8 +718,8 @@ export function ImportProfileModal({
           {/* Merge vs Replace when existing profile already has saved items */}
           {existingHasData && (
             <div className="field">
-              <label>How should this update your existing Profile?</label>
-              <div className="merge-mode-grid" role="radiogroup" aria-label="Import merge mode">
+              <label>Comment veux-tu mettre à jour ton profil existant ?</label>
+              <div className="merge-mode-grid" role="radiogroup" aria-label="Mode de fusion de l'import">
                 <label
                   className={`merge-option-card ${mergeMode === "merge" ? "selected" : ""}`}
                 >
@@ -731,9 +730,9 @@ export function ImportProfileModal({
                     onChange={() => setMergeMode("merge")}
                   />
                   <div>
-                    <div className="review-item-title">Merge (Recommended)</div>
+                    <div className="review-item-title">Fusionner (recommandé)</div>
                     <div className="review-item-sub">
-                      Keeps existing data, fills empty fields, and adds non-duplicate entries.
+                      Conserve les données existantes, remplit les champs vides et ajoute les entrées non dupliquées.
                     </div>
                   </div>
                 </label>
@@ -748,9 +747,9 @@ export function ImportProfileModal({
                     onChange={() => setMergeMode("replace")}
                   />
                   <div>
-                    <div className="review-item-title">Replace selected sections</div>
+                    <div className="review-item-title">Remplacer les sections cochées</div>
                     <div className="review-item-sub">
-                      Overwrites checked sections with the newly extracted CV data.
+                      Écrase les sections cochées avec les données extraites du CV.
                     </div>
                   </div>
                 </label>
@@ -762,7 +761,7 @@ export function ImportProfileModal({
           {(hasAnyContactData(extracted.profile.contact) ||
             extracted.profile.summary.trim().length > 0) && (
             <div className="review-section-card">
-              <h3>Contact & Summary</h3>
+              <h3>Coordonnées & résumé</h3>
               {hasAnyContactData(extracted.profile.contact) && (
                 <label className="review-item-row">
                   <input
@@ -774,7 +773,7 @@ export function ImportProfileModal({
                   />
                   <div>
                     <div className="review-item-title">
-                      {extracted.profile.contact.fullName || "Contact details"}
+                      {extracted.profile.contact.fullName || "Coordonnées"}
                       {extracted.profile.contact.headline
                         ? ` · ${extracted.profile.contact.headline}`
                         : ""}
@@ -805,7 +804,7 @@ export function ImportProfileModal({
                     }
                   />
                   <div>
-                    <div className="review-item-title">Professional Summary</div>
+                    <div className="review-item-title">Résumé professionnel</div>
                     <div className="review-item-sub">{extracted.profile.summary}</div>
                   </div>
                 </label>
@@ -818,7 +817,7 @@ export function ImportProfileModal({
             <div className="review-section-card">
               <div className="row-between">
                 <h3>
-                  Experience ({selection.experienceIds.length}/
+                  Expérience ({selection.experienceIds.length}/
                   {extracted.profile.experiences.length})
                 </h3>
               </div>
@@ -837,10 +836,10 @@ export function ImportProfileModal({
                       <div className="review-item-sub">
                         {[
                           exp.startDate &&
-                            `${exp.startDate} – ${exp.current ? "Present" : exp.endDate || ""}`,
+                            `${exp.startDate} – ${exp.current ? "Aujourd'hui" : exp.endDate || ""}`,
                           exp.location,
                           exp.highlights.length > 0
-                            ? `${exp.highlights.length} highlight${exp.highlights.length === 1 ? "" : "s"}`
+                            ? `${exp.highlights.length} point${exp.highlights.length === 1 ? "" : "s"} clé${exp.highlights.length === 1 ? "" : "s"}`
                             : "",
                         ]
                           .filter(Boolean)
@@ -857,7 +856,7 @@ export function ImportProfileModal({
           {(extracted.profile.customSections ?? []).length > 0 && (
             <div className="review-section-card">
               <h3>
-                Custom Sections ({selection.customSectionIds.length}/
+                Sections personnalisées ({selection.customSectionIds.length}/
                 {(extracted.profile.customSections ?? []).length})
               </h3>
               <div className="review-item-list">
@@ -884,7 +883,7 @@ export function ImportProfileModal({
           {extracted.profile.education.length > 0 && (
             <div className="review-section-card">
               <h3>
-                Education ({selection.educationIds.length}/
+                Formation ({selection.educationIds.length}/
                 {extracted.profile.education.length})
               </h3>
               <div className="review-item-list">
@@ -929,7 +928,7 @@ export function ImportProfileModal({
                     setSelection({ ...selection, skills: e.target.checked })
                   }
                 />
-                <h3>Skills ({extracted.profile.skills.length})</h3>
+                <h3>Compétences ({extracted.profile.skills.length})</h3>
               </label>
               <div className="chip-list">
                 {extracted.profile.skills.map((skill) => (
@@ -951,7 +950,7 @@ export function ImportProfileModal({
                     setSelection({ ...selection, languages: e.target.checked })
                   }
                 />
-                <h3>Languages ({extracted.profile.languages.length})</h3>
+                <h3>Langues ({extracted.profile.languages.length})</h3>
               </label>
               <div className="chip-list">
                 {extracted.profile.languages.map((lang) => (

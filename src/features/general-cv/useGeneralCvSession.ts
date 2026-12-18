@@ -50,7 +50,7 @@ export function useGeneralCvSession({
   const handleResetToProfile = useCallback(() => {
     setDraft(null);
     setSyncedRevision(profileRevision);
-    onNotify("General CV synced with your latest Profile.");
+    onNotify("CV général synchronisé avec ton dernier profil.");
   }, [profileRevision, onNotify]);
 
   const handleProfileSaved = useCallback(

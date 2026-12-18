@@ -75,25 +75,25 @@ export function ProfileView({
   const customSections = draft.customSections ?? [];
 
   const tabs: { id: ProfileTab; label: string; count?: number }[] = [
-    { id: "contact", label: "Contact & Summary" },
-    { id: "experience", label: "Experience", count: draft.experiences.length },
-    { id: "custom", label: "Custom Sections", count: customSections.length },
-    { id: "education", label: "Education", count: draft.education.length },
-    { id: "skills", label: "Skills", count: draft.skills.length },
-    { id: "languages", label: "Languages", count: draft.languages.length },
+    { id: "contact", label: "Coordonnées & résumé" },
+    { id: "experience", label: "Expérience", count: draft.experiences.length },
+    { id: "custom", label: "Sections personnalisées", count: customSections.length },
+    { id: "education", label: "Formation", count: draft.education.length },
+    { id: "skills", label: "Compétences", count: draft.skills.length },
+    { id: "languages", label: "Langues", count: draft.languages.length },
   ];
 
   return (
     <>
       <header className="page-header">
         <div className="page-header-text">
-          <h1>Profile</h1>
+          <h1>Profil</h1>
           <p>
-            Your master career record - stored securely on this device and used as the sole factual source for tailored and general CVs.
+            Ton dossier de carrière principal : stocké en sécurité sur cet appareil et seule source de faits pour tes CV adaptés et généraux.
           </p>
         </div>
         <div className="page-header-actions">
-          {dirty && <span className="text-muted">Unsaved changes</span>}
+          {dirty && <span className="text-muted">Modifications non enregistrées</span>}
           <button
             type="button"
             id="import-cv-btn"
@@ -101,7 +101,7 @@ export function ProfileView({
             onClick={() => onOpenImport("file")}
           >
             <IconUpload size={15} />
-            Prefill from CV
+            Pré-remplir depuis un CV
           </button>
           {onOpenGeneralCv && (
             <button
@@ -112,14 +112,14 @@ export function ProfileView({
               disabled={saving || !canExportGeneralCv}
               title={
                 !canExportGeneralCv
-                  ? "Add your name, summary, or at least one entry to export a general-purpose CV"
+                  ? "Ajoute ton nom, un résumé ou au moins une entrée pour exporter un CV général"
                   : dirty
-                    ? "Save your profile changes and open General CV"
-                    : "Preview and export a general-purpose CV from your profile"
+                    ? "Enregistrer le profil et ouvrir le CV général"
+                    : "Prévisualiser et exporter un CV général depuis ton profil"
               }
             >
               <IconDownload size={15} />
-              Export CV
+              Exporter le CV
             </button>
           )}
           <button
@@ -129,12 +129,12 @@ export function ProfileView({
             onClick={handleSave}
             disabled={saving || !dirty}
           >
-            {saving ? "Saving…" : "Save profile"}
+            {saving ? "Enregistrement…" : "Enregistrer le profil"}
           </button>
         </div>
       </header>
 
-      <div className="tabs-bar" role="tablist" aria-label="Profile sections">
+      <div className="tabs-bar" role="tablist" aria-label="Sections du profil">
         {tabs.map((tab) => (
           <button
             key={tab.id}
@@ -153,18 +153,18 @@ export function ProfileView({
       <div className="page-scroll">
         <div className="content-narrow">
           {isEmpty && (
-            <section className="prefill-hero" aria-label="Quick-start profile prefill">
+            <section className="prefill-hero" aria-label="Pré-remplissage rapide du profil">
               <div className="prefill-hero-head">
                 <div>
                   <div className="prefill-hero-title">
-                    <h2>Skip typing - prefill from an existing CV</h2>
+                    <h2>Pas besoin de tout taper : pré-remplis depuis un CV existant</h2>
                     <span className="prefill-hero-badge">
                       <IconSparkles size={12} />
-                      Fast setup
+                      Démarrage rapide
                     </span>
                   </div>
                   <p className="text-muted" style={{ marginTop: 4 }}>
-                    Upload a PDF, Word (.docx), or text CV - or paste your resume. You&apos;ll review every extracted item before saving.
+                    Importe un CV PDF, Word (.docx) ou texte, ou colle ton CV. Tu vérifieras chaque élément extrait avant de l'enregistrer.
                   </p>
                 </div>
               </div>
@@ -180,9 +180,9 @@ export function ProfileView({
                     <IconUpload size={17} />
                   </span>
                   <span>
-                    <span className="prefill-choice-title">Upload CV file</span>
+                    <span className="prefill-choice-title">Importer un fichier</span>
                     <span className="prefill-choice-sub">
-                      Drop or select a PDF, DOCX, TXT, or Markdown file
+                      Dépose ou choisis un fichier PDF, DOCX, TXT ou Markdown
                     </span>
                   </span>
                 </button>
@@ -197,9 +197,9 @@ export function ProfileView({
                     <IconClipboard size={17} />
                   </span>
                   <span>
-                    <span className="prefill-choice-title">Paste CV text</span>
+                    <span className="prefill-choice-title">Coller le texte du CV</span>
                     <span className="prefill-choice-sub">
-                      Copy from Google Docs, LinkedIn, or any document
+                      Copie depuis Google Docs, LinkedIn ou n'importe quel document
                     </span>
                   </span>
                 </button>

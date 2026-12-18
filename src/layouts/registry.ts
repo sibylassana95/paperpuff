@@ -16,7 +16,7 @@ export const CV_LAYOUTS: CvLayoutDefinition[] = [
     id: DEFAULT_LAYOUT_ID,
     name: "Classic Editorial",
     description:
-      "Clean single-column Swiss editorial layout with clear hierarchy and ATS-friendly structure.",
+      "Mise en page éditoriale suisse à une colonne, hiérarchie claire et structure compatible ATS.",
     isCustom: false,
     Component: ClassicEditorialLayout,
   },
@@ -24,7 +24,7 @@ export const CV_LAYOUTS: CvLayoutDefinition[] = [
     id: MODERN_EXECUTIVE_LAYOUT_ID,
     name: "Modern Executive",
     description:
-      "Refined two-column architectural layout with a structured sidebar for contact, skills, and languages.",
+      "Mise en page élégante à deux colonnes avec une barre latérale structurée pour les coordonnées, compétences et langues.",
     isCustom: false,
     Component: ModernExecutiveLayout,
   },
@@ -42,8 +42,8 @@ export function resolveCvLayouts(
     description:
       tpl.description ||
       (tpl.createdWithAi
-        ? "AI-styled custom CV template."
-        : "Custom styled CV template."),
+        ? "Modèle de CV personnalisé stylé par IA."
+        : "Modèle de CV personnalisé."),
     isCustom: true,
     customTemplate: tpl,
     Component: ConfigurableTemplateLayout,

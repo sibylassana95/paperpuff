@@ -38,74 +38,74 @@ interface TemplateStyleEditorProps {
 const STRUCTURE_OPTIONS = [
   {
     value: "single-column",
-    label: "Single Column",
-    description: "Classic full-width vertical flow (maximum ATS compatibility)",
+    label: "Une colonne",
+    description: "Lecture verticale classique pleine largeur (compatibilité ATS maximale)",
   },
   {
     value: "two-column-sidebar",
-    label: "Two-Column Sidebar",
-    description: "Structured sidebar for contact, skills & languages",
+    label: "Deux colonnes avec barre latérale",
+    description: "Barre latérale structurée pour coordonnées, compétences et langues",
   },
 ];
 
 const SIDEBAR_POS_OPTIONS = [
-  { value: "left", label: "Left sidebar" },
-  { value: "right", label: "Right sidebar" },
+  { value: "left", label: "Barre latérale à gauche" },
+  { value: "right", label: "Barre latérale à droite" },
 ];
 
 const HEADER_OPTIONS = [
-  { value: "left-aligned", label: "Left-Aligned", description: "Clean editorial top header" },
-  { value: "centered", label: "Centered", description: "Formal symmetrical header" },
+  { value: "left-aligned", label: "Aligné à gauche", description: "En-tête éditorial épuré" },
+  { value: "centered", label: "Centré", description: "En-tête symétrique formel" },
   {
     value: "accent-banner",
-    label: "Accent Banner",
-    description: "Full-width tinted brand header band",
+    label: "Bandeau d'accent",
+    description: "Bande d'en-tête teintée pleine largeur",
   },
-  { value: "split", label: "Split", description: "Name on left, stacked contact on right" },
+  { value: "split", label: "Divisé", description: "Nom à gauche, coordonnées empilées à droite" },
 ];
 
 const HEADING_STYLE_OPTIONS = [
-  { value: "uppercase-rule", label: "Uppercase + Rule" },
-  { value: "left-accent-bar", label: "Left Accent Bar" },
-  { value: "subtle-fill", label: "Subtle Tinted Strip" },
-  { value: "minimal-underline", label: "Minimal Accent Underline" },
+  { value: "uppercase-rule", label: "Majuscules + filet" },
+  { value: "left-accent-bar", label: "Barre d'accent à gauche" },
+  { value: "subtle-fill", label: "Bande teintée discrète" },
+  { value: "minimal-underline", label: "Soulignement d'accent minimal" },
 ];
 
 const FONT_OPTIONS = [
-  { value: "sans", label: "Clean Sans", description: "Liberation Sans / Inter throughout" },
-  { value: "serif", label: "Classic Serif", description: "Liberation Serif / Georgia throughout" },
+  { value: "sans", label: "Sans serif épuré", description: "Liberation Sans / Inter partout" },
+  { value: "serif", label: "Serif classique", description: "Liberation Serif / Georgia partout" },
   {
     value: "editorial",
-    label: "Editorial Pairing",
-    description: "Serif headings paired with crisp Sans body",
+    label: "Duo éditorial",
+    description: "Titres serif associés à un corps sans serif net",
   },
 ];
 
 const DENSITY_OPTIONS = [
   { value: "compact", label: "Compact" },
-  { value: "balanced", label: "Balanced" },
-  { value: "spacious", label: "Spacious" },
+  { value: "balanced", label: "Équilibré" },
+  { value: "spacious", label: "Aéré" },
 ];
 
 const SKILLS_OPTIONS = [
-  { value: "grouped-inline", label: "Grouped Inline" },
-  { value: "pills", label: "Skill Pills / Tags" },
-  { value: "stacked", label: "Stacked Categories" },
+  { value: "grouped-inline", label: "Groupées en ligne" },
+  { value: "pills", label: "Pastilles / tags" },
+  { value: "stacked", label: "Catégories empilées" },
 ];
 
 const BULLET_OPTIONS = [
-  { value: "disc", label: "Disc (•)" },
-  { value: "dash", label: "Dash (–)" },
-  { value: "square", label: "Square (▪)" },
+  { value: "disc", label: "Disque (•)" },
+  { value: "dash", label: "Tiret (–)" },
+  { value: "square", label: "Carré (▪)" },
 ];
 
 const SECTION_LABELS: Record<CvSectionKey, string> = {
-  summary: "Profile Summary",
-  experience: "Work Experience",
-  "custom-sections": "Custom Sections",
-  education: "Education",
-  skills: "Skills",
-  languages: "Languages",
+  summary: "Résumé du profil",
+  experience: "Expérience professionnelle",
+  "custom-sections": "Sections personnalisées",
+  education: "Formation",
+  skills: "Compétences",
+  languages: "Langues",
 };
 
 export function TemplateStyleEditor({
@@ -142,27 +142,27 @@ export function TemplateStyleEditor({
     <div className="section-stack">
       {/* Identity */}
       <section className="section-stack" style={{ gap: 10 }}>
-        <h2 style={{ fontSize: 13.5, fontWeight: 650 }}>Template Details</h2>
+        <h2 style={{ fontSize: 13.5, fontWeight: 650 }}>Détails du modèle</h2>
         <div className="field">
-          <label htmlFor="template-name-input">Template name</label>
+          <label htmlFor="template-name-input">Nom du modèle</label>
           <input
             id="template-name-input"
             className="input"
             maxLength={60}
             value={name}
             onChange={(e) => onNameChange(e.target.value)}
-            placeholder="e.g., Forest Editorial"
+            placeholder="ex. : Éditorial forêt"
           />
         </div>
         <div className="field">
-          <label htmlFor="template-desc-input">Short description</label>
+          <label htmlFor="template-desc-input">Description courte</label>
           <input
             id="template-desc-input"
             className="input"
             maxLength={240}
             value={description}
             onChange={(e) => onDescriptionChange(e.target.value)}
-            placeholder="e.g., Warm serif headings with compact spacing for senior roles"
+            placeholder="ex. : Titres serif chaleureux et espacement compact pour les postes seniors"
           />
         </div>
       </section>
@@ -171,10 +171,10 @@ export function TemplateStyleEditor({
 
       {/* Layout Structure */}
       <section className="section-stack" style={{ gap: 10 }}>
-        <h2 style={{ fontSize: 13.5, fontWeight: 650 }}>Layout &amp; Header</h2>
+        <h2 style={{ fontSize: 13.5, fontWeight: 650 }}>Mise en page &amp; en-tête</h2>
         <div className="form-grid-2">
           <div className="field">
-            <label htmlFor="tpl-structure">Page structure</label>
+            <label htmlFor="tpl-structure">Structure de la page</label>
             <Select
               id="tpl-structure"
               value={style.structure}
@@ -187,7 +187,7 @@ export function TemplateStyleEditor({
 
           {style.structure === "two-column-sidebar" ? (
             <div className="field">
-              <label htmlFor="tpl-sidebar-pos">Sidebar side</label>
+              <label htmlFor="tpl-sidebar-pos">Côté de la barre latérale</label>
               <Select
                 id="tpl-sidebar-pos"
                 value={style.sidebarPosition}
@@ -199,7 +199,7 @@ export function TemplateStyleEditor({
             </div>
           ) : (
             <div className="field">
-              <label htmlFor="tpl-header-style">Header style</label>
+              <label htmlFor="tpl-header-style">Style d'en-tête</label>
               <Select
                 id="tpl-header-style"
                 value={style.headerStyle}
@@ -215,7 +215,7 @@ export function TemplateStyleEditor({
         <div className="form-grid-2">
           {style.structure === "two-column-sidebar" && (
             <div className="field">
-              <label htmlFor="tpl-header-style">Header style</label>
+              <label htmlFor="tpl-header-style">Style d'en-tête</label>
               <Select
                 id="tpl-header-style"
                 value={style.headerStyle}
@@ -228,7 +228,7 @@ export function TemplateStyleEditor({
           )}
 
           <div className="field">
-            <label htmlFor="tpl-heading-style">Section headings</label>
+            <label htmlFor="tpl-heading-style">Titres de section</label>
             <Select
               id="tpl-heading-style"
               value={style.sectionHeadingStyle}
@@ -249,7 +249,7 @@ export function TemplateStyleEditor({
       {/* Color Palette */}
       <section className="section-stack" style={{ gap: 10 }}>
         <div className="row-between">
-          <h2 style={{ fontSize: 13.5, fontWeight: 650 }}>Color Palette</h2>
+          <h2 style={{ fontSize: 13.5, fontWeight: 650 }}>Palette de couleurs</h2>
           <span
             className={`template-badge ${
               contrastOk ? "template-badge-default" : "template-badge-warn"
@@ -257,7 +257,7 @@ export function TemplateStyleEditor({
           >
             {contrastOk
               ? `WCAG AA (${bodyContrast.toFixed(1)}:1)`
-              : "Low contrast - auto-corrected on save"}
+              : "Contraste faible : corrigé automatiquement à l'enregistrement"}
           </span>
         </div>
 
@@ -288,11 +288,11 @@ export function TemplateStyleEditor({
           {(
             [
               ["accent", "Accent"],
-              ["inkPrimary", "Primary ink"],
-              ["inkBody", "Body ink"],
-              ["inkMuted", "Muted metadata"],
-              ["ruleColor", "Divider rule"],
-              ["surfaceTint", "Surface tint"],
+              ["inkPrimary", "Encre principale"],
+              ["inkBody", "Encre du texte"],
+              ["inkMuted", "Métadonnées atténuées"],
+              ["ruleColor", "Filet de séparation"],
+              ["surfaceTint", "Teinte de fond"],
             ] as const
           ).map(([key, label]) => (
             <label key={key} className="template-color-field">
@@ -321,10 +321,10 @@ export function TemplateStyleEditor({
 
       {/* Typography & Spacing */}
       <section className="section-stack" style={{ gap: 10 }}>
-        <h2 style={{ fontSize: 13.5, fontWeight: 650 }}>Typography &amp; Spacing</h2>
+        <h2 style={{ fontSize: 13.5, fontWeight: 650 }}>Typographie &amp; espacement</h2>
         <div className="form-grid-2">
           <div className="field">
-            <label htmlFor="tpl-font-family">Font pairing</label>
+            <label htmlFor="tpl-font-family">Association de polices</label>
             <Select
               id="tpl-font-family"
               value={style.typography.fontFamily}
@@ -342,7 +342,7 @@ export function TemplateStyleEditor({
           </div>
 
           <div className="field">
-            <label htmlFor="tpl-density">Whitespace density</label>
+            <label htmlFor="tpl-density">Densité des blancs</label>
             <Select
               id="tpl-density"
               value={style.spacing.density}
@@ -373,7 +373,7 @@ export function TemplateStyleEditor({
 
         <div className="form-grid-2">
           <div className="field">
-            <label htmlFor="tpl-skills-style">Skills presentation</label>
+            <label htmlFor="tpl-skills-style">Présentation des compétences</label>
             <Select
               id="tpl-skills-style"
               value={style.skillsStyle}
@@ -385,7 +385,7 @@ export function TemplateStyleEditor({
           </div>
 
           <div className="field">
-            <label htmlFor="tpl-bullet-style">Bullet marker</label>
+            <label htmlFor="tpl-bullet-style">Puce</label>
             <Select
               id="tpl-bullet-style"
               value={style.bulletStyle}
@@ -400,7 +400,7 @@ export function TemplateStyleEditor({
         <div className="template-range-grid">
           <label className="template-range-field">
             <div className="row-between">
-              <span>Name size</span>
+              <span>Taille du nom</span>
               <code>{style.typography.nameSizePt.toFixed(1)} pt</code>
             </div>
             <input
@@ -423,7 +423,7 @@ export function TemplateStyleEditor({
 
           <label className="template-range-field">
             <div className="row-between">
-              <span>Body size</span>
+              <span>Taille du texte</span>
               <code>{style.typography.bodySizePt.toFixed(1)} pt</code>
             </div>
             <input
@@ -446,7 +446,7 @@ export function TemplateStyleEditor({
 
           <label className="template-range-field">
             <div className="row-between">
-              <span>Line height</span>
+              <span>Interligne</span>
               <code>{style.typography.lineHeight.toFixed(2)}</code>
             </div>
             <input
@@ -469,7 +469,7 @@ export function TemplateStyleEditor({
 
           <label className="template-range-field">
             <div className="row-between">
-              <span>Page margins</span>
+              <span>Marges de page</span>
               <code>{style.spacing.pageMarginMm.toFixed(0)} mm</code>
             </div>
             <input
@@ -497,10 +497,9 @@ export function TemplateStyleEditor({
       {/* Section Ordering */}
       <section className="section-stack" style={{ gap: 8 }}>
         <div>
-          <h2 style={{ fontSize: 13.5, fontWeight: 650 }}>Section Order</h2>
+          <h2 style={{ fontSize: 13.5, fontWeight: 650 }}>Ordre des sections</h2>
           <p className="text-muted" style={{ fontSize: 12 }}>
-            Control the reading order of your CV sections. In two-column mode, Skills and
-            Languages automatically group into the sidebar.
+            Contrôle l'ordre de lecture des sections de ton CV. En mode deux colonnes, les compétences et les langues sont automatiquement placées dans la barre latérale.
           </p>
         </div>
 
@@ -517,7 +516,7 @@ export function TemplateStyleEditor({
                 <button
                   type="button"
                   className="btn btn-icon btn-sm"
-                  aria-label={`Move ${SECTION_LABELS[key]} up`}
+                  aria-label={`Monter ${SECTION_LABELS[key]}`}
                   disabled={idx === 0}
                   onClick={() => moveSection(idx, -1)}
                 >
@@ -526,7 +525,7 @@ export function TemplateStyleEditor({
                 <button
                   type="button"
                   className="btn btn-icon btn-sm"
-                  aria-label={`Move ${SECTION_LABELS[key]} down`}
+                  aria-label={`Descendre ${SECTION_LABELS[key]}`}
                   disabled={idx === orderedSections.length - 1}
                   onClick={() => moveSection(idx, 1)}
                 >

@@ -27,21 +27,21 @@ pub struct ParsedCvFile {
 pub fn read_cv_file_from_path(raw_path: &str) -> AppResult<ParsedCvFile> {
     let trimmed = raw_path.trim();
     if trimmed.is_empty() {
-        return Err(AppError::Validation("Please select a CV file.".into()));
+        return Err(AppError::Validation("Choisis un fichier CV.".into()));
     }
 
     let path = Path::new(trimmed);
     let metadata = fs::metadata(path)
-        .map_err(|e| AppError::Validation(format!("Could not read selected file: {e}")))?;
+        .map_err(|e| AppError::Validation(format!("Impossible de lire le fichier choisi : {e}")))?;
 
     if metadata.len() as usize > MAX_CV_FILE_BYTES {
         return Err(AppError::Validation(
-            "Selected file is larger than 10 MB. Please choose a smaller CV file.".into(),
+            "Le fichier dépasse 10 Mo. Choisis un fichier CV plus léger.".into(),
         ));
     }
 
     let bytes = fs::read(path)
-        .map_err(|e| AppError::Validation(format!("Could not open selected file: {e}")))?;
+        .map_err(|e| AppError::Validation(format!("Impossible d'ouvrir le fichier choisi : {e}")))?;
 
     let file_name = path
         .file_name()
@@ -55,11 +55,11 @@ pub fn read_cv_file_from_path(raw_path: &str) -> AppResult<ParsedCvFile> {
 /// Extracts readable text from CV file bytes (used for both native file picker and drag-and-drop).
 pub fn extract_text_from_cv_bytes(file_name: &str, bytes: &[u8]) -> AppResult<ParsedCvFile> {
     if bytes.is_empty() {
-        return Err(AppError::Validation("The selected file is empty.".into()));
+        return Err(AppError::Validation("Le fichier choisi est vide.".into()));
     }
     if bytes.len() > MAX_CV_FILE_BYTES {
         return Err(AppError::Validation(
-            "Selected file is larger than 10 MB. Please choose a smaller CV file.".into(),
+            "Le fichier dépasse 10 Mo. Choisis un fichier CV plus léger.".into(),
         ));
     }
 
@@ -76,7 +76,7 @@ pub fn extract_text_from_cv_bytes(file_name: &str, bytes: &[u8]) -> AppResult<Pa
         "md" | "markdown" => ("Markdown".to_string(), extract_utf8_text(bytes)),
         other => {
             return Err(AppError::Validation(format!(
-                "Unsupported file type '.{other}'. Please upload a PDF, DOCX, TXT, or Markdown (.md) file, or paste your CV text directly."
+                "Type de fichier non pris en charge (.{other}). Importe un PDF, DOCX, TXT ou Markdown (.md), ou colle directement le texte de ton CV."
             )));
         }
     };
@@ -84,9 +84,9 @@ pub fn extract_text_from_cv_bytes(file_name: &str, bytes: &[u8]) -> AppResult<Pa
     let cleaned = normalize_extracted_text(&raw_text);
     if cleaned.len() < 20 {
         let hint = if ext == "pdf" {
-            "This PDF appears to be a scanned image without selectable text. Try exporting a text-based PDF or pasting your CV text directly."
+            "Ce PDF semble être une image scannée sans texte sélectionnable. Exporte un PDF texte ou colle directement le texte de ton CV."
         } else {
-            "Very little readable text was found in this file. Try pasting your CV text directly instead."
+            "Très peu de texte lisible dans ce fichier. Colle plutôt directement le texte de ton CV."
         };
         return Err(AppError::Validation(hint.into()));
     }
@@ -112,13 +112,13 @@ fn extract_pdf_text(bytes: &[u8]) -> AppResult<String> {
     let raw = std::panic::catch_unwind(|| pdf_extract::extract_text_from_mem(bytes))
         .map_err(|_| {
             AppError::Validation(
-                "Could not parse this PDF file. Try saving a fresh copy or pasting your CV text directly."
+                "Impossible d'analyser ce PDF. Enregistre une nouvelle copie ou colle directement le texte de ton CV."
                     .into(),
             )
         })?
         .map_err(|e| {
             AppError::Validation(format!(
-                "Could not read text from PDF ({e}). If it is password-protected or scanned, paste your CV text directly."
+                "Impossible de lire le texte du PDF ({e}). S'il est protégé par mot de passe ou scanné, colle directement le texte de ton CV."
             ))
         })?;
 
@@ -129,7 +129,7 @@ fn extract_docx_text(bytes: &[u8]) -> AppResult<String> {
     let cursor = Cursor::new(bytes);
     let mut archive = ZipArchive::new(cursor).map_err(|_| {
         AppError::Validation(
-            "Could not open this DOCX file (it may be corrupted or an older .doc format). Save as .docx or .pdf, or paste text directly."
+            "Impossible d'ouvrir ce DOCX (fichier abîmé ou ancien format .doc). Enregistre-le en .docx ou .pdf, ou colle directement le texte."
                 .into(),
         )
     })?;
@@ -369,6 +369,6 @@ mod tests {
     #[test]
     fn rejects_unsupported_extensions() {
         let err = extract_text_from_cv_bytes("photo.png", b"not-a-cv").unwrap_err();
-        assert!(err.to_string().contains("Unsupported file type"));
+        assert!(err.to_string().contains("Type de fichier non pris en charge"));
     }
 }

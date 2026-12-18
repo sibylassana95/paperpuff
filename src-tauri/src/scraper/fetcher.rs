@@ -19,7 +19,7 @@ pub async fn fetch_job_url(raw_url: &str) -> AppResult<ScrapedJobPage> {
 
     let redirect_policy = Policy::custom(|attempt| {
         if attempt.previous().len() >= 5 {
-            return attempt.error("Too many redirects while fetching job posting.");
+            return attempt.error("Trop de redirections en récupérant l'offre.");
         }
         match validate_public_job_url(attempt.url().as_str()) {
             Ok(_) => attempt.follow(),
@@ -45,7 +45,7 @@ pub async fn fetch_job_url(raw_url: &str) -> AppResult<ScrapedJobPage> {
         .await
         .map_err(|e| {
             AppError::Scraper(format!(
-                "Could not fetch job URL ({e}). You can paste the job description directly instead."
+                "Impossible de récupérer l'offre ({e}). Tu peux coller directement la description de l'offre."
             ))
         })?;
 
@@ -53,7 +53,7 @@ pub async fn fetch_job_url(raw_url: &str) -> AppResult<ScrapedJobPage> {
     let status = response.status();
     if !status.is_success() {
         return Err(AppError::Scraper(format!(
-            "Job site returned HTTP {}. Some job boards block automated fetches - please copy and paste the job description directly.",
+            "Le site d'offres a répondu HTTP {}. Certains sites bloquent la récupération automatique : copie-colle directement la description de l'offre.",
             status.as_u16()
         )));
     }
@@ -76,7 +76,7 @@ pub async fn fetch_job_url(raw_url: &str) -> AppResult<ScrapedJobPage> {
 
     if parsed.extracted_text.trim().len() < 40 {
         return Err(AppError::Scraper(
-            "Fetched page had very little readable job text (it may require JavaScript or login). Please paste the job description directly."
+            "La page récupérée contient très peu de texte lisible (elle demande peut-être JavaScript ou une connexion). Colle directement la description de l'offre."
                 .into(),
         ));
     }
@@ -98,14 +98,14 @@ async fn verify_dns_public(url: &url::Url) -> AppResult<()> {
 
     let addrs = tokio::net::lookup_host((host, port)).await.map_err(|e| {
         AppError::Scraper(format!(
-            "Could not resolve host '{host}': {e}. Check the URL or your internet connection."
+            "Impossible de trouver l'hôte '{host}' : {e}. Vérifie le lien ou ta connexion internet."
         ))
     })?;
 
     for addr in addrs {
         if is_non_public_ip(addr.ip()) {
             return Err(AppError::Security(format!(
-                "Blocked fetch to '{host}' because it resolved to a private or local network address."
+                "Récupération bloquée vers '{host}' : l'adresse pointe vers le réseau local ou privé."
             )));
         }
     }

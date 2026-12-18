@@ -44,8 +44,8 @@ impl AiProvider for LocalExtractiveProvider {
     fn metadata(&self) -> ProviderMetadata {
         ProviderMetadata {
             id: self.id().to_string(),
-            name: "Built-in Offline Matcher (No API Key)".to_string(),
-            description: "Ranks and selects your existing experience and skills locally using keyword matching. Never leaves your device.".to_string(),
+            name: "Moteur hors ligne intégré (sans IA)".to_string(),
+            description: "Classe et sélectionne tes expériences et compétences par mots-clés, directement sur ton PC. Aucune IA, aucun réseau.".to_string(),
             default_model: "extractive-v1".to_string(),
             suggested_models: vec!["extractive-v1".to_string()],
             requires_api_key: false,
@@ -361,8 +361,92 @@ impl AiProvider for LocalExtractiveProvider {
     }
 }
 
+/// Fork FR : traduit les mots-clés de style français en équivalents anglais
+/// compris par le générateur hors ligne (la description d'origine est conservée).
+fn french_style_hints(prompt: &str) -> String {
+    // Mots entiers uniquement (ex. « vert » ne doit pas matcher « verticale »).
+    let normalized: String = prompt
+        .to_lowercase()
+        .chars()
+        .map(|c| if c.is_alphanumeric() || c == '\'' || c == '-' { c } else { ' ' })
+        .collect();
+    let lower = format!(" {} ", normalized.split_whitespace().collect::<Vec<_>>().join(" "));
+    const HINTS: &[(&str, &str)] = &[
+        ("deux colonnes", "two-column"),
+        ("2 colonnes", "two-column"),
+        ("barre latérale à droite", "right sidebar"),
+        ("barre latérale droite", "right sidebar"),
+        ("barre latérale à gauche", "left sidebar"),
+        ("barre latérale gauche", "left sidebar"),
+        ("barre latérale", "sidebar"),
+        ("une colonne", "single-column"),
+        ("1 colonne", "single-column"),
+        ("bandeau", "banner"),
+        ("en-tête centré", "center"),
+        ("centré", "center"),
+        ("académique", "academic"),
+        ("formel", "formal"),
+        ("aligné à gauche", "left-aligned"),
+        ("éditorial", "editorial"),
+        ("magazine", "magazine"),
+        ("exécutif", "executive"),
+        ("direction", "executive"),
+        ("classique", "classic"),
+        ("moderne", "modern"),
+        ("minimaliste", "minimal"),
+        ("minimal", "minimal"),
+        ("justifié", "justify"),
+        ("texte à droite", "align right"),
+        ("texte centré", "centered text"),
+        ("texte à gauche", "align left"),
+        ("barre d'accent", "accent bar"),
+        ("souligné", "underline"),
+        ("filet", "rule"),
+        ("suisse", "swiss"),
+        ("teinté", "shaded"),
+        ("pastille", "pill"),
+        ("étiquette", "tag"),
+        ("empilé", "stacked"),
+        ("en ligne", "inline"),
+        ("tiret", "dash"),
+        ("carré", "square"),
+        ("compact", "compact"),
+        ("dense", "dense"),
+        ("une page", "one page"),
+        ("aéré", "spacious"),
+        ("espacé", "spacious"),
+        ("vert", "green"),
+        ("forêt", "forest"),
+        ("émeraude", "emerald"),
+        ("bordeaux", "burgundy"),
+        ("terre cuite", "terracotta"),
+        ("chaud", "warm"),
+        ("ambre", "amber"),
+        ("cuivre", "copper"),
+        ("bleu canard", "teal"),
+        ("turquoise", "teal"),
+        ("océan", "ocean"),
+        ("violet", "violet"),
+        ("indigo", "indigo"),
+        ("rose", "pink"),
+        ("noir", "black"),
+        ("monochrome", "monochrome"),
+        ("compétences en premier", "skills first"),
+        ("compétences en haut", "skills at top"),
+        ("formation en premier", "education first"),
+    ];
+    let mut out = String::new();
+    for (fr, en) in HINTS {
+        if lower.contains(&format!(" {fr} ")) || lower.contains(&format!(" {fr}s ")) {
+            out.push(' ');
+            out.push_str(en);
+        }
+    }
+    out
+}
+
 fn synthesize_template_offline(input: &TemplateGenerationInput) -> RawGeneratedTemplate {
-    let lower = input.prompt.to_ascii_lowercase();
+    let lower = format!("{}{}", input.prompt, french_style_hints(&input.prompt)).to_ascii_lowercase();
     let mut style = input
         .base_style
         .clone()
@@ -965,5 +1049,14 @@ Nice to have:
 
         let redis = skills.iter().find(|s| s.name == "Redis").unwrap();
         assert_eq!(redis.priority, JobSkillPriority::Preferred);
+    }
+
+    #[test]
+    fn french_style_prompt_maps_to_two_column_green() {
+        let hints = super::french_style_hints("Mise en page à deux colonnes, accents vert forêt, aéré");
+        assert!(hints.contains("two-column"));
+        assert!(hints.contains("green"));
+        assert!(hints.contains("spacious"));
+        assert!(!super::french_style_hints("lecture verticale").contains("green"));
     }
 }

@@ -67,9 +67,9 @@ export function ApplicationsView({
     <>
       <header className="page-header">
         <div className="page-header-text">
-          <h1>Applications</h1>
+          <h1>Candidatures</h1>
           <p>
-            Tailor role-specific CVs from job URLs and track every application in one place.
+            Adapte un CV à chaque offre à partir de son lien et suis toutes tes candidatures au même endroit.
           </p>
         </div>
         <div className="page-header-actions">
@@ -81,7 +81,7 @@ export function ApplicationsView({
               onClick={onOpenGeneralCv}
             >
               <IconFileText size={15} />
-              General CV
+              CV général
             </button>
           )}
           <button
@@ -91,7 +91,7 @@ export function ApplicationsView({
             onClick={onNewApplication}
           >
             <IconPlus />
-            New application
+            Nouvelle candidature
           </button>
         </div>
       </header>
@@ -99,9 +99,9 @@ export function ApplicationsView({
       <div className="page-scroll">
         {!profileReady && (
           <div className="notice notice-warning" style={{ marginBottom: 20 }}>
-            <strong>Start by setting up your Profile.</strong>
+            <strong>Commence par remplir ton profil.</strong>
             <span>
-              Prefill in seconds from an existing CV file or pasted text, or fill in your experience, education, skills, and languages manually.
+              Pré-remplis-le en quelques secondes depuis un CV existant ou un texte collé, ou saisis toi-même tes expériences, formations, compétences et langues.
             </span>
             <div className="row-inline" style={{ marginTop: 8, flexWrap: "wrap" }}>
               <button
@@ -109,14 +109,14 @@ export function ApplicationsView({
                 className="btn btn-primary btn-sm"
                 onClick={onImportCv}
               >
-                Prefill from existing CV
+                Pré-remplir depuis un CV existant
               </button>
               <button
                 type="button"
                 className="btn btn-sm"
                 onClick={onOpenProfile}
               >
-                Fill in manually
+                Remplir manuellement
               </button>
             </div>
           </div>
@@ -124,8 +124,8 @@ export function ApplicationsView({
 
         {applications.length === 0 ? (
           <EmptyState
-            title="No applications yet"
-            description="Paste a job vacancy URL to create your first tailored CV, or export a general-purpose CV directly from your Profile."
+            title="Aucune candidature pour l'instant"
+            description="Colle le lien d'une offre d'emploi pour créer ton premier CV adapté, ou exporte un CV général directement depuis ton profil."
             action={
               <div className="row-inline" style={{ justifyContent: "center", flexWrap: "wrap" }}>
                 <button
@@ -134,7 +134,7 @@ export function ApplicationsView({
                   onClick={onNewApplication}
                 >
                   <IconPlus />
-                  Create your first tailored CV
+                  Créer mon premier CV adapté
                 </button>
                 {onOpenGeneralCv && (
                   <button
@@ -143,7 +143,7 @@ export function ApplicationsView({
                     onClick={onOpenGeneralCv}
                   >
                     <IconFileText size={15} />
-                    Export General CV
+                    Exporter le CV général
                   </button>
                 )}
               </div>
@@ -152,14 +152,14 @@ export function ApplicationsView({
         ) : (
           <>
             <div className="filter-bar">
-              <div className="filter-pills" role="group" aria-label="Filter by status">
+              <div className="filter-pills" role="group" aria-label="Filtrer par statut">
                 <button
                   type="button"
                   className="filter-pill"
                   aria-pressed={statusFilter === "all"}
                   onClick={() => setStatusFilter("all")}
                 >
-                  All ({applications.length})
+                  Toutes ({applications.length})
                 </button>
                 {APPLICATION_STATUS_OPTIONS.map((opt) => {
                   const count = applications.filter((a) => a.status === opt.value).length;
@@ -180,7 +180,7 @@ export function ApplicationsView({
 
               <div className="applications-search-wrap">
                 <label htmlFor="applications-search" className="sr-only">
-                  Search applications
+                  Rechercher une candidature
                 </label>
                 <input
                   id="applications-search"
@@ -188,24 +188,24 @@ export function ApplicationsView({
                   type="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search role or company…"
+                  placeholder="Rechercher un poste ou une entreprise…"
                 />
               </div>
             </div>
 
             {filtered.length === 0 ? (
               <EmptyState
-                title="No matching applications"
-                description="Try clearing your search or selecting another status filter."
+                title="Aucune candidature correspondante"
+                description="Efface ta recherche ou choisis un autre statut."
               />
             ) : (
               <div className="app-table-wrap">
                 <table className="app-table">
                   <thead>
                     <tr>
-                      <th scope="col">Role & Company</th>
+                      <th scope="col">Poste & entreprise</th>
                       <th scope="col">Date</th>
-                      <th scope="col">Status</th>
+                      <th scope="col">Statut</th>
                       <th scope="col" style={{ textAlign: "right" }}>
                         Actions
                       </th>
@@ -220,11 +220,11 @@ export function ApplicationsView({
                             className="row-title-btn"
                             onClick={() => onSelectApplication(app.id)}
                           >
-                            {app.jobTitle || "Untitled Role"}
+                            {app.jobTitle || "Poste sans titre"}
                           </button>
                           <div className="entry-meta">
                             {[app.company, app.location].filter(Boolean).join(" · ") ||
-                              "No company specified"}
+                              "Entreprise non précisée"}
                           </div>
                         </td>
                         <td className="entry-meta" style={{ whiteSpace: "nowrap" }}>
@@ -234,7 +234,7 @@ export function ApplicationsView({
                           <Select
                             size="sm"
                             className="app-status-select"
-                            ariaLabel={`Application status for ${app.jobTitle}`}
+                            ariaLabel={`Statut de la candidature pour ${app.jobTitle}`}
                             value={app.status}
                             onValueChange={(value) =>
                               onStatusChange(app.id, value as ApplicationStatus)
@@ -249,13 +249,13 @@ export function ApplicationsView({
                               className="btn btn-sm"
                               onClick={() => onSelectApplication(app.id)}
                             >
-                              Open CV
+                              Ouvrir le CV
                             </button>
                             <button
                               type="button"
                               className="btn btn-ghost btn-icon"
                               onClick={() => setPendingDelete(app)}
-                              aria-label={`Delete application for ${app.jobTitle}`}
+                              aria-label={`Supprimer la candidature pour ${app.jobTitle}`}
                             >
                               <IconTrash />
                             </button>
@@ -273,9 +273,9 @@ export function ApplicationsView({
 
       <ConfirmDialog
         open={Boolean(pendingDelete)}
-        title="Delete application?"
-        message={`This removes "${pendingDelete?.jobTitle ?? ""}" and its tailored CV snapshot. Your master Profile will remain untouched.`}
-        confirmLabel="Delete"
+        title="Supprimer la candidature ?"
+        message={`Cela supprime « ${pendingDelete?.jobTitle ?? ""} » et son CV adapté. Ton profil principal reste intact.`}
+        confirmLabel="Supprimer"
         danger
         busy={deleting}
         onCancel={() => setPendingDelete(null)}

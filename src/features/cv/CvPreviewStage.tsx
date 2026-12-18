@@ -4,7 +4,7 @@ import type { PageSize } from "../../types/domain";
 export type PreviewZoomValue = "fit" | "0.6" | "0.75" | "0.9" | "1";
 
 export const PREVIEW_ZOOM_OPTIONS: { value: PreviewZoomValue; label: string }[] = [
-  { value: "fit", label: "Fit" },
+  { value: "fit", label: "Ajuster" },
   { value: "0.6", label: "60%" },
   { value: "0.75", label: "75%" },
   { value: "0.9", label: "90%" },

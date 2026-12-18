@@ -62,8 +62,8 @@ export function GeneralCvView({
       layoutId,
       pageSize,
       suggestedFileName: fileName,
-      dialogTitle: "Export General CV as PDF",
-      successMessage: (savedPath) => `Exported general CV PDF to ${savedPath}`,
+      dialogTitle: "Exporter le CV général en PDF",
+      successMessage: (savedPath) => `CV général exporté en PDF vers ${savedPath}`,
     });
   };
 
@@ -76,9 +76,9 @@ export function GeneralCvView({
     <>
       <header className="page-header no-print">
         <div className="page-header-text">
-          <h1>General CV</h1>
+          <h1>CV général</h1>
           <p>
-            Preview, curate, and export a general-purpose CV directly from your master Profile - no target job required.
+            Prévisualise, ajuste et exporte un CV général directement depuis ton profil principal, sans offre ciblée.
           </p>
         </div>
 
@@ -91,7 +91,7 @@ export function GeneralCvView({
               onClick={() => setConfirmReason("reset")}
             >
               <IconRefresh size={14} />
-              Reset to Profile
+              Réinitialiser depuis le profil
             </button>
           )}
           <button
@@ -100,7 +100,7 @@ export function GeneralCvView({
             onClick={onOpenProfile}
           >
             <IconUser size={14} />
-            Edit Profile
+            Modifier le profil
           </button>
         </div>
       </header>
@@ -108,8 +108,8 @@ export function GeneralCvView({
       {!hasContent ? (
         <div className="page-scroll">
           <EmptyState
-            title="Set up your Profile to export a General CV"
-            description="Your General CV is generated directly from your saved Profile with zero AI or job URL required. Prefill from an existing resume or enter your details manually to preview and export a clean PDF."
+            title="Remplis ton profil pour exporter un CV général"
+            description="Ton CV général est généré directement depuis ton profil enregistré, sans IA ni lien d'offre. Pré-remplis-le depuis un CV existant ou saisis tes informations une seule fois, puis exporte un PDF quand tu veux."
             action={
               <div className="row-inline" style={{ justifyContent: "center", flexWrap: "wrap" }}>
                 <button
@@ -118,14 +118,14 @@ export function GeneralCvView({
                   onClick={onImportCv}
                 >
                   <IconUpload size={15} />
-                  Prefill from existing CV
+                  Pré-remplir depuis un CV existant
                 </button>
                 <button
                   type="button"
                   className="btn"
                   onClick={onOpenProfile}
                 >
-                  Edit Profile
+                  Modifier le profil
                 </button>
               </div>
             }
@@ -135,7 +135,7 @@ export function GeneralCvView({
         <div className="workspace-shell">
           <section
             className="workspace-left no-print"
-            aria-label="General CV content controls"
+            aria-label="Contenu du CV général"
           >
             <div className="workspace-left-scroll">
               {profileOutOfSync ? (
@@ -144,9 +144,9 @@ export function GeneralCvView({
                   style={{ marginBottom: 16 }}
                   role="status"
                 >
-                  <strong>Your master Profile was updated.</strong>
+                  <strong>Ton profil principal a été modifié.</strong>
                   <span>
-                    Sync now to pull in your latest saved Profile entries (this resets local export tweaks).
+                    Synchronise pour récupérer tes dernières entrées du profil (cela annule les retouches locales de l'export).
                   </span>
                   <div style={{ marginTop: 6 }}>
                     <button
@@ -155,14 +155,14 @@ export function GeneralCvView({
                       onClick={() => setConfirmReason("sync")}
                     >
                       <IconRefresh size={13} />
-                      Sync from Profile
+                      Synchroniser depuis le profil
                     </button>
                   </div>
                 </div>
               ) : (
                 <div className="notice" style={{ marginBottom: 16 }}>
                   <span>
-                    Built from your saved Profile. Toggle entries, reorder items, or adjust wording here without overwriting your master Profile.
+                    Construit à partir de ton profil enregistré. Active ou masque des entrées, réordonne-les ou ajuste la formulation ici sans modifier ton profil principal.
                   </span>
                 </div>
               )}
@@ -193,16 +193,16 @@ export function GeneralCvView({
         open={confirmReason !== null}
         title={
           confirmReason === "sync"
-            ? "Sync General CV from Profile?"
-            : "Reset General CV to Profile?"
+            ? "Synchroniser le CV général avec le profil ?"
+            : "Réinitialiser le CV général depuis le profil ?"
         }
         message={
           confirmReason === "sync"
-            ? "Pulling in your latest saved Profile will discard your local edits in General CV (reworded highlights, toggled entries, and custom ordering). Your master Profile will not be modified."
-            : "This will discard your local edits in General CV (reworded highlights, toggled entries, and custom ordering) and restore the entries from your saved Profile."
+            ? "Récupérer ton dernier profil enregistré annulera tes retouches locales du CV général (points reformulés, entrées masquées, ordre personnalisé). Ton profil principal n'est pas modifié."
+            : "Cela annule tes retouches locales du CV général (points reformulés, entrées masquées, ordre personnalisé) et restaure les entrées de ton profil enregistré."
         }
         confirmLabel={
-          confirmReason === "sync" ? "Sync from Profile" : "Reset to Profile"
+          confirmReason === "sync" ? "Synchroniser depuis le profil" : "Réinitialiser depuis le profil"
         }
         danger
         onCancel={() => setConfirmReason(null)}

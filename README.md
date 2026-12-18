@@ -1,204 +1,132 @@
-<p align="center">
-  <img src="website/public/images/paperpuff-logo.png" alt="Paperpuff logo" width="88" />
-</p>
+# Paperpuff (fork local FR)
 
-<h1 align="center">Paperpuff</h1>
+Fork personnel de [vmiguellima/paperpuff](https://github.com/vmiguellima/paperpuff) (licence MIT), adapté pour fonctionner **100 % en local**, **en français** et **avec Ollama**.
 
-<p align="center">
-  <strong>A free, open-source, local-first desktop resume builder, CV maker &amp; honest CV/resume tailor for macOS and Windows - create an ATS-friendly general resume or curriculum vitae offline anytime, or tailor it honestly for every job you apply to.</strong>
-</p>
-
-<p align="center">
-  <a href="https://github.com/vmiguellima/paperpuff/actions/workflows/ci.yml">
-    <img src="https://img.shields.io/github/actions/workflow/status/vmiguellima/paperpuff/ci.yml?branch=main&label=CI&style=flat-square" alt="CI status" />
-  </a>
-  <a href="https://github.com/vmiguellima/paperpuff/actions/workflows/build-release.yml">
-    <img src="https://img.shields.io/github/actions/workflow/status/vmiguellima/paperpuff/build-release.yml?label=macOS%20%26%20Windows%20Builds&style=flat-square" alt="Desktop builds" />
-  </a>
-  <a href="https://github.com/vmiguellima/paperpuff/releases/latest">
-    <img src="https://img.shields.io/github/v/release/vmiguellima/paperpuff?include_prereleases&label=Download&color=E0007A&style=flat-square" alt="Latest release" />
-  </a>
-  <a href="LICENSE">
-    <img src="https://img.shields.io/badge/License-MIT-001850?style=flat-square" alt="MIT License" />
-  </a>
-  <a href="https://github.com/sponsors/vmiguellima">
-    <img src="https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white&style=flat-square" alt="Sponsor on GitHub" />
-  </a>
-  <a href="https://buymeacoffee.com/paperpuff">
-    <img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support%20Paperpuff-FFDD00?logo=buymeacoffee&logoColor=101F4F&style=flat-square" alt="Buy Me a Coffee" />
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://paperpuff.me">Website</a> ·
-  <a href="#download">Download</a> ·
-  <a href="#screenshots">Screenshots</a> ·
-  <a href="#features">Features</a> ·
-  <a href="#faq">FAQ</a> ·
-  <a href="#documentation">Docs</a> ·
-  <a href="#development">Development</a> ·
-  <a href="#support-paperpuff">Support</a>
-</p>
+Paperpuff est une appli de bureau (Tauri v2 + Rust + React) pour construire un profil de carrière unique, puis générer un **CV général** ou un **CV adapté à chaque offre**, sans jamais inventer de compétence, d'employeur ou de date. Un module de **suivi de candidatures** est inclus.
 
 ---
 
-## Build your resume once. Tailor your CV for every role.
+## Ce qui change par rapport à l'original
 
-Paperpuff is a free desktop **resume builder**, **CV maker**, **resume creator**, and **CV & resume tailor** built with Tauri v2 and Rust. It keeps your career details in one private, AES-256-GCM encrypted master **Profile** on your computer and gives you two calm workflows - with zero subscriptions, paywalls, or watermarks:
-
-1. **Free Offline Resume & CV Builder (No AI or Job Link Required)**: Import an existing PDF/DOCX resume or curriculum vitae (or enter your details once), organize standard and custom sections, style your layout in the Template Studio, curate what to show, and export a crisp, ATS-friendly, text-selectable vector PDF anytime.
-2. **Honest CV Tailor & Resume Tailor (Per-Job Adaptation)**: Paste a job posting URL or description, confirm any forgotten skills through the **Guided Skill Check-In**, and craft a tailored resume or CV grounded strictly in your real experience - never inventing qualifications or exaggerating history.
-
-| | Paperpuff (Local-First Desktop App) | Typical Online Resume Builders |
+| | Original | Ce fork |
 | :--- | :--- | :--- |
-| **Pricing & PDF Exports** | 100% free & MIT open source - unlimited PDFs, no watermarks | Subscription paywalls or trial traps to download PDFs |
-| **Privacy & Storage** | AES-256-GCM encrypted local SQLite on your device | Personal curriculum vitae stored on third-party cloud servers |
-| **Offline Resume Creation** | Full general resume & CV builder works 100% offline | Requires internet connection and account login |
-| **Per-Job CV Tailoring** | Deterministic Rust grounding + Fact Check (zero hallucinations) | Generic LLM rewrites that often fabricate skills |
-| **AI Flexibility** | Zero AI, Sign in with ChatGPT, Claude, Gemini, Ollama, or Offline Matcher | Locked into one opaque hosted AI plan |
+| Moteur d'IA | OpenAI, ChatGPT (OAuth), Claude, Gemini, compatible OpenAI, hors ligne | **Ollama (local)** + moteur hors ligne uniquement |
+| Moteur par défaut | OpenAI (connexion ChatGPT) | **Ollama** sur `http://localhost:11434/v1`, modèle `qwen2.5:7b` |
+| Choix du modèle | Saisie manuelle | Bouton **« Détecter mes modèles Ollama »** (liste `ollama list`) |
+| Mises à jour auto | Vérification GitHub au démarrage | **Supprimées** (aucun appel réseau au lancement) |
+| Langue de l'interface | Anglais | **Français** (interface + messages d'erreur principaux) |
+| Générateur de modèles hors ligne | Mots-clés anglais | Comprend aussi le **français** (« deux colonnes », « vert forêt », « aéré »…) |
+| Build | Workflows macOS + Windows | `build-windows.bat` + workflow GitHub **Windows** |
+
+Concrètement, les seules connexions réseau restantes sont :
+- vers **Ollama sur ton PC** (`localhost:11434`) quand tu utilises l'IA ;
+- vers **le site d'une offre d'emploi**, uniquement si tu colles son lien (sinon, colle le texte de l'offre).
+
+Les anciens réglages éventuels pointant vers OpenAI/Claude/Gemini basculent automatiquement sur Ollama.
+
+### Ce qui n'a pas changé
+- Profil, candidatures et modèles chiffrés en **AES-256-GCM** dans une base SQLite locale ; la clé est rangée dans le **Gestionnaire d'identifiants Windows**.
+- **Ancrage factuel** en Rust : chaque élément du CV adapté est relié à ton profil ; les exigences non couvertes sont listées à part dans « Vérification des faits ».
+- Export **PDF vectoriel** (A4 / US Letter), modèles Classic Editorial et Modern Executive, studio de modèles.
+
+### Limites connues
+- Le **contenu du CV** (titres de sections dans l'aperçu et le PDF : « Experience », « Education »…) reste en anglais pour garder l'aperçu et le PDF identiques. Les textes que tu saisis (postes, résumés, sections personnalisées) restent évidemment en français.
+- Les **catégories de compétences** (« Languages », « Tools & Infrastructure »…) et les **niveaux de langue** (« Native », « Fluent (C2) »…) restent en anglais : ce sont des valeurs stockées dans ton profil et utilisées par le moteur hors ligne.
+- Les petits modèles (< 7B) produisent parfois un JSON invalide : en cas d'erreur, réessaie ou passe à un modèle plus gros. Le mode JSON d'Ollama est activé pour limiter ce problème.
 
 ---
 
-## Screenshots
+## Prérequis (Windows)
 
-<p align="center">
-  <img src="website/public/images/showcase-workspace.png" alt="Paperpuff split-pane resume and CV editor with live Classic Editorial preview" width="100%" />
-</p>
-
-<table>
-  <tr>
-    <td width="50%">
-      <img src="website/public/images/showcase-import.png" alt="Prefill profile from existing PDF or DOCX resume or CV" width="100%" />
-      <p align="center"><strong>Prefill from PDF, DOCX, TXT, or pasted resume text</strong></p>
-    </td>
-    <td width="50%">
-      <img src="website/public/images/showcase-factcheck.png" alt="Factual grounding and missing job requirements report in Paperpuff CV tailor" width="100%" />
-      <p align="center"><strong>Strict Fact Check - matched strengths &amp; honest gaps</strong></p>
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2">
-      <img src="website/public/images/showcase-tracker.png" alt="Paperpuff job application tracker workspace with tailored CV snapshots" width="100%" />
-      <p align="center"><strong>Calm Job Application Tracker with status badges, notes, and tailored CV snapshots</strong></p>
-    </td>
-  </tr>
-</table>
+1. **Ollama** : <https://ollama.com>, puis un modèle :
+   ```powershell
+   ollama pull qwen2.5:7b
+   ```
+   Autres bons choix : `llama3.1:8b`, `mistral`, `gemma3:12b` (ta RTX 4070 8 Go encaisse confortablement les modèles 7-8B).
+2. Pour compiler : **Node.js 22 LTS**, **Rust** (rustup) et **Visual Studio Build Tools (C++)**. Le script ci-dessous propose de les installer via `winget`.
+3. **WebView2** : déjà présent sur Windows 10/11.
 
 ---
 
-## Features
+## Installation
 
-- **Full-Featured Offline Resume Builder & CV Maker (Zero AI Needed)**: Build, preview, curate, and export a polished general-purpose resume or curriculum vitae directly from your master **Profile**. Toggle entries on or off, reorder items, refine wording for a specific export without overwriting your saved Profile, and sync or reset from your Profile in one click.
-- **Custom Resume & CV Sections**: Go beyond standard work history blocks with customizable sections - including presets for **Open Source**, **Projects**, **Publications**, **Certifications**, **Volunteering**, **Speaking**, and **Awards** (or any custom title) - supported across Profile import, General CV export, AI tailoring, grounding, and vector PDF rendering.
-- **Honest CV Tailor & Resume Tailor with Anti-Hallucination Grounding**: Paste a vacancy URL or job description to craft a targeted resume or CV for each application. A deterministic Rust grounding layer (`src-tauri/src/ai/grounding.rs`) anchors every tailored role, employer, degree, date, skill, language, and custom section entry to verified profile IDs, blocks invented claims, and lists missing requirements transparently in the **Fact Check** tab.
-- **Guided Skill Check-In**: After scanning a job posting, Paperpuff compares role requirements against your Profile and runs a quick check-in for any skills you might have forgotten to list - letting you add genuine skills to your Profile before tailoring while keeping unheld skills out.
-- **ATS-Friendly Resume & CV Templates, Visual Style Studio & AI Template Generator**:
-  - Start with two curated built-in layouts - **Classic Editorial** (single-column, ATS-clean) and **Modern Executive** (two-column architectural sidebar) - or try the live playground at [paperpuff.me/templates](https://paperpuff.me/templates).
-  - Customize structure (single-column or left/right sidebar), 4 header styles, 4 section heading styles, **paragraph alignment controls** (left, center, right, justify), 6 curated palettes + custom `#RRGGBB` color pickers, 3 bundled font pairings (**Liberation Sans**, **Liberation Serif**, and **Editorial Pairing**), skill displays, bullet markers, spacing/typography sliders, and section order in the **Templates** studio.
-  - Generate or iteratively refine custom templates from a plain-English style prompt using any connected AI provider or the zero-network offline style synthesizer - with a closed declarative JSON schema (zero raw HTML/CSS/JS injection), automatic **WCAG 2.1 AA** contrast checks, and zero personal CV data sent to AI.
-  - Save up to 50 custom templates locally, set a default layout, or swap templates across your General CV and individual applications.
-- **Side-by-Side Live Editor & 1:1 Vector PDF Export**: Edit content inline next to a real-time paper preview (`A4` / `US Letter`) and export crisp, text-selectable vector PDFs with embedded Liberation Sans & Liberation Serif fonts, ISO 32000 EM font wrapping, and multi-page sidebar continuity.
-- **Instant Profile Prefill**: Drop an existing `.pdf`, `.docx`, `.txt`, or `.md` resume or curriculum vitae - or paste text - to prefill your master profile (including custom sections) and review every field before saving.
-- **AI When You Want It - 1-Click ChatGPT, BYOK, Local, or Offline**: Use Paperpuff with zero AI as an offline resume creator, or connect **Sign in with ChatGPT** (OpenAI's open-source OAuth 2.0 + PKCE flow, no API key needed), **OpenAI API Key**, **Anthropic (Claude)**, **Google Gemini**, **OpenAI-Compatible** endpoints (**Ollama**, **LM Studio**, **OpenRouter**, **Groq**), or the zero-network **Built-in Offline Matcher**.
-- **Built-in Job Application Tracker**: Track every role alongside its job posting details, frozen tailored CV snapshot, status (`Draft`, `Applied`, `Interviewing`, `Offer`, `Rejected`, `Withdrawn`), applied date, and notes.
-- **Local-First Security & OS Keyring**:
-  - API keys and OAuth tokens live exclusively in **macOS Keychain**, **Windows Credential Manager**, or **Linux Secret Service** (`me.paperpuff.app`) - never written to SQLite or exposed to the WebView.
-  - Profile, application, and custom template records are encrypted at rest with **AES-256-GCM** and owner-only permissions (`0700`/`0600`).
-  - Built-in SSRF URL guard protects public job posting fetches.
-- **Extensible Interfaces**: Clean trait registries for AI providers (`AiProvider`), browser OAuth providers (`OAuthProvider` - ready for Claude & Gemini), and CV layouts (`CvLayoutDefinition` + `PdfLayoutRenderer` + declarative `CvTemplateStyle`).
+### Option A : compiler sur ton PC (recommandé)
 
----
+```powershell
+git clone https://github.com/sibylassana95/paperpuff.git
+cd paperpuff
+.\build-windows.bat
+```
 
-## Download
+Le script :
+1. vérifie Node, Rust et les Build Tools C++ (et propose de les installer avec `winget` si besoin) ;
+2. affiche les modèles Ollama installés ;
+3. lance `npm ci`, la vérification TypeScript et les tests ;
+4. compile l'installeur et copie le `.exe` (NSIS) et le `.msi` dans le dossier **`installeurs\`**.
 
-Grab the latest prebuilt desktop installer from [GitHub Releases](https://github.com/vmiguellima/paperpuff/releases/latest):
+La première compilation Rust prend 10 à 20 minutes ; les suivantes sont beaucoup plus rapides.
 
-| Platform | Installer |
-| :--- | :--- |
-| **macOS (Apple Silicon - M1/M2/M3/M4)** | `Paperpuff_*_aarch64.dmg` |
-| **macOS (Intel)** | `Paperpuff_*_x64.dmg` |
-| **Windows (64-bit)** | `Paperpuff_*_x64-setup.exe` or `*.msi` |
+Lance ensuite `installeurs\Paperpuff_0.5.1_x64-setup.exe`. L'installeur n'étant pas signé, Windows SmartScreen affichera « Windows a protégé votre ordinateur » : clique sur **Informations complémentaires → Exécuter quand même** (c'est ton propre build).
+
+### Option B : compiler sur GitHub (sans rien installer)
+
+Pousse le code sur ton fork, puis : **Actions → « Build Windows (fork local FR) » → Run workflow**. À la fin, télécharge l'artefact `paperpuff-fr-windows-x64` (contient le `.exe` et le `.msi`). Le workflow se lance aussi à chaque push sur `main`.
+
+### Mode développement
+
+```powershell
+.\dev-windows.bat      # équivalent de : npm ci && npm run tauri dev
+```
 
 ---
 
-## FAQ
+## Premier lancement
 
-**Is Paperpuff completely free?**
-Yes. Paperpuff is 100% free and open source under the MIT License - no subscriptions, no watermarks, no paywalled PDF exports, and no user accounts.
+1. **Réglages** : vérifie que « Moteur actif » = **Ollama (local)**, clique sur **Détecter mes modèles Ollama**, choisis ton modèle, puis **Enregistrer les réglages**.
+2. **Profil → Pré-remplir depuis un CV** : importe ton CV (PDF, DOCX, TXT, MD) ou colle-le. Vérifie chaque élément puis enregistre.
+3. **Candidatures → Nouvelle candidature** : colle le lien de l'offre (ou son texte), confirme les compétences proposées, puis **Générer le CV adapté**.
+4. **CV général** : exporte un CV sans offre ciblée, sans IA.
 
-**Can I use Paperpuff as an offline resume builder or CV maker without AI?**
-Yes. You can import an existing PDF or Word (`.docx`) resume, edit sections, customize templates, and export ATS-friendly vector PDFs completely offline with zero AI configured.
-
-**How does Paperpuff's CV tailor and resume tailor avoid hallucinations?**
-Paperpuff's deterministic Rust grounding engine (`src-tauri/src/ai/grounding.rs`) anchors every role, employer, degree, date, skill, language, and custom section entry to verified IDs in your master Profile. Unverified claims are blocked, and real missing job requirements are surfaced transparently in the Fact Check tab and Guided Skill Check-In.
-
-**Are resumes and CVs exported by Paperpuff ATS-friendly?**
-Yes. Paperpuff exports crisp, text-selectable vector PDFs in A4 and US Letter with embedded Liberation Sans and Liberation Serif fonts. Classic Editorial uses a clean single-column hierarchy built for strict Applicant Tracking Systems (ATS).
+Sans Ollama, choisis **Moteur hors ligne intégré (sans IA)** : l'import de CV, l'adaptation et le générateur de modèles fonctionnent par mots-clés, sans réseau.
 
 ---
 
-## Documentation
+## Pousser ces changements sur ton fork
 
-Full guides live in [`docs/`](docs/):
+Le zip contient déjà le dépôt Git de ton fork (`.git`), avec toutes les modifications prêtes mais **pas encore commitées**. Depuis le dossier décompressé :
 
-- [**Getting Started**](docs/getting-started.md) - Installing Paperpuff, prefilling your profile from a PDF/DOCX resume, building & exporting your General CV, customizing templates, and optionally connecting ChatGPT or local AI to tailor for specific jobs.
-- [**Resume & CV Templates & AI Template Studio**](docs/templates.md) - Built-in **Classic Editorial** and **Modern Executive** layouts, visual Style Studio controls, online & offline AI template generation, WCAG contrast checks, and 1:1 vector PDF parity.
-- [**AI Providers & Extensible OAuth**](docs/ai-providers-and-oauth.md) - How Sign in with ChatGPT works under the hood, configuring API keys / Ollama, and adding new `AiProvider` or `OAuthProvider` integrations (e.g., Claude or Gemini).
-- [**Architecture & Security**](docs/architecture-and-security.md) - Layered Tauri v2 + Rust architecture, OS credential store, AES-256-GCM encryption, SSRF guard, factual grounding engine, declarative template security, and adding CV layouts.
-- [**Building & Releasing**](docs/releasing.md) - GitHub Actions macOS & Windows release workflow, tagging releases, and optional Apple code signing / notarization.
+```powershell
+git status                                  # vérifie la liste des fichiers modifiés
+git checkout -b fork-local-fr
+git add -A
+git commit -m "Fork local FR : Ollama par défaut, interface en français, retrait du cloud, build Windows"
+git push -u origin fork-local-fr
+```
+
+Ouvre ensuite une Pull Request `fork-local-fr → main` **sur ton fork**. Attention à bien choisir `sibylassana95/paperpuff` comme base, et non le dépôt d'origine. Pour aller plus vite, tu peux aussi commiter directement sur `main` puis faire `git push`.
 
 ---
 
-## Development
-
-### Desktop App (Tauri v2 + React + Rust)
+## Développement
 
 ```bash
-# Install frontend dependencies
-npm install
-
-# Typecheck, run frontend tests, and build UI bundle
-npm run typecheck
-npm test
-npm run build
-
-# Lint and run Rust backend tests
-cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
-cargo test --manifest-path src-tauri/Cargo.toml
-
-# Launch Paperpuff desktop app in development mode
+npm ci
+npm run typecheck && npm test          # 35 tests front
+cd src-tauri && cargo test             # 44 tests Rust
 npm run tauri dev
-
-# Build native desktop distributable
-npm run tauri build
 ```
 
-### Showcase Website (`website/` - Next.js 15)
+Structure utile :
+- `src-tauri/src/ai/registry.rs` : moteurs d'IA enregistrés (Ollama + hors ligne).
+- `src-tauri/src/ai/openai_compatible.rs` : client Ollama (API compatible OpenAI, mode JSON).
+- `src-tauri/src/ai/chat_completions.rs` : appel `/chat/completions` et liste des modèles (`/models`).
+- `src-tauri/src/services/settings_service.rs` : réglages par défaut et migration des anciens réglages cloud.
+- `src-tauri/src/ai/local_extractive.rs` : moteur hors ligne (+ mots-clés de style français).
 
-```bash
-cd website
-npm install
-npm run dev
-```
+Les documents de `docs/` viennent du projet d'origine (en anglais) et décrivent l'architecture générale.
 
 ---
 
-## Support Paperpuff
+## Licence
 
-Paperpuff is free, independent, open-source software with no subscriptions, paywalls, or tracking. If it saves you time or helps you land an interview, consider supporting ongoing development:
-
-<p>
-  <a href="https://github.com/sponsors/vmiguellima">
-    <img src="https://img.shields.io/badge/Sponsor%20on%20GitHub-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="Sponsor on GitHub" height="36" />
-  </a>
-  &nbsp;
-  <a href="https://buymeacoffee.com/paperpuff">
-    <img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=101F4F" alt="Buy Me a Coffee" height="36" />
-  </a>
-</p>
-
----
-
-## License
-
-Paperpuff is released under the [MIT License](LICENSE).
+MIT, comme le projet d'origine. Copyright des auteurs de Paperpuff ; modifications du fork par Lassana Siby.

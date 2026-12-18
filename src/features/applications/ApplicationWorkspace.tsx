@@ -73,7 +73,7 @@ export function ApplicationWorkspace({
       );
       onUpdated(updated);
       setCvDirty(false);
-      onNotify("Tailored CV saved.");
+      onNotify("CV adapté enregistré.");
     } catch (err) {
       onNotify(formatApiError(err), "error");
     } finally {
@@ -92,7 +92,7 @@ export function ApplicationWorkspace({
         notesDraft
       );
       onUpdated(updated);
-      onNotify("Application details updated.");
+      onNotify("Détails de la candidature mis à jour.");
     } catch (err) {
       onNotify(formatApiError(err), "error");
     } finally {
@@ -105,7 +105,7 @@ export function ApplicationWorkspace({
     try {
       const updated = await api.retailorApplication(application.id);
       onUpdated(updated);
-      onNotify("CV re-tailored from your latest Profile.");
+      onNotify("CV réadapté à partir de ton dernier profil.");
     } catch (err) {
       onNotify(formatApiError(err), "error");
     } finally {
@@ -124,7 +124,7 @@ export function ApplicationWorkspace({
       layoutId,
       pageSize,
       suggestedFileName: fileName,
-      successMessage: (savedPath) => `Exported PDF to ${savedPath}`,
+      successMessage: (savedPath) => `PDF exporté vers ${savedPath}`,
     });
   };
 
@@ -136,18 +136,18 @@ export function ApplicationWorkspace({
             type="button"
             className="btn btn-sm"
             onClick={onBack}
-            aria-label="Back to applications"
+            aria-label="Retour aux candidatures"
           >
             <IconArrowLeft size={14} />
-            Back
+            Retour
           </button>
           <div className="page-header-text">
             <div className="workspace-header-title-row">
-              <h1>{jobDraft.title || "Untitled Role"}</h1>
+              <h1>{jobDraft.title || "Poste sans titre"}</h1>
               <StatusBadge status={statusDraft} />
             </div>
             <p>
-              {[jobDraft.company, jobDraft.location, `Applied ${dateDraft}`]
+              {[jobDraft.company, jobDraft.location, `Postulé le ${dateDraft}`]
                 .filter(Boolean)
                 .join(" · ")}
             </p>
@@ -161,7 +161,7 @@ export function ApplicationWorkspace({
             onClick={handleRetailor}
             disabled={retailoring}
           >
-            {retailoring ? "Re-tailoring…" : "Re-tailor"}
+            {retailoring ? "Réadaptation…" : "Réadapter"}
           </button>
           <button
             type="button"
@@ -170,14 +170,14 @@ export function ApplicationWorkspace({
             onClick={handleSaveCv}
             disabled={savingCv || !cvDirty}
           >
-            {savingCv ? "Saving…" : cvDirty ? "Save CV changes" : "Saved"}
+            {savingCv ? "Enregistrement…" : cvDirty ? "Enregistrer les modifications du CV" : "Enregistré"}
           </button>
         </div>
       </header>
 
       <div className="workspace-shell">
-        <section className="workspace-left no-print" aria-label="CV editor and details">
-          <div className="tabs-bar" role="tablist" aria-label="Workspace panels">
+        <section className="workspace-left no-print" aria-label="Éditeur de CV et détails">
+          <div className="tabs-bar" role="tablist" aria-label="Panneaux de l'espace de travail">
             <button
               type="button"
               role="tab"
@@ -185,7 +185,7 @@ export function ApplicationWorkspace({
               className="tab-btn"
               onClick={() => setTab("editor")}
             >
-              Edit CV
+              Modifier le CV
             </button>
             <button
               type="button"
@@ -194,7 +194,7 @@ export function ApplicationWorkspace({
               className="tab-btn"
               onClick={() => setTab("details")}
             >
-              Job & Status
+              Offre & statut
             </button>
             <button
               type="button"
@@ -203,7 +203,7 @@ export function ApplicationWorkspace({
               className="tab-btn"
               onClick={() => setTab("grounding")}
             >
-              Fact Check ({application.groundingReport.missingRequirements.length} gaps)
+              Vérification des faits ({application.groundingReport.missingRequirements.length} écarts)
             </button>
           </div>
 

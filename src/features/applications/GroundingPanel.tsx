@@ -12,17 +12,17 @@ export function GroundingPanel({ report, providerUsed }: GroundingPanelProps) {
       <div className="notice notice-success">
         <div className="row-inline">
           <IconShield size={16} />
-          <strong>Factual grounding verified</strong>
+          <strong>Ancrage factuel vérifié</strong>
         </div>
         <span>
-          {report.verifiedSourceCount} verified profile items linked directly from your saved Profile. Generated via {providerUsed}.
+          {report.verifiedSourceCount} éléments vérifiés, repris directement de ton profil enregistré. Généré via {providerUsed}.
         </span>
       </div>
 
       <div className="entry-card">
-        <h3>Matched strengths</h3>
+        <h3>Points forts correspondants</h3>
         {report.matchedStrengths.length === 0 ? (
-          <p className="text-muted">No specific highlights recorded for this run.</p>
+          <p className="text-muted">Aucun point fort particulier pour cette génération.</p>
         ) : (
           <ul style={{ paddingLeft: 18, display: "flex", flexDirection: "column", gap: 6 }}>
             {report.matchedStrengths.map((item, idx) => (
@@ -34,13 +34,13 @@ export function GroundingPanel({ report, providerUsed }: GroundingPanelProps) {
 
       <div className="entry-card">
         <div>
-          <h3>Vacancy gaps (never added to CV)</h3>
+          <h3>Écarts avec l'offre (jamais ajoutés au CV)</h3>
           <p className="text-muted">
-            Requirements found in the job posting that do not appear in your saved profile. Use these to prepare for interviews or update your profile if you actually have them.
+            Exigences de l'offre absentes de ton profil. Sers-t'en pour préparer tes entretiens, ou mets ton profil à jour si tu as réellement ces compétences.
           </p>
         </div>
         {report.missingRequirements.length === 0 ? (
-          <p className="text-muted">No obvious missing requirements flagged.</p>
+          <p className="text-muted">Aucune exigence manquante évidente.</p>
         ) : (
           <ul style={{ paddingLeft: 18, display: "flex", flexDirection: "column", gap: 6 }}>
             {report.missingRequirements.map((gap, idx) => (
@@ -51,7 +51,7 @@ export function GroundingPanel({ report, providerUsed }: GroundingPanelProps) {
       </div>
 
       <div className="entry-card">
-        <h3>Integrity audit log</h3>
+        <h3>Journal d'intégrité</h3>
         <ul style={{ paddingLeft: 18, display: "flex", flexDirection: "column", gap: 6 }}>
           {report.integrityNotes.map((note, idx) => (
             <li key={idx} className="entry-meta">
