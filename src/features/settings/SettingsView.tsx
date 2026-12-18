@@ -27,7 +27,10 @@ import {
   type ProviderMetadata,
   type SecurityStatus,
 } from "../../types/domain";
-import type { AppUpdaterController } from "../updates/useAppUpdater";
+import {
+  formatCheckedTime,
+  type AppUpdaterController,
+} from "../updates/useAppUpdater";
 
 interface SettingsViewProps {
   settings: AppSettings;
@@ -794,12 +797,26 @@ export function SettingsView({
           <section className="surface-card section-stack" aria-labelledby="app-updates-heading">
             <div className="row-between" style={{ alignItems: "flex-start", gap: 12, flexWrap: "wrap" }}>
               <div>
-                <div className="row-inline">
+                <div className="row-inline" style={{ flexWrap: "wrap" }}>
                   <IconArrowUpCircle size={16} />
                   <h2 id="app-updates-heading">App Updates</h2>
                   {updater?.versionInfo?.currentVersion && (
                     <span className="auth-method-pill">
                       v{updater.versionInfo.currentVersion}
+                    </span>
+                  )}
+                  {updater?.versionInfo && (
+                    <span
+                      className={`auth-method-pill ${
+                        updater.versionInfo.nativeUpdaterConfigured ? "connected" : ""
+                      }`}
+                    >
+                      {updater.versionInfo.nativeUpdaterConfigured && (
+                        <span className="auth-status-dot" />
+                      )}
+                      {updater.versionInfo.nativeUpdaterConfigured
+                        ? "Signed auto-updates"
+                        : "GitHub Releases"}
                     </span>
                   )}
                 </div>
@@ -907,11 +924,26 @@ export function SettingsView({
               !updater.restartReady &&
               updater.checkResult?.status === "upToDate" && (
                 <div className="notice notice-success" role="status">
-                  <div className="row-inline">
-                    <IconCheckCircle size={15} />
-                    <span>
-                      You are running the latest version (v{updater.checkResult.currentVersion}).
-                    </span>
+                  <div className="row-between" style={{ gap: 10, flexWrap: "wrap" }}>
+                    <div className="row-inline">
+                      <IconCheckCircle size={15} />
+                      <span>
+                        You are running the latest version (v{updater.checkResult.currentVersion}).
+                        {formatCheckedTime(updater.checkResult.checkedAt) && (
+                          <> Last checked at {formatCheckedTime(updater.checkResult.checkedAt)}.</>
+                        )}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      className="btn btn-ghost btn-sm"
+                      onClick={() => {
+                        void updater.openUpdateLink("releasePage");
+                      }}
+                    >
+                      <IconExternalLink size={13} />
+                      Release notes
+                    </button>
                   </div>
                 </div>
               )}

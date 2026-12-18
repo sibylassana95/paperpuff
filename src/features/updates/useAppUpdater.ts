@@ -67,6 +67,20 @@ export function computeDownloadPercent(
   return Math.max(0, Math.min(100, Math.round((downloadedBytes / contentLength) * 100)));
 }
 
+export function formatCheckedTime(iso: string | null | undefined): string | null {
+  if (!iso) {
+    return null;
+  }
+  const parsed = new Date(iso);
+  if (Number.isNaN(parsed.getTime())) {
+    return null;
+  }
+  return parsed.toLocaleTimeString(undefined, {
+    hour: "numeric",
+    minute: "2-digit",
+  });
+}
+
 export function useAppUpdater({
   bootstrapped,
   settings,

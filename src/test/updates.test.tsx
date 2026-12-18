@@ -385,4 +385,73 @@ describe("Paperpuff App Updater UI & Hook", () => {
       );
     });
   });
+
+  it("displays Signed auto-updates badge, last-checked time, and Release notes button when up to date", () => {
+    const openUpdateLink = vi.fn().mockResolvedValue(undefined);
+
+    render(
+      <SettingsView
+        settings={baseSettings}
+        providers={[sampleProvider]}
+        keyStatuses={[{ providerId: "openai", configured: true, storageBackend: "Keychain" }]}
+        oauthStatuses={[]}
+        securityStatus={null}
+        saving={false}
+        updater={{
+          versionInfo: {
+            currentVersion: "0.5.1",
+            platform: "macos",
+            arch: "aarch64",
+            nativeUpdaterConfigured: true,
+          },
+          checkResult: {
+            status: "upToDate",
+            currentVersion: "0.5.1",
+            latestVersion: "0.5.1",
+            releaseName: null,
+            releaseNotes: null,
+            publishedAt: null,
+            releasePageUrl: "https://github.com/vmiguellima/paperpuff/releases/latest",
+            source: "tauriUpdater",
+            canAutoInstall: false,
+            matchedAsset: null,
+            checkedAt: "2026-12-18T16:05:00Z",
+            message: "You are running the latest version of Paperpuff.",
+          },
+          checking: false,
+          installing: false,
+          downloadProgress: null,
+          installError: null,
+          restartReady: false,
+          modalOpen: false,
+          updateAvailable: false,
+          isVersionSkipped: false,
+          showBanner: false,
+          openModal: vi.fn(),
+          closeModal: vi.fn(),
+          dismissBanner: vi.fn(),
+          checkForUpdates: vi.fn().mockResolvedValue(null),
+          installUpdate: vi.fn().mockResolvedValue(undefined),
+          restartNow: vi.fn().mockResolvedValue(undefined),
+          openUpdateLink,
+          skipCurrentVersion: vi.fn().mockResolvedValue(undefined),
+          clearSkippedVersion: vi.fn().mockResolvedValue(undefined),
+        }}
+        onSaveSettings={vi.fn().mockResolvedValue(undefined)}
+        onSaveApiKey={vi.fn().mockResolvedValue(undefined)}
+        onDeleteApiKey={vi.fn().mockResolvedValue(undefined)}
+        onOAuthSignIn={vi.fn().mockResolvedValue(null)}
+        onCancelOAuthSignIn={vi.fn().mockResolvedValue(undefined)}
+        onOAuthSignOut={vi.fn().mockResolvedValue(undefined)}
+        onOpenOAuthManageUsage={vi.fn().mockResolvedValue(undefined)}
+      />
+    );
+
+    expect(screen.getByText("v0.5.1")).toBeInTheDocument();
+    expect(screen.getByText("Signed auto-updates")).toBeInTheDocument();
+    expect(screen.getByText(/Last checked at/i)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /Release notes/i }));
+    expect(openUpdateLink).toHaveBeenCalledWith("releasePage");
+  });
 });
